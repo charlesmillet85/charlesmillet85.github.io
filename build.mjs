@@ -4,9 +4,8 @@ import { site, apps as allApps } from "./data/apps.mjs";
 
 // Live apps first, then coming soon, then open-source projects (order kept within each group).
 const rank = { live: 0, soon: 1, open: 2 };
-const featuredSlugs = ["folio-player-plus", "unfold-rush", "home-glass", "pilot", "machalo"];
-const priority = (a) => featuredSlugs.includes(a.slug) ? featuredSlugs.indexOf(a.slug) : featuredSlugs.length;
-const apps = [...allApps].sort((a, b) => rank[a.status] - rank[b.status] || priority(a) - priority(b));
+const apps = allApps.filter((app) => app.slug !== "unfold-rush")
+  .sort((a, b) => rank[a.status] - rank[b.status]);
 
 const esc = (s = "") =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -25,7 +24,7 @@ const icon = {
 };
 
 /* ---------- shared pieces ---------- */
-const head = ({ title, description, root, accent, image, imageAlt, canonical, jsonLd, homeTheme = false, robots = "index,follow" }) => `<!doctype html>
+const head = ({ title, description, root, accent, image, imageAlt, canonical, jsonLd, robots = "index,follow" }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -51,7 +50,7 @@ ${image ? `<meta name="twitter:image" content="${esc(site.url + image)}">` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-${homeTheme ? `<script src="${root}assets/home-theme.js"></script>\n` : ""}<link rel="stylesheet" href="${root}assets/site.css">${homeTheme ? `\n<link rel="stylesheet" href="${root}assets/studio.css"><script defer src="${root}assets/studio.js"></script>` : ""}
+
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>` : ""}
 </head>`;
 
@@ -119,6 +118,17 @@ const layersMarkup = (root, a, tilt = true) =>
   `<div class="layers"${tilt ? ' data-tilt="18"' : ""}>${a.hero.layers.map((l) => `<img src="${root}assets/${l}" alt="" loading="lazy">`).join("")}</div>`;
 
 /* ---------- home page ---------- */
+const spots = [
+  { x: 0, y: -34, r: 0, z: 7 },
+  { x: -140, y: 4, r: -14, z: 6 },
+  { x: 140, y: 4, r: 12, z: 6 },
+  { x: -262, y: 64, r: -22, z: 5 },
+  { x: 262, y: 64, r: 20, z: 5 },
+  { x: -76, y: 116, r: -6, z: 4 },
+  { x: 76, y: 116, r: 8, z: 4 },
+  { x: 0, y: -150, r: 4, z: 3 },
+];
+
 const tileMedia = {
   "home-glass": (root) => `<img src="${root}assets/media/home-ecosystem.webp" alt="Home Glass on iPhone, iPad, Mac and Apple Vision Pro" loading="lazy">`,
   "hello-duo": (root) => `<img src="${root}assets/media/hello-family.webp" alt="The Hello Duo characters" loading="lazy" style="object-fit:contain">`,
@@ -134,35 +144,9 @@ const tileFor = (root, a) => {
 // The first tile is full width; so is the last one when it would otherwise sit alone in its row.
 const isWide = (i, n) => i === 0 || (i === n - 1 && (n - 1) % 2 === 1);
 
-const appTile = (root, a, i, count, wide = true, filterable = false) => `
-        <a class="tile theme-${a.theme} reveal scale${wide && isWide(i, count) ? " wide" : ""}" href="apps/${a.slug}/"${filterable ? ` data-platforms="${esc(a.platforms.join("|"))}"` : ""} style="${accentVars(a)};--d:${(i % 2) * 0.08}s">
-          <span class="glow" aria-hidden="true"></span>
-          <img class="tile-icon" src="assets/${a.icon}" alt="">
-          ${a.status === "live" ? '<span class="badge">On the App Store</span>' : '<span class="badge">Coming soon</span>'}
-          <h3 class="h2">${esc(a.name)}</h3>
-          <p class="lead">${esc(a.tagline)}</p>
-          <span class="btns"><span class="link">Explore ${esc(a.name)}</span></span>
-          <span class="platforms muted">${esc(a.platforms.join(" · "))}</span>
-          <span class="tile-media${!tileMedia[a.slug] && !a.tileImage && a.hero.type === "layers" ? " layers-mini" : ""}">${tileFor(root, a)}</span>
-        </a>`;
-
-const showcaseTile = (app, { headline, description, image, alt, width, height }) => `
-  <a class="tile theme-${app.theme} showcase-tile showcase-${app.slug}" href="apps/${app.slug}/">
-    <span class="glow" aria-hidden="true"></span>
-    <div>
-      <p class="kicker">${esc(app.name)}</p>
-      <h2 class="h2">${headline.split("\n").map(esc).join("<br>")}</h2>
-      <p class="lead muted">${esc(description)}</p>
-      <span class="link">Explore ${esc(app.name)}</span>
-    </div>
-    <img class="showcase-product" src="assets/media/${image}" alt="${esc(alt)}" width="${width}" height="${height}">
-  </a>`;
-
 const home = () => {
   const root = "./";
-  const featured = featuredSlugs.map((slug) => apps.find((a) => a.slug === slug));
-  const hello = apps.find((a) => a.slug === "hello-duo");
-  const otherApps = storeApps.filter((a) => !featuredSlugs.includes(a.slug) && a !== hello);
+  const counts = Object.fromEntries(ALL_PLATFORMS.map((p) => [p, storeApps.filter((a) => a.platforms.includes(p)).length]));
   const homeSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -171,75 +155,48 @@ const home = () => {
     description: site.description,
     author: { "@type": "Person", name: site.name, url: site.url },
   };
-  return `${head({ title: site.title, description: site.description, root, canonical: site.url, homeTheme: true, image: "assets/media/home-ecosystem.webp", imageAlt: "Home Glass dashboard on Apple devices", jsonLd: homeSchema })}
-<body class="theme-light home-page">
+  return `${head({ title: site.title, description: site.description, root, canonical: site.url, image: "assets/media/home-ecosystem.webp", imageAlt: "Home Glass dashboard on Apple devices", jsonLd: homeSchema })}
+<body class="theme-light">
 ${gnav(root, null, false)}
 <main>
-  <div class="wrap home-theme-control" hidden>
-    <label for="home-theme">Theme</label>
-    <select id="home-theme">
-      <option value="system">System</option>
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
-    </select>
-  </div>
-<section class="sequence" aria-label="Studio introduction">
-  <div class="scene">
-    <div class="light" aria-hidden="true"></div>
-    <div class="opening">
-      <h1 class="display">Apps with <span class="grad-word">personality.</span></h1>
-      <p>Independent apps that make Apple devices do something unexpected.</p>
+  <section class="home-hero">
+    <div class="wrap">
+      <h1 class="display">
+        <span class="hero-line"><span style="--d:.05s">Apps with</span></span>
+        <span class="hero-line"><span class="grad-word" style="--d:.18s">personality.</span></span>
+      </h1>
+      <p class="lead fade-up">Independent apps for iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Designed and built by ${esc(site.name)}.</p>
     </div>
-    <div class="device-space" aria-hidden="true">
-      <div class="device">
-        <div class="leaf left"><div class="glass inside"></div><div class="glass cover"></div></div>
-        <div class="leaf right"><div class="glass inside"></div><div class="glass back"></div></div>
-      </div>
+    <div class="constellation" data-scrub="constellation" aria-label="All apps">
+      ${apps.map((a, i) => {
+        const s = spots[i % spots.length];
+        return `<a href="apps/${a.slug}/" style="--x:${s.x};--y:${s.y};--r:${s.r};--z:${s.z}" aria-label="${esc(a.name)}"><img src="assets/${a.icon}" alt=""></a>`;
+      }).join("\n      ")}
     </div>
-    <div class="scene-caption">
-      <p>Hello Duo</p><p>Pick who greets you.</p>
-    </div>
-    <a class="scroll-cue" href="#unfold">Scroll to unfold <span aria-hidden="true"></span></a>
-  </div>
-  <span id="unfold" aria-hidden="true"></span>
-</section>
-<section class="folio-scene">
-  <div class="wrap">
-    <p class="kicker">Folio Player Plus</p>
-    <h2 class="h2">Your whole library. In your pocket.</h2>
-    <p class="lead">Plex, Jellyfin, Emby and your own files.</p>
-    <img src="assets/media/folio-duo-ouvert.webp" alt="A film fills the unfolded iPhone Duo display">
-    <a class="link" href="apps/folio-player-plus/">Explore Folio Player Plus</a>
-  </div>
-</section>
-
-  <div class="wrap home-showcase">
-${showcaseTile(hello, {
-      headline: "Pick who greets you.",
-      description: "A new line when you unfold or unlock your iPhone Duo.",
-      image: "hello-home-duo.webp",
-      alt: "Hello Duo on the unfolded iPhone Duo, with the Bossy character selected",
-      width: 1244,
-      height: 974,
-    })}
-  </div>
+  </section>
 
   <section class="section" id="apps">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 class="h2">Latest releases</h2>
+        <h2 class="h2">The apps.</h2>
+        <p class="lead muted">Pick a device to see what runs on it.</p>
+      </div>
+      <div class="chips reveal" role="group" aria-label="Filter by device">
+        <button class="chip" data-platform="all" aria-pressed="true">All<span class="chip-count">${storeApps.length}</span></button>
+        ${ALL_PLATFORMS.map((p) => `<button class="chip" data-platform="${esc(p)}" aria-pressed="false">${esc(p)}<span class="chip-count">${counts[p]}</span></button>`).join("\n        ")}
       </div>
       <div class="tiles">
-${featured.slice(1, 3).map((a, i) => appTile(root, a, i, 2, false)).join("")}
-      </div>
-    </div>
-  </section>
-
-  <section class="section tight" id="upcoming">
-    <div class="wrap">
-      <div class="section-head reveal"><h2 class="h2">Coming next</h2></div>
-      <div class="tiles">
-${featured.slice(3).map((a, i) => appTile(root, a, i, 2, false)).join("")}
+${storeApps.map((a, i) => `
+        <a class="tile theme-${a.theme} reveal scale${isWide(i, storeApps.length) ? " wide" : ""}" href="apps/${a.slug}/" data-platforms="${esc(a.platforms.join("|"))}" style="${accentVars(a)};--d:${(i % 2) * 0.08}s">
+          <span class="glow" aria-hidden="true"></span>
+          <img class="tile-icon" src="assets/${a.icon}" alt="">
+          ${a.status === "live" ? '<span class="badge">On the App Store</span>' : '<span class="badge">Coming soon</span>'}
+          <h3 class="h2">${esc(a.name)}</h3>
+          <p class="lead">${esc(a.tagline)}</p>
+          <span class="btns"><span class="link">Learn more</span></span>
+          <span class="platforms muted">${esc(a.platforms.join(" · "))}</span>
+          <span class="tile-media${!tileMedia[a.slug] && !a.tileImage && a.hero.type === "layers" ? " layers-mini" : ""}">${tileFor(root, a)}</span>
+        </a>`).join("")}
       </div>
     </div>
   </section>
@@ -247,30 +204,18 @@ ${featured.slice(3).map((a, i) => appTile(root, a, i, 2, false)).join("")}
   <section class="section tight" id="projects" style="background:var(--grey-1)">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 class="h2">Projects in development</h2>
-        <p class="lead muted">Explore the original Phone Remote and the Mac prototype built around touch.</p>
+        <h2 class="h2">Projects.</h2>
+        <p class="lead muted">Open-source experiments. Read the code, build your own.</p>
       </div>
 ${projects.map((a) => `
       <a class="project reveal" href="apps/${a.slug}/" style="${accentVars(a)}">
         <img src="assets/${a.icon}" alt="">
         <div>
           <h3 class="h3">${esc(a.name)}</h3>
-          <p class="muted">${esc(a.intro)} The Phonemote prototype adds touch gestures on a touch-enabled Mac display and follows the iPhone Duo as it unfolds.</p>
+          <p class="muted">${esc(a.tagline)} ${esc(a.platforms.join(" · "))} · ${esc(a.license)}</p>
         </div>
         <span class="btns"><span class="link">Learn more</span></span>
       </a>`).join("")}
-    </div>
-  </section>
-  <section class="section tight" id="more-apps">
-    <div class="wrap">
-      <div class="section-head reveal"><h2 class="h2">More apps</h2></div>
-      <div class="chips reveal" role="group" aria-label="Filter more apps by device">
-        <button class="chip" data-platform="all" aria-pressed="true">All<span class="chip-count">${otherApps.length}</span></button>
-        ${ALL_PLATFORMS.filter((p) => otherApps.some((a) => a.platforms.includes(p))).map((p) => `<button class="chip" data-platform="${esc(p)}" aria-pressed="false">${esc(p)}<span class="chip-count">${otherApps.filter((a) => a.platforms.includes(p)).length}</span></button>`).join("")}
-      </div>
-      <div class="tiles">
-${otherApps.map((a, i) => appTile(root, a, i, otherApps.length, true, true)).join("")}
-      </div>
     </div>
   </section>
 </main>
@@ -518,7 +463,7 @@ writeFileSync("index.html", home());
 writeFileSync("404.html", notFound());
 writeFileSync("assets/favicon.svg", favicon);
 writeFileSync(".nojekyll", "");
-for (const a of apps) {
+for (const a of allApps) {
   mkdirSync(`apps/${a.slug}`, { recursive: true });
   if (!a.customPage) {
     writeFileSync(`apps/${a.slug}/index.html`, appPage(a));
@@ -528,7 +473,7 @@ for (const a of apps) {
 // Generate SEO sitemap.xml & robots.txt for www.charlesmillet.com
 const sitemapUrls = [
   site.url,
-  ...apps.map((a) => `${site.url}apps/${a.slug}/`),
+  ...allApps.map((a) => `${site.url}apps/${a.slug}/`),
   `${site.url}apps/machalo/support.html`,
   `${site.url}apps/machalo/privacy.html`,
   `${site.url}apps/machalo/terms.html`,
@@ -544,4 +489,4 @@ ${sitemapUrls.map((url) => `  <url><loc>${esc(url)}</loc></url>`).join("\n")}
 writeFileSync("sitemap.xml", sitemap);
 writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site.url}sitemap.xml\n`);
 
-console.log(`Built index.html, 404.html, sitemap.xml, robots.txt and ${apps.length} app pages.`);
+console.log(`Built index.html, 404.html, sitemap.xml, robots.txt and ${allApps.length} app pages.`);

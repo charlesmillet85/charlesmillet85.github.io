@@ -12,7 +12,7 @@ export const site = {
   name: "Charles Millet",
   title: "Charles Millet | Independent Apps for iPhone, Mac & Vision Pro",
   description:
-    "Discover Folio Player Plus, Unfold Rush and Home Glass, plus upcoming apps for iPhone and Mac and the open-source Phone Remote project.",
+    "Explore independent apps by Charles Millet for iPhone, iPad, Mac, Apple TV and Apple Vision Pro, including Home Glass, Hello Duo and Phone Remote.",
   url: "https://www.charlesmillet.com/",
   email: "charlesmillet@me.com",
 };
@@ -30,7 +30,7 @@ export const apps = [
     accent2: "#2f7cff",
     icon: "icons/home.svg",
     platforms: ["iPhone", "iPad", "Mac", "Apple TV", "Apple Vision Pro"],
-    tagline: "A customizable dashboard for Apple Home and Home Assistant.",
+    tagline: "Your devices, one sleek app.",
     headline: "Your home,\nas it really looks.",
     intro:
       "A beautifully designed, customizable dashboard that brings your rooms, connected devices and favourite controls together in one elegant space.",
@@ -232,7 +232,7 @@ export const apps = [
   {
     slug: "pilot",
     customPage: true,
-    name: "Pilot for Antigravity",
+    name: "Pilot",
     fullName: "Pilot: Remote for Antigravity",
     status: "soon",
     theme: "dark",
@@ -323,22 +323,21 @@ export const apps = [
     slug: "folio-player-plus",
     seo: { title: "Folio Player Plus | Plex, Jellyfin & Emby for iPhone", description: "Bring Plex, Jellyfin, Emby and your own files together in one video library. Browse on iPhone Duo and download videos for offline viewing." },
     name: "Folio Player Plus",
-    status: "live",
-    storeUrl: "https://apps.apple.com/app/folio-player-plus/id6828555639",
+    status: "soon",
     theme: "dark",
     accent: "#f0894a",
     accent2: "#3a3a40",
     icon: "icons/folio.webp",
     platforms: ["iPhone", "iPad"],
-    tagline: "Your whole video library in your pocket. Plex, Jellyfin, Emby and your own files in one place.",
-    headline: "Your whole library.\nIn your pocket.",
+    tagline: "The all-in-one player for the Duo.",
+    headline: "Your films.\nBoth screens.",
     intro:
-      "Bring your Plex, Jellyfin and Emby libraries together with your local files and network shares. Browse your collection on the folded iPhone Duo, and download videos to watch offline.",
+      "The video player made for iPhone Duo. Open it and the film sits on one half while your library fills the other. Stand it up like a small laptop, and the picture rises to the top.",
     statement:
       "MKV, MP4 and MOV. HDR10, HLG and Dolby Vision. Your own files and servers, in one simple player, with no subscription.",
     hero: { type: "video", src: "media/folio-film.mp4", poster: "media/folio-film.webp", muted: true },
     features: [
-      { title: "Made for iPhone Duo", text: "Browse your library on the cover display. Unfold for a larger view of your collection, or use laptop mode with the video above and playback controls below." },
+      { title: "Made for iPhone Duo", text: "Folded or open, the app follows the screen. In laptop pose, picture on top and controls below." },
       { title: "Plays almost everything", text: "HEVC and H.264 up to 4K, HDR10, HLG and Dolby Vision. DTS and TrueHD sound converted on the fly." },
       { title: "Every source", text: "Local files, Plex, Jellyfin, Emby, SMB, WebDAV, SFTP and more, with offline downloads for the road." },
       { title: "Subtitles, your way", text: "SRT, ASS, WebVTT, PGS and VobSub, or fetched in your language. AirPlay to your TV, subtitles included." },
@@ -481,7 +480,7 @@ export const apps = [
 
   {
     slug: "phone-remote",
-    seo: { title: "Phone Remote | Mirror iPhone to Mac & Apple Vision Pro", description: "Mirror your iPhone to Mac or Apple Vision Pro. Explore the open-source project and Phonemote, a prototype for controlling iPhone with a touch-enabled Mac display." },
+    seo: { title: "Phone Remote | Mirror iPhone to Mac & Apple Vision Pro", description: "Mirror your iPhone to Mac or Apple Vision Pro. Explore Phone Remote, an open-source project for viewing and using your iPhone over local Wi-Fi." },
     name: "Phone Remote",
     status: "open",
     repoUrl: "https://github.com/Whatevernumberyouwant2255/Phone-remote",
@@ -502,14 +501,9 @@ export const apps = [
       { title: "Look and pinch", text: "On Apple Vision Pro, look and pinch to tap, pinch and drag to swipe." },
       { title: "Click and type", text: "On Mac, click to tap, scroll to swipe, and type or paste from your keyboard." },
       { title: "Private by design", text: "Local Wi-Fi only, with TLS and a key derived from an 8-character pairing code." },
-      { title: "Open source", text: "Explore the original code and the setup instructions for iPhone, Mac and Apple Vision Pro." },
-    ],
-    storyLabel: "Touch prototype",
-    story: [
-      { title: "Touch the iPhone window on Mac", text: "Phonemote, the Mac-focused prototype, turns taps and swipes on a touch-enabled Mac display into gestures on the mirrored iPhone. You can also use a mouse and keyboard.", image: "media/remote-loop.webp", alt: "Screen mirroring in the original Phone Remote project" },
-      { title: "Follow the iPhone Duo as it unfolds", text: "The prototype follows the Duo as its display changes and adapts to rotation. The current development setup has been tested over a USB cable and over local Wi-Fi.", image: "media/remote-film.webp", alt: "Phone Remote on Apple Vision Pro and Mac" },
+      { title: "Open source", text: "Read the code, build it yourself. A personal project, provided as is." },
     ],
     film: { src: "media/remote-film.mp4", poster: "media/remote-film.webp", label: "Watch the overview" },
-    note: "Phone Remote is an open-source experiment. Remote control requires a developer setup. Phonemote is a Mac prototype in development.",
+    note: "A personal, experimental project, provided as is, without any warranty. Not on the App Store: controlling the iPhone relies on Apple's developer testing tools.",
   },
 ];
