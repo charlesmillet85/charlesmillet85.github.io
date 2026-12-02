@@ -111,6 +111,109 @@ export const apps = [
   },
 
   {
+    slug: "machalo",
+    name: "MacHalo",
+    fullName: "MacHalo — Apple Silicon Control Center",
+    status: "soon",
+    theme: "dark",
+    accent: "#40e0ff",
+    accent2: "#b44dff",
+    icon: "icons/machalo.png",
+    platforms: ["Mac"],
+    tagline: "Your Mac, in Liquid Glass.",
+    headline: "Your Mac,\nin Liquid Glass.",
+    kicker: "Built for Apple Silicon",
+    storyLabel: "Inside",
+    intro:
+      "A native Swift & SwiftUI control center for Apple Silicon Macs. Live menu bar telemetry, 9 transparent desktop widgets, a built-in Analysis Studio, and a private on-device AI advisor — free to start, with an optional $5.99 one-time Pro unlock.",
+    statement:
+      "Real-time CPU, GPU, Unified Memory, SSD health, USB-PD power and ProMotion — floating on your desktop in crystal-clear Liquid Glass, with zero subscriptions and zero tracking.",
+    hero: { type: "image", src: "media/machalo-glass-menus.jpg", poster: "media/machalo-glass-menus.jpg" },
+    tileImage: "media/machalo-glass-menus.jpg",
+    features: [
+      {
+        title: "Pure Liquid Glass or Pure OLED",
+        text: "Switch from ultra-transparent 0%-tint frosted glass that refracts your wallpaper to Smoked Glass or Pure OLED, with customizable luminous halos and color themes.",
+      },
+      {
+        title: "9 Live Desktop Widgets",
+        text: "Uniform, snap-to-grid translucent cards for System Halo, Thermal, Battery & Power, Quick Controls (free forever), plus Network, Storage, Activity, Audio/AirPods & AI VRAM.",
+      },
+      {
+        title: "MacHalo Studio Tools",
+        text: "APFS Disk Analyzer, Reversible Trash App Uninstaller, Memory Inspector, Network Stability, Apple NetworkExtension Content Filter Firewall, and 1-click AI Crash Report Decoder.",
+      },
+      {
+        title: "Private Local AI & Zero Tracking",
+        text: "Ask anything with on-device Voice Dictation and local Ollama or LM Studio models — or connect your own ChatGPT, Claude or Gemini key directly. No account, no analytics, no proxy.",
+      },
+    ],
+    story: [
+      {
+        kicker: "Menu Bar · Pure Liquid Glass",
+        title: "See everything at a glance.",
+        text: "Pin live CPU, GPU, RAM, Power, Thermal State and Network speed to your menu bar. Click to open an ultra-transparent Liquid Glass panel with Audio, AirPods battery, Mic mute and Keep Awake.",
+        image: "media/machalo-glass-menus.jpg",
+      },
+      {
+        kicker: "Desktop · 9 Live Widgets",
+        title: "Pinned right on your wallpaper.",
+        text: "Crystal-clear frosted glass widgets stay neatly on your desktop layer behind normal windows. Click any widget to jump straight into MacHalo Studio.",
+        image: "media/machalo-widgets.jpg",
+      },
+      {
+        kicker: "Telemetry · Apple Silicon",
+        title: "Built for M1 through M5.",
+        text: "P/E/Super core load, Metal GPU utilization, Unified Memory pressure, S.M.A.R.T. SSD health, USB-PD negotiated wattage, 120 Hz ProMotion & local LLM VRAM budget — all natively in Swift.",
+        image: "media/machalo-overview-sensors.jpg",
+      },
+      {
+        kicker: "One-Time Pro · Direct Bonus",
+        title: "Pay once. Own it forever.",
+        text: "Start free forever, or unlock MacHalo Pro once for $5.99 (5,99 €) with zero subscription. Mac App Store Pro owners also unlock the Direct Website Edition (AppleSMC Fan Control, pf Firewall & LAN Scanner) for free.",
+        image: "media/machalo-pro-vs-direct.jpg",
+      },
+    ],
+    gallery: [
+      { src: "media/machalo-glass-menus.jpg", alt: "Pure Liquid Glass translucent menu bar popovers (Overview & Controls at 0% tint)" },
+      { src: "media/machalo-widgets.jpg", alt: "All 9 live Liquid Glass desktop widgets on real macOS wallpaper" },
+      { src: "media/machalo-overview-sensors.jpg", alt: "Pure OLED Overview & Sensors: Apple Silicon CPU, GPU, SSD Health, USB-PD 65W & ProMotion 120 Hz" },
+      { src: "media/machalo-lookfeel.jpg", alt: "Look & Feel Studio: Pure Glass, Smoked Glass, Pure OLED, halos, color themes & widgets" },
+      { src: "media/machalo-ai.jpg", alt: "Private AI Advisor with Local Ollama / LM Studio, Voice Dictation & optional Multi-Cloud BYOK" },
+      { src: "media/machalo-firewall.jpg", alt: "Built-in Apple NetworkExtension Content Filter Firewall inside MacHalo Studio" },
+      { src: "media/machalo-pro-vs-direct.jpg", alt: "MacHalo Pro ($5.99 one-time) plus free Direct Edition Power Bonus for App Store Pro owners" },
+    ],
+    faq: [
+      {
+        q: "Is MacHalo a subscription?",
+        a: "No. MacHalo is free forever for core telemetry, 4 desktop widgets, Dynamic Island HUD, Disk Analyzer, Clean App Uninstaller, Memory Inspector, Network Stability and Local Ollama AI. MacHalo Pro is a single one-time lifetime purchase ($5.99 / 5,99 €) — no recurring fees.",
+      },
+      {
+        q: "What is the difference between the Mac App Store version and the Direct Edition?",
+        a: "The Mac App Store edition runs strictly inside the macOS App Sandbox using official Apple APIs (all 9 widgets, Disk + App Uninstaller via user-selected folders, Memory, NetworkExtension Firewall, Crash Decoder, Local & Cloud AI). Buying Pro on the Mac App Store also unlocks the Direct Website Edition for free (automatic App Store receipt verification), adding unsandboxed power tools: AppleSMC Manual Fan Control, Kernel pf + /etc/hosts Firewall, Per-App Live Traffic, and LAN Device Scanner.",
+      },
+      {
+        q: "Which Macs are supported?",
+        a: "MacHalo is built natively in Swift & SwiftUI for Apple Silicon Macs (M1, M2, M3, M4, and M5 series) running macOS 14.0 Sonoma or later.",
+      },
+      {
+        q: "Does MacHalo collect any personal data or telemetry?",
+        a: "Never. Zero analytics SDKs, zero accounts, zero cloud telemetry. All hardware metrics and SQLite history stay locally on your Mac. Optional AI features run locally via Ollama / LM Studio, or connect directly from your Mac to your own API key.",
+      },
+      {
+        q: "How are my settings backed up if I reinstall or switch Macs?",
+        a: "macOS preserves your local preferences on reinstall, and Settings includes 1-click Profile Export & Import (save directly to iCloud Drive) so your theme, halos, layouts and widgets transfer cleanly without ever exporting secrets or API keys.",
+      },
+    ],
+    links: {
+      support: "https://www.charlesmillet.com/apps/machalo/support.html",
+      privacy: "https://www.charlesmillet.com/apps/machalo/privacy.html",
+      terms: "https://www.charlesmillet.com/apps/machalo/terms.html",
+    },
+    note: "Requires macOS 14.0 or later on Apple Silicon. Manual AppleSMC fan control, kernel pf firewall, per-app traffic and LAN scanning are exclusive to the Direct Edition outside the Mac App Store.",
+  },
+
+  {
     slug: "folio-player-plus",
     name: "Folio Player Plus",
     status: "soon",

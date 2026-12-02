@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MacHalo Terms &amp; Disclaimer (EULA v1.0)</title>
+<meta name="description" content="End-User License Agreement (EULA) and safety disclaimers for MacHalo and MacHalo Lite by Charles Millet.">
+<link rel="canonical" href="https://www.charlesmillet.com/apps/machalo/terms.html">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  .doc-wrap { max-width: 780px; margin: 0 auto; padding: 120px 24px 80px; }
+  .doc-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255,212,82,0.12); color: #ffd452; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+  .doc-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); border-radius: 20px; padding: 26px; margin-top: 20px; }
+  .doc-card h2 { font-size: 19px; margin-bottom: 10px; }
+  .doc-card p, .doc-card li { color: rgba(255,255,255,0.74); line-height: 1.65; font-size: 15.5px; }
+  .doc-card ul { padding-left: 20px; margin-top: 8px; display: grid; gap: 8px; }
+</style>
+</head>
+<body class="theme-dark" style="--accent:#40e0ff;--accent-2:#b44dff">
+
+<header class="gnav dark">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>Charles Millet</a>
+    <ul id="gnav-list">
+      <li><a href="./">MacHalo Overview</a></li>
+      <li><a href="./support.html">Support</a></li>
+      <li><a href="./privacy.html">Privacy</a></li>
+      <li><a href="./terms.html" aria-current="page">Terms</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="doc-wrap">
+  <div class="doc-badge">EULA &amp; Disclaimers · Version 1.0 · December 2026</div>
+  <h1 class="h2" style="margin-bottom:14px">Terms of Use &amp; Disclaimers</h1>
+  <p class="lead muted">© 2026 Charles Millet. All rights reserved. By downloading, installing, or using MacHalo or MacHalo Lite, you agree to the terms below (in addition to Apple's Standard EULA for Mac App Store downloads).</p>
+
+  <section class="doc-card">
+    <h2>1. Copyright &amp; License Grant</h2>
+    <p>MacHalo (code, binaries, visual design, icons, and documentation) is licensed, not sold, and remains the intellectual property of Charles Millet.</p>
+    <ul>
+      <li><strong>Free Tier:</strong> Personal, non-exclusive, non-transferable license for personal Apple Silicon Macs.</li>
+      <li><strong>MacHalo Pro (One-Time Purchase):</strong> Perpetual v1.x license for Pro features via Apple StoreKit 2 (Mac App Store Usage Rules) or Lemon Squeezy (Direct Edition, transferable by deactivating in Settings). No reselling, redistributing, or sharing license keys.</li>
+    </ul>
+  </section>
+
+  <section class="doc-card">
+    <h2>2. Hardware &amp; Thermal Control Disclaimer (Direct Edition)</h2>
+    <p>Manual AppleSMC fan control (Direct Edition only, Macs with active cooling fans) overrides macOS's automatic thermal curve. Setting fan speeds too low may cause thermal throttling or overheating, and sustained maximum RPM increases acoustic noise and fan wear. Although MacHalo clamps RPM targets to hardware min/max limits and restores Automatic mode on quit via a session watchdog, manual fan control is used strictly at your own risk.</p>
+  </section>
+
+  <section class="doc-card">
+    <h2>3. Firewall &amp; Network Utilities Disclaimer</h2>
+    <p>MacHalo's Content Filter Firewall (Mac App Store via Apple NetworkExtension) and Kernel <code>pf</code> / <code>/etc/hosts</code> / <code>socketfilterfw</code> controls (Direct Edition) are local diagnostic utilities — <strong>not</strong> an antivirus, malware scanner, IDS/IPS, or VPN. Features such as iCloud Private Relay, encrypted DNS (DoH), VPNs, or rotating CDN IPs may bypass local rules. Use the Direct Edition LAN scanner only on networks you own or are authorized to inspect.</p>
+  </section>
+
+  <section class="doc-card">
+    <h2>4. Disk Analyzer, App Uninstaller &amp; Backups</h2>
+    <p>Disk Analyzer is read-only by default, and App Uninstaller moves confirmed items safely to the macOS Trash. Because leftover detection uses heuristics, always review selected paths and maintain current backups before emptying Trash or thinning local Time Machine snapshots (<code>tmutil</code>, Direct Edition — irreversible).</p>
+  </section>
+
+  <section class="doc-card">
+    <h2>5. AI Advisor</h2>
+    <p>AI summaries and explanations (local or optional BYOK cloud models) are informational only and may contain inaccuracies. Optional 1-click actions execute only upon your explicit click.</p>
+  </section>
+
+  <section class="doc-card">
+    <h2>6. Warranty, Liability &amp; Governing Law</h2>
+    <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, MACHALO IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND. THE DEVELOPER SHALL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES. NOTHING HEREIN EXCLUDES LIABILITY THAT CANNOT LAWFULLY BE EXCLUDED UNDER MANDATORY LAW (INCLUDING EU / FRENCH STATUTORY CONSUMER RIGHTS). NOT FOR SAFETY-CRITICAL USE.</p>
+    <p style="margin-top:10px">Governed by the laws of France (without prejudice to mandatory local consumer protections). Apple, Mac, macOS, Apple Silicon, AirPods, and Mac App Store are trademarks of Apple Inc. Contact: <a href="mailto:charlesmillet@me.com" style="color:#40e0ff">charlesmillet@me.com</a>.</p>
+  </section>
+</main>
+
+<footer class="footer dark">
+  <div class="wrap">
+    <p class="muted">© 2026 Charles Millet. All rights reserved. · <a href="./support.html" style="color:#40e0ff">Support</a> · <a href="./privacy.html" style="color:#40e0ff">Privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>

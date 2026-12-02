@@ -213,7 +213,7 @@ const appPage = (a) => {
   const sections = [
     ["overview", "Overview"],
     ["features", "Features"],
-    a.story && ["devices", "Devices"],
+    a.story && ["devices", a.storyLabel || "Devices"],
     a.cast && ["cast", "Characters"],
     (a.gallery || a.film) && ["gallery", a.film ? "Film" : "Gallery"],
     a.faq && ["faq", "FAQ"],
@@ -384,6 +384,7 @@ ${gnav(root, a.slug, a.theme === "dark")}
         ${storeButton(a)}
         ${a.links?.support ? `<a class="link" href="${esc(a.links.support)}">Support</a>` : ""}
         ${a.links?.privacy ? `<a class="link" href="${esc(a.links.privacy)}">Privacy</a>` : ""}
+        ${a.links?.terms ? `<a class="link" href="${esc(a.links.terms)}">Terms</a>` : ""}
       </div>
     </div>
   </section>

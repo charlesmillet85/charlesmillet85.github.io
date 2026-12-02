@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MacHalo Privacy Policy — Zero Tracking, Local First</title>
+<meta name="description" content="MacHalo Privacy Policy: zero analytics, zero accounts, zero tracking. All Apple Silicon telemetry, history, and local AI stay on your Mac.">
+<link rel="canonical" href="https://www.charlesmillet.com/apps/machalo/privacy.html">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  .doc-wrap { max-width: 780px; margin: 0 auto; padding: 120px 24px 80px; }
+  .doc-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(62,242,176,0.12); color: #3ef2b0; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+  .doc-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); border-radius: 20px; padding: 26px; margin-top: 20px; }
+  .doc-card h2 { font-size: 19px; margin-bottom: 10px; }
+  .doc-card p, .doc-card li { color: rgba(255,255,255,0.74); line-height: 1.65; font-size: 15.5px; }
+  .doc-card ul { padding-left: 20px; margin-top: 8px; display: grid; gap: 8px; }
+</style>
+</head>
+<body class="theme-dark" style="--accent:#40e0ff;--accent-2:#b44dff">
+
+<header class="gnav dark">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>Charles Millet</a>
+    <ul id="gnav-list">
+      <li><a href="./">MacHalo Overview</a></li>
+      <li><a href="./support.html">Support</a></li>
+      <li><a href="./privacy.html" aria-current="page">Privacy</a></li>
+      <li><a href="./terms.html">Terms</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="doc-wrap">
+  <div class="doc-badge">Privacy Policy · Version 1.0 · Effective December 2026</div>
+  <h1 class="h2" style="margin-bottom:14px">MacHalo Privacy Policy</h1>
+  <p class="lead muted">Data Not Collected. Zero analytics, zero accounts, zero tracking SDKs. Everything MacHalo monitors stays strictly on your Mac.</p>
+
+  <section class="doc-card">
+    <h2>1. Data Controller &amp; Contact</h2>
+    <p>MacHalo (both the Mac App Store Edition and the Direct Website Edition) is developed and published independently by <strong>Charles Millet</strong> (France).<br>
+    Privacy &amp; Support Contact: <a href="mailto:charlesmillet@me.com" style="color:#40e0ff">charlesmillet@me.com</a>.</p>
+  </section>
+
+  <section class="doc-card">
+    <h2>2. Data Not Collected</h2>
+    <ul>
+      <li>MacHalo does <strong>not</strong> collect, sell, rent, or transmit analytics, behavioral telemetry, device fingerprints, advertising identifiers, or crash logs to the developer.</li>
+      <li>All hardware telemetry (CPU, GPU, memory, battery, power, storage, thermal state, network throughput) and local SQLite history remain exclusively inside your Mac's local storage.</li>
+      <li>No user account or sign-in is required to use MacHalo.</li>
+    </ul>
+  </section>
+
+  <section class="doc-card">
+    <h2>3. Optional macOS Permissions</h2>
+    <p>Every macOS permission requested by MacHalo is strictly optional and used only for its stated on-device feature:</p>
+    <ul>
+      <li><strong>Bluetooth:</strong> Reads battery levels of connected AirPods and Bluetooth peripherals locally.</li>
+      <li><strong>Location (When In Use):</strong> Used solely by macOS CoreWLAN to display your current Wi-Fi network name (SSID). Location coordinates are never stored or transmitted.</li>
+      <li><strong>Microphone &amp; Speech Recognition:</strong> Activated only when you click the dictation microphone button inside Ask Anything.</li>
+      <li><strong>User-Selected Folders (NSOpenPanel / Security-Scoped Bookmarks):</strong> Used in the Mac App Store sandbox only when you explicitly grant folder access for Disk Analyzer, Clean App Uninstaller, or Crash Reports.</li>
+    </ul>
+  </section>
+
+  <section class="doc-card">
+    <h2>4. Optional AI Features (Local &amp; Bring-Your-Own-Key)</h2>
+    <ul>
+      <li><strong>Local AI (Ollama / LM Studio):</strong> Communicates exclusively with <code>127.0.0.1</code> (localhost) on your own Mac. Zero data leaves your machine.</li>
+      <li><strong>Optional Cloud AI (BYOK):</strong> If you explicitly enter your own API key or sign in to a third-party provider (OpenAI, Anthropic, Google Gemini, OpenRouter), your prompts and selected hardware snapshot go directly from your Mac to that provider under their privacy policy. There is no MacHalo middleman server. Credentials are stored strictly in the macOS Keychain.</li>
+    </ul>
+  </section>
+
+  <section class="doc-card">
+    <h2>5. Purchases &amp; Licensing</h2>
+    <ul>
+      <li><strong>Mac App Store Edition:</strong> Purchases and restores are processed exclusively by Apple via StoreKit 2. The developer never receives your payment details.</li>
+      <li><strong>Direct Website Edition:</strong> Optional Pro license checkout and key validation are processed by Lemon Squeezy (Merchant of Record). Only your license key and generated instance ID are stored locally in the macOS Keychain.</li>
+    </ul>
+  </section>
+
+  <section class="doc-card">
+    <h2>6. Opt-In Support &amp; Diagnostic Emails</h2>
+    <p>If you choose to click <strong>Support</strong>, <strong>Suggestion</strong>, or <strong>Diagnostic</strong> in Settings, MacHalo opens your Mail app with a prefilled, anonymized summary for your review. Nothing is ever sent automatically. Emails you send to <a href="mailto:charlesmillet@me.com" style="color:#40e0ff">charlesmillet@me.com</a> are used strictly to answer your request and may be deleted upon request under GDPR / applicable privacy laws.</p>
+  </section>
+</main>
+
+<footer class="footer dark">
+  <div class="wrap">
+    <p class="muted">© 2026 Charles Millet. All rights reserved. · <a href="./support.html" style="color:#40e0ff">Support</a> · <a href="./terms.html" style="color:#40e0ff">Terms</a></p>
+  </div>
+</footer>
+</body>
+</html>
