@@ -13,7 +13,7 @@ export const site = {
   title: "Charles Millet — Apps",
   description:
     "Independent apps for iPhone, iPad, Mac, Apple TV and Apple Vision Pro, designed and built by Charles Millet.",
-  url: "https://charlesmillet85.github.io/",
+  url: "https://www.charlesmillet.com/",
   email: "charlesmillet@me.com",
 };
 
@@ -113,7 +113,7 @@ export const apps = [
   {
     slug: "machalo",
     name: "MacHalo",
-    fullName: "MacHalo — Apple Silicon Control Center",
+    fullName: "MacHalo — Apple Silicon Cockpit",
     status: "soon",
     theme: "dark",
     accent: "#40e0ff",
@@ -125,44 +125,55 @@ export const apps = [
     kicker: "Liquid Glass Cockpit · Your Own AI · Apple Silicon",
     storyLabel: "Inside",
     intro:
-      "A comprehensive Apple Silicon cockpit with every sensor, widget, and diagnostic in Liquid Glass — and for the first time, you can actually use all that data with your own AI (ChatGPT, Claude, Gemini, or local Ollama). Free forever, or $5.99 once.",
+      "A comprehensive Apple Silicon cockpit in crystal-clear Liquid Glass — live CPU, GPU, Unified Memory, battery, SSD health, 9 desktop widgets, disk & app uninstaller, and firewall — with all your live hardware data finally usable with your own AI (ChatGPT, Claude, Gemini, or local Ollama). Free forever, or $5.99 once.",
     statement:
-      "Every other Mac monitor dumps raw numbers and cryptic crash logs on you. MacHalo gives you the full Liquid Glass cockpit — and lets you actually put all that data to work with your own AI, for $5.99 once.",
+      "Every sensor, vital, and diagnostic inside your Mac, gathered in one native Liquid Glass cockpit — and ready to work directly with your own AI, for $5.99 once.",
+    seo: {
+      title: "MacHalo — Apple Silicon Mac Monitor, Liquid Glass Widgets & AI Cockpit",
+      description:
+        "The inside of your Mac, decoded. Real-time Apple Silicon CPU, GPU, RAM, SSD & USB-PD telemetry, 9 transparent Liquid Glass desktop widgets, Clean App Uninstaller, Firewall, and AI Crash Decoder using your own AI (ChatGPT, Claude, Gemini, or Ollama). Free, or $5.99 one-time.",
+      keywords:
+        "MacHalo, Mac system monitor, Apple Silicon monitor, macOS Liquid Glass widgets, Mac desktop widgets, Mac menu bar stats, CPU GPU RAM monitor Mac, Mac AI diagnostics, Ollama VRAM Mac, Mac crash report decoder, Mac app uninstaller, APFS disk analyzer, macOS firewall, M1 M2 M3 M4 M5 telemetry, one-time purchase Mac utility",
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "macOS 14.0 or later (Apple Silicon)",
+      price: "5.99",
+      currency: "USD",
+    },
     hero: { type: "image", src: "media/machalo-hero.jpg", poster: "media/machalo-hero.jpg" },
     tileImage: "media/machalo-tile.png",
     features: [
       {
         title: "True 0%-Tint Liquid Glass & Halos",
         img: "media/machalo-feat-glass.png",
-        text: "Melt your menu bar into your wallpaper with real translucent frosted glass — or flip to Smoked Glass or Pure OLED in one click, with synchronized color themes and luminous halos everywhere.",
+        text: "Real macOS frosted glass at 0% tint refracts your wallpaper right through your menu bar cockpit — or switch to Smoked Glass or Pure OLED in one click, with synchronized color themes and luminous halos everywhere.",
       },
       {
-        title: "Bring Your Own AI & Voice",
+        title: "Use All Your Data With Your Own AI",
         img: "media/machalo-feat-studio.png",
-        text: "Plug in your own ChatGPT, Claude, Gemini, OpenRouter account/key, or local Ollama / LM Studio — ask your Mac anything by voice or text, run a 1-click Health Check, and decode crash logs in plain English.",
+        text: "Connect your own ChatGPT, Claude, Gemini, OpenRouter account/key, or local Ollama / LM Studio — ask your Mac anything by voice or text with live hardware context, run a 1-click Health Check, and decode crash logs in plain English.",
       },
       {
         title: "9 Live Liquid Glass Desktop Widgets",
         img: "media/machalo-feat-widgets.png",
-        text: "Uniform, snap-to-grid translucent cards floating cleanly on your wallpaper for Vitals, Thermal, Battery, Quick Controls, Network, SSD, Activity, AirPods & live local LLM VRAM budget.",
+        text: "Uniform, snap-to-grid translucent cards floating cleanly on your wallpaper for System Halo, Thermal, Battery & Power, Quick Controls, Network & Wi-Fi, Storage & SSD, Activity, AirPods & live local LLM VRAM budget.",
       },
       {
-        title: "Deep Apple Silicon Sensors & Studio",
+        title: "Complete Apple Silicon Studio",
         img: "media/machalo-feat-sensors.png",
-        text: "P/E/Super cores, Metal GPU & ANE, Unified Memory, S.M.A.R.T. SSD health, USB-PD wattage, 120 Hz ProMotion, plus APFS Disk Analyzer, Reversible Trash Uninstaller & Content Filter Firewall.",
+        text: "P/E/Super cores, Metal GPU & ANE, Unified Memory, S.M.A.R.T. SSD health, USB-PD wattage, 120 Hz ProMotion, APFS Disk Analyzer, Reversible Trash App Uninstaller, Memory Inspector & Content Filter Firewall.",
       },
     ],
     story: [
       {
         kicker: "Design · Pure Liquid Glass",
         title: "Crafted to belong on your desktop.",
-        text: "Zero grey clutter. Real macOS frosted glass at 0% tint refracts your wallpaper right through Overview, Controls, AirPods battery, Mic mute and Keep Awake — or switch to Pure OLED in one click.",
+        text: "True macOS frosted glass at 0% tint lets your wallpaper shine right through Overview, Controls, AirPods battery, Mic mute, and Keep Awake — or switch to Pure OLED in one click.",
         image: "media/machalo-story-glass.png",
       },
       {
         kicker: "AI · The Inside, Decoded",
-        title: "Your Mac, explained in plain English.",
-        text: "Run a 1-click Mac Health Check, speak with Voice Dictation, spot apps blocking sleep, and decode cryptic .ips crash logs using ChatGPT, Claude, Gemini, or local Ollama / LM Studio.",
+        title: "Turn live telemetry into clear answers.",
+        text: "Feed your Mac's real-time hardware snapshot directly to your own AI — run a 1-click Mac Health Check, speak with Voice Dictation, spot sleep assertions, and decode .ips crash logs using ChatGPT, Claude, Gemini, or local Ollama.",
         image: "media/machalo-story-studio.png",
       },
       {
@@ -173,8 +184,8 @@ export const apps = [
       },
       {
         kicker: "Apple Silicon · One-Time Pro",
-        title: "Deep hardware telemetry. Zero subscriptions.",
-        text: "Built natively in Swift for M1 through M5. Start free forever, or unlock Pro once for $5.99 (5,99 €) — including a free Direct Edition Power Bonus (AppleSMC Fan Control, pf Firewall & LAN Scanner) for App Store Pro owners.",
+        title: "Complete cockpit. One-time $5.99.",
+        text: "Built natively in Swift for M1 through M5. Start free forever, or unlock MacHalo Pro once for $5.99 (5,99 €) with no subscription — including a free Direct Edition Power Bonus (AppleSMC Fan Control, pf Firewall & LAN Scanner) for Mac App Store Pro owners.",
         image: "media/machalo-story-telemetry.png",
       },
     ],

@@ -23,26 +23,34 @@ const icon = {
 };
 
 /* ---------- shared pieces ---------- */
-const head = ({ title, description, root, accent, image, canonical }) => `<!doctype html>
+const head = ({ title, description, keywords, root, accent, image, canonical, jsonLd }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+${keywords ? `<meta name="keywords" content="${esc(keywords)}">` : ""}
+<meta name="author" content="${esc(site.name)}">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="${esc(canonical)}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 ${image ? `<meta property="og:image" content="${esc(site.url + image)}">` : ""}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+${image ? `<meta name="twitter:image" content="${esc(site.url + image)}">` : ""}
 <meta name="theme-color" content="${esc(accent || "#0b0b0e")}">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="${root}assets/site.css">
+${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ""}
 </head>`;
 
 const gnav = (root, current, dark) => `
@@ -232,13 +240,53 @@ const appPage = (a) => {
     return `<div class="expand-inner"><img src="${A(h.src)}" alt=""></div>`;
   })();
 
+  const canonicalUrl = `${site.url}apps/${a.slug}/`;
+  const ogImage = `assets/${a.hero.poster || a.gallery?.[0]?.src || a.icon}`;
+  const jsonLd = a.seo
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: a.name,
+          alternateName: a.fullName || a.name,
+          description: a.seo.description || a.intro,
+          url: canonicalUrl,
+          image: site.url + ogImage,
+          applicationCategory: a.seo.applicationCategory || "UtilitiesApplication",
+          operatingSystem: a.seo.operatingSystem || a.platforms.join(", "),
+          author: { "@type": "Person", name: site.name, url: site.url },
+          offers: [
+            { "@type": "Offer", price: "0", priceCurrency: a.seo.currency || "USD", name: `${a.name} Free` },
+            ...(a.seo.price
+              ? [{ "@type": "Offer", price: a.seo.price, priceCurrency: a.seo.currency || "USD", name: `${a.name} Pro (One-Time)` }]
+              : []),
+          ],
+        },
+        ...(a.faq?.length
+          ? [
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: a.faq.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+              },
+            ]
+          : []),
+      ]
+    : null;
+
   return `${head({
-    title: `${a.fullName || a.name} — ${a.tagline}`,
-    description: a.intro,
+    title: a.seo?.title || `${a.fullName || a.name} — ${a.tagline}`,
+    description: a.seo?.description || a.intro,
+    keywords: a.seo?.keywords,
     root,
     accent: a.accent,
-    canonical: `${site.url}apps/${a.slug}/`,
-    image: `assets/${a.hero.poster || a.gallery?.[0]?.src || a.icon}`,
+    canonical: canonicalUrl,
+    image: ogImage,
+    jsonLd,
   })}
 <body class="theme-${a.theme}${a.compact ? " compact" : ""}" style="${accentVars(a)}">
 ${gnav(root, a.slug, a.theme === "dark")}
@@ -430,4 +478,20 @@ for (const a of apps) {
   mkdirSync(`apps/${a.slug}`, { recursive: true });
   writeFileSync(`apps/${a.slug}/index.html`, appPage(a));
 }
-console.log(`Built index.html, 404.html and ${apps.length} app pages.`);
+
+// Generate SEO sitemap.xml & robots.txt for www.charlesmillet.com
+const sitemapUrls = [
+  site.url,
+  ...apps.map((a) => `${site.url}apps/${a.slug}/`),
+  `${site.url}apps/machalo/support.html`,
+  `${site.url}apps/machalo/privacy.html`,
+  `${site.url}apps/machalo/terms.html`,
+];
+const today = new Date().toISOString().slice(0, 10);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
+  .map((u, i) => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod><priority>${i === 0 ? "1.0" : u.includes("/machalo/") ? "0.9" : "0.8"}</priority></url>`)
+  .join("\n")}\n</urlset>\n`;
+writeFileSync("sitemap.xml", sitemap);
+writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site.url}sitemap.xml\n`);
+
+console.log(`Built index.html, 404.html, sitemap.xml, robots.txt and ${apps.length} app pages.`);
