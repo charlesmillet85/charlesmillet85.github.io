@@ -42,7 +42,7 @@
     --mh-c5: #ff9e5c;
     --mh-mint: #3ef2b0;
     --mh-gold: #ffd452;
-    --pg-tint: 0.14;
+    --pg-tint: 0.04;
     --pg-blur: 14px;
     --pg-halo: 1;
   }
@@ -58,10 +58,9 @@
 
   @keyframes mhSpin { to { --mh-angle: 360deg; } }
 
-  /* Luminous rotating prismatic glass edge */
+  /* Luminous rotating prismatic glass edge (never breaks backdrop-filter on .lg-obj!) */
   .mh-prism {
     position: relative;
-    isolation: isolate;
   }
   .mh-prism::before {
     content: "";
@@ -74,11 +73,11 @@
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     animation: mhSpin 9s linear infinite;
-    opacity: calc(0.92 * var(--pg-halo));
+    opacity: calc(0.95 * var(--pg-halo));
     pointer-events: none;
     z-index: 4;
   }
-  .mh-prism::after {
+  .mh-prism:not(.lg-obj)::after {
     content: "";
     position: absolute;
     inset: -16px;
@@ -89,6 +88,15 @@
     animation: mhSpin 9s linear infinite;
     pointer-events: none;
     z-index: -1;
+  }
+  /* Keep System Halo & prismatic glass pods crystal-clear Pure Liquid Glass */
+  .lg-obj.mh-prism {
+    border-color: transparent;
+    box-shadow:
+      0 34px 80px rgba(0, 0, 0, 0.42),
+      0 0 28px color-mix(in srgb, var(--mh-c1) 22%, transparent),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.46),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.10);
   }
 
   /* ===================================================================== */
@@ -498,8 +506,8 @@
     width: 286px;
     padding: 18px 20px;
     border-radius: 24px;
-    --obj-tint: 0.14;
-    --obj-blur: 13px;
+    --obj-tint: 0.08;
+    --obj-blur: 11px;
     border-color: color-mix(in srgb, var(--p-col, var(--mh-c1)) 52%, rgba(255, 255, 255, 0.34));
     display: flex;
     flex-direction: column;
@@ -1134,11 +1142,11 @@
             <!-- 2. Metal GPU 180° Sweeping Arc Gauge with Beam -->
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-c3)">
               <div class="pod-top"><span class="pod-name">GPU · Metal 4</span><span class="pod-pill">50%</span></div>
-              <svg viewBox="0 0 180 78" style="width:170px;height:68px;display:block;margin:-2px auto">
-                <path d="M 18 70 A 72 72 0 0 1 162 70" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="11" stroke-linecap="round"/>
-                <path d="M 18 70 A 72 72 0 0 1 90 -2" fill="none" stroke="var(--mh-c1)" stroke-width="11" stroke-linecap="round"/>
-                <polygon points="90,70 76,6 104,6" fill="var(--mh-c1)" opacity="0.22"/>
-                <circle cx="90" cy="8" r="5" fill="#fff"/>
+              <svg viewBox="0 0 180 96" style="width:170px;height:78px;display:block;margin:-2px auto;overflow:visible">
+                <path d="M 22 84 A 68 68 0 0 1 158 84" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="10" stroke-linecap="round"/>
+                <path d="M 22 84 A 68 68 0 0 1 90 16" fill="none" stroke="var(--mh-c1)" stroke-width="10" stroke-linecap="round"/>
+                <polygon points="90,84 78,20 102,20" fill="var(--mh-c1)" opacity="0.22"/>
+                <circle cx="90" cy="16" r="5" fill="#fff"/>
               </svg>
               <div class="pod-meta"><span style="color:var(--mh-c3);font-weight:700">● ANE ready</span><span>20c · 1.5 GB</span></div>
             </div>
@@ -1202,7 +1210,7 @@
             </div>
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-c3)">
               <div class="pod-top"><span class="pod-name">GPU · Metal 4</span><span class="pod-pill">50%</span></div>
-              <svg viewBox="0 0 180 78" style="width:170px;height:68px;display:block;margin:-2px auto"><path d="M 18 70 A 72 72 0 0 1 162 70" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="11" stroke-linecap="round"/><path d="M 18 70 A 72 72 0 0 1 90 -2" fill="none" stroke="var(--mh-c1)" stroke-width="11" stroke-linecap="round"/><polygon points="90,70 76,6 104,6" fill="var(--mh-c1)" opacity="0.22"/><circle cx="90" cy="8" r="5" fill="#fff"/></svg>
+              <svg viewBox="0 0 180 96" style="width:170px;height:78px;display:block;margin:-2px auto;overflow:visible"><path d="M 22 84 A 68 68 0 0 1 158 84" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="10" stroke-linecap="round"/><path d="M 22 84 A 68 68 0 0 1 90 16" fill="none" stroke="var(--mh-c1)" stroke-width="10" stroke-linecap="round"/><polygon points="90,84 78,20 102,20" fill="var(--mh-c1)" opacity="0.22"/><circle cx="90" cy="16" r="5" fill="#fff"/></svg>
               <div class="pod-meta"><span style="color:var(--mh-c3);font-weight:700">● ANE ready</span><span>20c · 1.5 GB</span></div>
             </div>
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-c1)">
@@ -1491,8 +1499,8 @@
 
         <div class="pg-slider-wrap">
           <span>Tint</span>
-          <input id="pg-opacity" type="range" min="0" max="94" value="14" aria-label="Glass tint opacity">
-          <strong id="pg-opacity-val">14%</strong>
+          <input id="pg-opacity" type="range" min="0" max="94" value="4" aria-label="Glass tint opacity">
+          <strong id="pg-opacity-val">4%</strong>
         </div>
 
         <div class="pg-slider-wrap">
@@ -2101,7 +2109,7 @@
   const blurVal = document.getElementById("pg-blur-val");
 
   const presets = {
-    glass:  { tint: 14, blur: 14, halo: 1.0 },
+    glass:  { tint: 4,  blur: 12, halo: 1.0 },
     smoked: { tint: 42, blur: 20, halo: 0.9 },
     oled:   { tint: 92, blur: 0,  halo: 1.08 },
   };
