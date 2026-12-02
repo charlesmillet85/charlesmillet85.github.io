@@ -558,6 +558,38 @@
     background: var(--p-col, var(--mh-c1));
     box-shadow: 0 0 10px color-mix(in srgb, var(--p-col, var(--mh-c1)) 65%, transparent);
   }
+  /* Rich MacHalo Pod Graph Primitives */
+  .pod-dials-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-items: center; }
+  .pod-dial-svg { width: 72px; height: 72px; display: block; margin: 0 auto; }
+  .pod-dial-v { font-size: 15px; font-weight: 800; fill: #fff; font-variant-numeric: tabular-nums; }
+  .pod-dial-k { font-size: 7.5px; font-weight: 700; fill: rgba(255,255,255,0.70); letter-spacing: 0.08em; }
+  .pod-eq-dots { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; align-items: end; height: 34px; }
+  .pod-eq-dots i { display: block; border-radius: 999px; background: var(--p-col, var(--mh-c1)); box-shadow: 0 0 8px color-mix(in srgb, var(--p-col, var(--mh-c1)) 55%, transparent); }
+  .pod-seg-meter { display: grid; grid-template-columns: repeat(18, 1fr); gap: 3px; height: 14px; }
+  .pod-seg-meter i { display: block; border-radius: 3px; background: rgba(255,255,255,0.14); }
+  .pod-seg-meter i.c1 { background: var(--mh-c1); box-shadow: 0 0 6px var(--mh-c1); }
+  .pod-seg-meter i.c2 { background: var(--mh-mint); box-shadow: 0 0 6px var(--mh-mint); }
+  .pod-seg-meter i.c3 { background: var(--mh-gold); box-shadow: 0 0 6px var(--mh-gold); }
+  .pod-seg-meter i.c4 { background: var(--mh-c5); box-shadow: 0 0 6px var(--mh-c5); }
+  .pod-vbars { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; align-items: end; height: 42px; }
+  .pod-vbars i { display: block; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, var(--mh-c1), var(--mh-c3)); }
+  .pod-stacked { display: flex; gap: 3px; height: 9px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,0.12); }
+  .pod-stacked i { display: block; height: 100%; border-radius: 999px; }
+  .pod-chips-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .pod-chip { padding: 6px 7px; border-radius: 11px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16); text-align: center; }
+  .pod-chip b { display: block; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .pod-chip small { font-size: 9px; opacity: 0.72; text-transform: uppercase; letter-spacing: 0.05em; }
+  .pod-tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .pod-tier { padding: 5px 4px; border-radius: 9px; font-size: 10.5px; font-weight: 800; text-align: center; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.68); }
+  .pod-tier.on { background: color-mix(in srgb, var(--mh-c3) 34%, rgba(255,255,255,0.12)); border-color: var(--mh-c3); color: #fff; box-shadow: 0 0 12px color-mix(in srgb, var(--mh-c3) 45%, transparent); }
+  .pod-island-sim { margin: 2px auto; padding: 7px 14px; border-radius: 999px; background: #040407; border: 1px solid rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; font-weight: 700; box-shadow: 0 10px 24px rgba(0,0,0,0.6); }
+  .pod-wave { display: flex; align-items: center; justify-content: center; gap: 4px; height: 34px; }
+  .pod-wave i { width: 4px; border-radius: 999px; background: linear-gradient(180deg, var(--mh-c1), var(--mh-c4)); }
+  .pod-theme-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 0; }
+  .pod-theme-orb { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45); box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+  .hero-controls-bar { margin: 38px auto 0; width: fit-content; max-width: calc(100% - 24px); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; padding: 9px 16px; border-radius: 999px; background: rgba(8, 10, 16, 0.50); backdrop-filter: blur(18px) saturate(175%); -webkit-backdrop-filter: blur(18px) saturate(175%); border: 1px solid rgba(255, 255, 255, 0.26); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42); }
+  .hero-bar-sep { width: 1px; height: 22px; background: rgba(255,255,255,0.18); }
+  @media (max-width: 760px) { .hero-controls-bar { border-radius: 24px; } .hero-bar-sep { display: none; } }
 
   /* ===================================================================== */
   /* COMPARISON TABLE (FREE vs PRO MAS vs DIRECT BONUS)                    */
@@ -1079,264 +1111,337 @@
         <span style="color:var(--mh-mint)">USB-PD <strong>65W</strong></span>
       </div>
 
-      <!-- 3-Row Brick-Offset Moving Wall of Liquid Glass Cockpit Pods (Seamless Infinite Loop) -->
+      <!-- 3-Row Brick-Offset Moving Wall showcasing EVERY MacHalo graph type & theme -->
       <div class="pod-wall" aria-label="Scrolling wall of MacHalo Liquid Glass cockpit pods">
-        <!-- ROW 1: Left -> Right -->
+        <!-- ROW 1: Left -> Right (Dials, Arc Gauge, Core Equalizer, Segmented Meter, Ring + Stacked Bar, Waveform Bars) -->
         <div class="pod-row ltr-fast">
           <div class="pod-group">
-            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-c1)">
-              <div class="pod-top"><span class="pod-name">CPU Clusters</span><span class="pod-pill">18 Cores</span></div>
-              <div class="pod-val" style="color:var(--mh-c1)">21%</div>
-              <div class="pod-mini-bar"><div style="width:28%"></div></div>
-              <div class="pod-meta"><span>6× Super · 12× Perf</span><span>~0.1% overhead</span></div>
+            <!-- 1. Triple Ticked Circular Halo Dials -->
+            <div class="lg-obj mh-prism pod-brick wide-brick" style="--p-col:var(--mh-c1)">
+              <div class="pod-top"><span class="pod-name">System Halo · 3-Dial</span><span class="pod-pill">Live Dials</span></div>
+              <div class="pod-dials-row">
+                <svg class="pod-dial-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="31" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="5" stroke-dasharray="2.5 4.2"/><circle cx="40" cy="40" r="31" fill="none" stroke="var(--mh-c1)" stroke-width="5" stroke-linecap="round" stroke-dasharray="194.7" stroke-dashoffset="152" transform="rotate(-90 40 40)"/><text x="40" y="42" text-anchor="middle" class="pod-dial-v">21%</text><text x="40" y="53" text-anchor="middle" class="pod-dial-k">CPU</text></svg>
+                <svg class="pod-dial-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="31" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="5" stroke-dasharray="2.5 4.2"/><circle cx="40" cy="40" r="31" fill="none" stroke="var(--mh-c3)" stroke-width="5" stroke-linecap="round" stroke-dasharray="194.7" stroke-dashoffset="74" transform="rotate(-90 40 40)"/><text x="40" y="42" text-anchor="middle" class="pod-dial-v">62%</text><text x="40" y="53" text-anchor="middle" class="pod-dial-k">GPU</text></svg>
+                <svg class="pod-dial-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="31" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="5" stroke-dasharray="2.5 4.2"/><circle cx="40" cy="40" r="31" fill="none" stroke="var(--mh-c5)" stroke-width="5" stroke-linecap="round" stroke-dasharray="194.7" stroke-dashoffset="50" transform="rotate(-90 40 40)"/><text x="40" y="42" text-anchor="middle" class="pod-dial-v">74%</text><text x="40" y="53" text-anchor="middle" class="pod-dial-k">RAM</text></svg>
+              </div>
+              <div class="pod-meta"><span>Apple M5 Pro · 48 GB</span><span style="color:var(--mh-mint)">Nominal</span></div>
             </div>
+
+            <!-- 2. Metal GPU 180° Sweeping Arc Gauge -->
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-c3)">
-              <div class="pod-top"><span class="pod-name">Metal GPU &amp; ANE</span><span class="pod-pill">Metal 4</span></div>
-              <div class="pod-val" style="color:var(--mh-c3)">62%</div>
-              <div class="pod-mini-bar"><div style="width:62%"></div></div>
-              <div class="pod-meta"><span>20-Core GPU</span><span>ANE Ready</span></div>
+              <div class="pod-top"><span class="pod-name">Metal GPU Arc</span><span class="pod-pill">ANE Ready</span></div>
+              <svg viewBox="0 0 180 84" style="width:170px;height:74px;display:block;margin:-2px auto">
+                <path d="M 18 74 A 72 72 0 0 1 162 74" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="11" stroke-linecap="round"/>
+                <path d="M 18 74 A 72 72 0 0 1 142 26" fill="none" stroke="var(--mh-c3)" stroke-width="11" stroke-linecap="round"/>
+                <text x="90" y="64" text-anchor="middle" style="font-size:26px;font-weight:800;fill:#fff">62%</text>
+                <text x="90" y="79" text-anchor="middle" style="font-size:8.5px;font-weight:700;fill:rgba(255,255,255,0.72);letter-spacing:0.1em">20-CORE METAL 4</text>
+              </svg>
+              <div class="pod-meta"><span>896 MB alloc</span><span style="color:var(--mh-c3)">Neural Engine</span></div>
             </div>
-            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-c5)">
-              <div class="pod-top"><span class="pod-name">Unified Memory</span><span class="pod-pill">Normal</span></div>
-              <div class="pod-val">35.4 <span style="font-size:16px;opacity:0.7">/ 48 GB</span></div>
-              <div class="pod-mini-bar"><div style="width:74%"></div></div>
-              <div class="pod-meta"><span>App 14.2 · Wired 7.6 GB</span><span>0 MB Swap</span></div>
+
+            <!-- 3. CPU Per-Core Activity Equalizer Bars -->
+            <div class="lg-obj pod-brick" style="--p-col:var(--mh-c1)">
+              <div class="pod-top"><span class="pod-name">CPU Core Matrix</span><span class="pod-pill">18 Cores</span></div>
+              <div class="pod-eq-dots" aria-hidden="true">
+                <i style="height:28%"></i><i style="height:44%"></i><i style="height:22%"></i><i style="height:64%"></i>
+                <i style="height:82%;background:var(--mh-c2)"></i><i style="height:48%;background:var(--mh-c2)"></i>
+                <i style="height:92%;background:var(--mh-c3)"></i><i style="height:70%;background:var(--mh-c3)"></i>
+                <i style="height:54%"></i><i style="height:36%"></i><i style="height:76%;background:var(--mh-c4)"></i><i style="height:40%"></i>
+              </div>
+              <div class="pod-meta"><span>6× Super · 12× Perf</span><strong style="color:var(--mh-c1)">21%</strong></div>
             </div>
-            <div class="lg-obj pod-brick" style="--p-col:var(--mh-c3)">
-              <div class="pod-top"><span class="pod-name">AI VRAM Budget</span><span class="pod-pill">Local LLM</span></div>
-              <div class="pod-val" style="color:var(--mh-c3)">37.4 GB</div>
-              <div class="pod-mini-bar"><div style="width:78%"></div></div>
-              <div class="pod-meta"><span>Up to 70B Q4</span><span>22.3 GB free</span></div>
+
+            <!-- 4. Espresso 18-Segment Thermal Pill Meter -->
+            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-mint)">
+              <div class="pod-top"><span class="pod-name">Thermal Segmented Meter</span><span class="pod-pill">Nominal</span></div>
+              <div class="pod-seg-meter" aria-hidden="true">
+                <i class="c1"></i><i class="c1"></i><i class="c1"></i><i class="c1"></i><i class="c2"></i><i class="c2"></i><i class="c2"></i><i class="c3"></i><i class="c3"></i><i class="c4"></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="pod-meta"><span>macOS Thermal State</span><strong style="color:var(--mh-mint)">29.4°C Batt</strong></div>
             </div>
-            <div class="lg-obj pod-brick" style="--p-col:var(--mh-mint)">
-              <div class="pod-top"><span class="pod-name">Thermal State</span><span class="pod-pill">Nominal</span></div>
-              <div class="pod-val" style="color:var(--mh-mint)">Cool</div>
-              <div class="pod-mini-bar"><div style="width:24%"></div></div>
-              <div class="pod-meta"><span>Battery 29.4°C</span><span>macOS Managed</span></div>
+
+            <!-- 5. Unified Memory Ring + Multi-Color Stacked Bar -->
+            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-c2)">
+              <div class="pod-top"><span class="pod-name">Unified Memory</span><span class="pod-pill">35.4 / 48 GB</span></div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <svg style="width:52px;height:52px;flex:0 0 auto" viewBox="0 0 60 60"><circle cx="30" cy="30" r="23" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="6"/><circle cx="30" cy="30" r="23" fill="none" stroke="var(--mh-c2)" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="37.5" transform="rotate(-90 30 30)"/><text x="30" y="34" text-anchor="middle" style="font-size:13px;font-weight:800;fill:#fff">74%</text></svg>
+                <div style="flex:1;display:grid;gap:7px">
+                  <div class="pod-stacked"><i style="width:42%;background:var(--mh-c1)"></i><i style="width:24%;background:var(--mh-c2)"></i><i style="width:16%;background:var(--mh-gold)"></i><i style="width:18%;background:var(--mh-mint)"></i></div>
+                  <div style="font-size:10.5px;display:flex;justify-content:space-between;opacity:0.84"><span>App 14.2</span><span>Wired 7.6</span><span>Cache 13.6</span></div>
+                </div>
+              </div>
+              <div class="pod-meta"><span>Pressure: Normal</span><span>0 MB Swap</span></div>
             </div>
-            <div class="lg-obj pod-brick" style="--p-col:var(--mh-mint)">
-              <div class="pod-top"><span class="pod-name">Battery Health</span><span class="pod-pill">11 Cycles</span></div>
-              <div class="pod-val" style="color:var(--mh-mint)">100%</div>
-              <div class="pod-mini-bar"><div style="width:100%"></div></div>
-              <div class="pod-meta"><span>8790 mAh Max</span><span>AC Connected</span></div>
+
+            <!-- 6. 7-Day Persistent SQLite Waveform Bar Chart -->
+            <div class="lg-obj pod-brick" style="--p-col:var(--mh-c5)">
+              <div class="pod-top"><span class="pod-name">7-Day SQLite History</span><span class="pod-pill">Pro · Chart</span></div>
+              <div class="pod-vbars" aria-hidden="true">
+                <i style="height:32%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:74%"></i>
+                <i style="height:88%"></i><i style="height:64%"></i><i style="height:52%"></i><i style="height:95%"></i>
+                <i style="height:68%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:82%"></i>
+                <i style="height:72%"></i><i style="height:48%"></i>
+              </div>
+              <div class="pod-meta"><span>CPU · Power · Alerts</span><span>Local DB</span></div>
             </div>
           </div>
-          <!-- Duplicate group for seamless loop -->
+          <!-- Seamless Duplicate Row 1 -->
           <div class="pod-group" aria-hidden="true">
-            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-c1)">
-              <div class="pod-top"><span class="pod-name">CPU Clusters</span><span class="pod-pill">18 Cores</span></div>
-              <div class="pod-val" style="color:var(--mh-c1)">21%</div>
-              <div class="pod-mini-bar"><div style="width:28%"></div></div>
-              <div class="pod-meta"><span>6× Super · 12× Perf</span><span>~0.1% overhead</span></div>
+            <div class="lg-obj mh-prism pod-brick wide-brick" style="--p-col:var(--mh-c1)">
+              <div class="pod-top"><span class="pod-name">System Halo · 3-Dial</span><span class="pod-pill">Live Dials</span></div>
+              <div class="pod-dials-row">
+                <svg class="pod-dial-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="31" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="5" stroke-dasharray="2.5 4.2"/><circle cx="40" cy="40" r="31" fill="none" stroke="var(--mh-c1)" stroke-width="5" stroke-linecap="round" stroke-dasharray="194.7" stroke-dashoffset="152" transform="rotate(-90 40 40)"/><text x="40" y="42" text-anchor="middle" class="pod-dial-v">21%</text><text x="40" y="53" text-anchor="middle" class="pod-dial-k">CPU</text></svg>
+                <svg class="pod-dial-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="31" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="5" stroke-dasharray="2.5 4.2"/><circle cx="40" cy="40" r="31" fill="none" stroke="var(--mh-c3)" stroke-width="5" stroke-linecap="round" stroke-dasharray="194.7" stroke-dashoffset="74" transform="rotate(-90 40 40)"/><text x="40" y="42" text-anchor="middle" class="pod-dial-v">62%</text><text x="40" y="53" text-anchor="middle" class="pod-dial-k">GPU</text></svg>
+                <svg class="pod-dial-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="31" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="5" stroke-dasharray="2.5 4.2"/><circle cx="40" cy="40" r="31" fill="none" stroke="var(--mh-c5)" stroke-width="5" stroke-linecap="round" stroke-dasharray="194.7" stroke-dashoffset="50" transform="rotate(-90 40 40)"/><text x="40" y="42" text-anchor="middle" class="pod-dial-v">74%</text><text x="40" y="53" text-anchor="middle" class="pod-dial-k">RAM</text></svg>
+              </div>
+              <div class="pod-meta"><span>Apple M5 Pro · 48 GB</span><span style="color:var(--mh-mint)">Nominal</span></div>
             </div>
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-c3)">
-              <div class="pod-top"><span class="pod-name">Metal GPU &amp; ANE</span><span class="pod-pill">Metal 4</span></div>
-              <div class="pod-val" style="color:var(--mh-c3)">62%</div>
-              <div class="pod-mini-bar"><div style="width:62%"></div></div>
-              <div class="pod-meta"><span>20-Core GPU</span><span>ANE Ready</span></div>
+              <div class="pod-top"><span class="pod-name">Metal GPU Arc</span><span class="pod-pill">ANE Ready</span></div>
+              <svg viewBox="0 0 180 84" style="width:170px;height:74px;display:block;margin:-2px auto"><path d="M 18 74 A 72 72 0 0 1 162 74" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="11" stroke-linecap="round"/><path d="M 18 74 A 72 72 0 0 1 142 26" fill="none" stroke="var(--mh-c3)" stroke-width="11" stroke-linecap="round"/><text x="90" y="64" text-anchor="middle" style="font-size:26px;font-weight:800;fill:#fff">62%</text><text x="90" y="79" text-anchor="middle" style="font-size:8.5px;font-weight:700;fill:rgba(255,255,255,0.72);letter-spacing:0.1em">20-CORE METAL 4</text></svg>
+              <div class="pod-meta"><span>896 MB alloc</span><span style="color:var(--mh-c3)">Neural Engine</span></div>
             </div>
-            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-c5)">
-              <div class="pod-top"><span class="pod-name">Unified Memory</span><span class="pod-pill">Normal</span></div>
-              <div class="pod-val">35.4 <span style="font-size:16px;opacity:0.7">/ 48 GB</span></div>
-              <div class="pod-mini-bar"><div style="width:74%"></div></div>
-              <div class="pod-meta"><span>App 14.2 · Wired 7.6 GB</span><span>0 MB Swap</span></div>
+            <div class="lg-obj pod-brick" style="--p-col:var(--mh-c1)">
+              <div class="pod-top"><span class="pod-name">CPU Core Matrix</span><span class="pod-pill">18 Cores</span></div>
+              <div class="pod-eq-dots"><i style="height:28%"></i><i style="height:44%"></i><i style="height:22%"></i><i style="height:64%"></i><i style="height:82%;background:var(--mh-c2)"></i><i style="height:48%;background:var(--mh-c2)"></i><i style="height:92%;background:var(--mh-c3)"></i><i style="height:70%;background:var(--mh-c3)"></i><i style="height:54%"></i><i style="height:36%"></i><i style="height:76%;background:var(--mh-c4)"></i><i style="height:40%"></i></div>
+              <div class="pod-meta"><span>6× Super · 12× Perf</span><strong style="color:var(--mh-c1)">21%</strong></div>
             </div>
-            <div class="lg-obj pod-brick" style="--p-col:var(--mh-c3)">
-              <div class="pod-top"><span class="pod-name">AI VRAM Budget</span><span class="pod-pill">Local LLM</span></div>
-              <div class="pod-val" style="color:var(--mh-c3)">37.4 GB</div>
-              <div class="pod-mini-bar"><div style="width:78%"></div></div>
-              <div class="pod-meta"><span>Up to 70B Q4</span><span>22.3 GB free</span></div>
+            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-mint)">
+              <div class="pod-top"><span class="pod-name">Thermal Segmented Meter</span><span class="pod-pill">Nominal</span></div>
+              <div class="pod-seg-meter"><i class="c1"></i><i class="c1"></i><i class="c1"></i><i class="c1"></i><i class="c2"></i><i class="c2"></i><i class="c2"></i><i class="c3"></i><i class="c3"></i><i class="c4"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="pod-meta"><span>macOS Thermal State</span><strong style="color:var(--mh-mint)">29.4°C Batt</strong></div>
             </div>
-            <div class="lg-obj pod-brick" style="--p-col:var(--mh-mint)">
-              <div class="pod-top"><span class="pod-name">Thermal State</span><span class="pod-pill">Nominal</span></div>
-              <div class="pod-val" style="color:var(--mh-mint)">Cool</div>
-              <div class="pod-mini-bar"><div style="width:24%"></div></div>
-              <div class="pod-meta"><span>Battery 29.4°C</span><span>macOS Managed</span></div>
+            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-c2)">
+              <div class="pod-top"><span class="pod-name">Unified Memory</span><span class="pod-pill">35.4 / 48 GB</span></div>
+              <div style="display:flex;align-items:center;gap:12px"><svg style="width:52px;height:52px;flex:0 0 auto" viewBox="0 0 60 60"><circle cx="30" cy="30" r="23" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="6"/><circle cx="30" cy="30" r="23" fill="none" stroke="var(--mh-c2)" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="37.5" transform="rotate(-90 30 30)"/><text x="30" y="34" text-anchor="middle" style="font-size:13px;font-weight:800;fill:#fff">74%</text></svg><div style="flex:1;display:grid;gap:7px"><div class="pod-stacked"><i style="width:42%;background:var(--mh-c1)"></i><i style="width:24%;background:var(--mh-c2)"></i><i style="width:16%;background:var(--mh-gold)"></i><i style="width:18%;background:var(--mh-mint)"></i></div><div style="font-size:10.5px;display:flex;justify-content:space-between;opacity:0.84"><span>App 14.2</span><span>Wired 7.6</span><span>Cache 13.6</span></div></div></div>
+              <div class="pod-meta"><span>Pressure: Normal</span><span>0 MB Swap</span></div>
             </div>
-            <div class="lg-obj pod-brick" style="--p-col:var(--mh-mint)">
-              <div class="pod-top"><span class="pod-name">Battery Health</span><span class="pod-pill">11 Cycles</span></div>
-              <div class="pod-val" style="color:var(--mh-mint)">100%</div>
-              <div class="pod-mini-bar"><div style="width:100%"></div></div>
-              <div class="pod-meta"><span>8790 mAh Max</span><span>AC Connected</span></div>
+            <div class="lg-obj pod-brick" style="--p-col:var(--mh-c5)">
+              <div class="pod-top"><span class="pod-name">7-Day SQLite History</span><span class="pod-pill">Pro · Chart</span></div>
+              <div class="pod-vbars"><i style="height:32%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:74%"></i><i style="height:88%"></i><i style="height:64%"></i><i style="height:52%"></i><i style="height:95%"></i><i style="height:68%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:72%"></i><i style="height:48%"></i></div>
+              <div class="pod-meta"><span>CPU · Power · Alerts</span><span>Local DB</span></div>
             </div>
           </div>
         </div>
 
-        <!-- ROW 2: Right -> Left (Brick Stagger) -->
+        <!-- ROW 2: Right -> Left (Dual Network Sparkline, AirPods Triple Rings, USB-PD Chips, APFS Stacked, LLM Tier Gauge, ProMotion Sine Wave) -->
         <div class="pod-row rtl-mid">
           <div class="pod-group">
-            <div class="lg-obj pod-brick" style="--p-col:var(--mh-gold)">
-              <div class="pod-top"><span class="pod-name">USB-PD / MagSafe</span><span class="pod-pill">20V · 3.25A</span></div>
-              <div class="pod-val" style="color:var(--mh-gold)">65W</div>
-              <div class="pod-mini-bar"><div style="width:68%"></div></div>
-              <div class="pod-meta"><span>Negotiated Adapter</span><span>5 PDO Profiles</span></div>
-            </div>
+            <!-- 7. Dual-Curve Network Area Sparkline -->
             <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-c1)">
-              <div class="pod-top"><span class="pod-name">ProMotion &amp; EDR</span><span class="pod-pill">Built-in XDR</span></div>
-              <div class="pod-val">120 Hz</div>
-              <div class="pod-mini-bar"><div style="width:88%"></div></div>
-              <div class="pod-meta"><span>1600 nit EDR Headroom</span><span>P3 Wide Color</span></div>
+              <div class="pod-top"><span class="pod-name">Network Live Sparkline</span><span class="pod-pill">2.4 Gbps</span></div>
+              <svg viewBox="0 0 260 54" style="width:100%;height:48px;display:block">
+                <path d="M0 44 C28 38, 46 14, 78 20 C110 26, 132 8, 166 15 C198 22, 224 10, 260 16 L260 54 L0 54 Z" fill="var(--mh-c1)" opacity="0.22"/>
+                <path d="M0 44 C28 38, 46 14, 78 20 C110 26, 132 8, 166 15 C198 22, 224 10, 260 16" fill="none" stroke="var(--mh-c1)" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M0 48 C34 44, 62 32, 98 37 C134 42, 166 26, 204 31 C228 34, 244 28, 260 32" fill="none" stroke="var(--mh-c4)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 3"/>
+              </svg>
+              <div class="pod-meta"><span style="color:var(--mh-c1)">↓ 142 MB/s · ↑ 28 MB/s</span><span>Gateway 3.8 ms</span></div>
             </div>
-            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-gold)">
-              <div class="pod-top"><span class="pod-name">Real APFS Storage</span><span class="pod-pill">Macintosh HD</span></div>
-              <div class="pod-val" style="color:var(--mh-mint)">202.8 GB</div>
-              <div class="pod-mini-bar"><div style="width:58%"></div></div>
-              <div class="pod-meta"><span>Immediately Free</span><span>+153 GB Purgeable</span></div>
-            </div>
+
+            <!-- 8. AirPods Triple Mini Battery Rings -->
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-mint)">
-              <div class="pod-top"><span class="pod-name">AirPods Pro</span><span class="pod-pill">Bluetooth</span></div>
-              <div class="pod-val" style="font-size:21px;color:var(--mh-mint)">L 100% · R 100%</div>
-              <div class="pod-mini-bar"><div style="width:94%"></div></div>
-              <div class="pod-meta"><span>Case 84%</span><span>Auto-Switch Ready</span></div>
+              <div class="pod-top"><span class="pod-name">AirPods Pro Rings</span><span class="pod-pill">Bluetooth</span></div>
+              <div class="pod-dials-row">
+                <svg style="width:58px;height:58px;margin:0 auto" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="5"/><circle cx="32" cy="32" r="24" fill="none" stroke="var(--mh-mint)" stroke-width="5" stroke-dasharray="150.8" stroke-dashoffset="0" transform="rotate(-90 32 32)"/><text x="32" y="34" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">100%</text><text x="32" y="44" text-anchor="middle" style="font-size:7px;font-weight:700;fill:rgba(255,255,255,0.7)">LEFT</text></svg>
+                <svg style="width:58px;height:58px;margin:0 auto" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="5"/><circle cx="32" cy="32" r="24" fill="none" stroke="var(--mh-mint)" stroke-width="5" stroke-dasharray="150.8" stroke-dashoffset="0" transform="rotate(-90 32 32)"/><text x="32" y="34" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">100%</text><text x="32" y="44" text-anchor="middle" style="font-size:7px;font-weight:700;fill:rgba(255,255,255,0.7)">RIGHT</text></svg>
+                <svg style="width:58px;height:58px;margin:0 auto" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="5"/><circle cx="32" cy="32" r="24" fill="none" stroke="var(--mh-gold)" stroke-width="5" stroke-dasharray="150.8" stroke-dashoffset="24" transform="rotate(-90 32 32)"/><text x="32" y="34" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">84%</text><text x="32" y="44" text-anchor="middle" style="font-size:7px;font-weight:700;fill:rgba(255,255,255,0.7)">CASE</text></svg>
+              </div>
+              <div class="pod-meta"><span>Instant L/R/Case</span><span>Low Energy</span></div>
             </div>
+
+            <!-- 9. USB-PD / MagSafe 3 Telemetry Chips -->
+            <div class="lg-obj pod-brick" style="--p-col:var(--mh-gold)">
+              <div class="pod-top"><span class="pod-name">USB-PD / MagSafe</span><span class="pod-pill">5 PDOs</span></div>
+              <div class="pod-chips-3">
+                <div class="pod-chip"><b style="color:var(--mh-gold)">65W</b><small>Power</small></div>
+                <div class="pod-chip"><b>20.0V</b><small>Volts</small></div>
+                <div class="pod-chip"><b>3.25A</b><small>Amps</small></div>
+              </div>
+              <div class="pod-meta"><span>Battery 100%</span><span>11 Cycles</span></div>
+            </div>
+
+            <!-- 10. Real APFS Dual-Segment Bar -->
+            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-mint)">
+              <div class="pod-top"><span class="pod-name">APFS Real Free Space</span><span class="pod-pill">Macintosh HD</span></div>
+              <div style="display:flex;align-items:baseline;justify-content:space-between"><strong style="font-size:24px;color:var(--mh-mint)">202.8 GB</strong><span style="font-size:11.5px;color:var(--mh-gold);font-weight:700">+153 GB Purgeable</span></div>
+              <div class="pod-stacked"><i style="width:58%;background:var(--mh-c1)"></i><i style="width:18%;background:var(--mh-gold)"></i><i style="width:24%;background:var(--mh-mint)"></i></div>
+              <div class="pod-meta"><span>Matches Disk Utility</span><span>Read-Only Scan</span></div>
+            </div>
+
+            <!-- 11. Local AI VRAM Tier Selector -->
+            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-c3)">
+              <div class="pod-top"><span class="pod-name">Local LLM VRAM Budget</span><span class="pod-pill">37.4 GB</span></div>
+              <div class="pod-tiers">
+                <span class="pod-tier">7B</span><span class="pod-tier">14B</span><span class="pod-tier">32B</span><span class="pod-tier on">70B Q4</span>
+              </div>
+              <div class="pod-meta"><span>Ollama / LM Studio</span><span style="color:var(--mh-c3)">22.3 GB Headroom</span></div>
+            </div>
+
+            <!-- 12. ProMotion 120 Hz Refresh Wave -->
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-c1)">
-              <div class="pod-top"><span class="pod-name">Network &amp; Wi-Fi</span><span class="pod-pill">5 GHz</span></div>
-              <div class="pod-val">2.4 Gbps</div>
-              <div class="pod-mini-bar"><div style="width:92%"></div></div>
-              <div class="pod-meta"><span>RSSI -41 dBm</span><span>Gateway 3.8 ms</span></div>
-            </div>
-            <div class="lg-obj pod-brick" style="--p-col:var(--mh-c4)">
-              <div class="pod-top"><span class="pod-name">Sleep Preventers</span><span class="pod-pill">Assertions</span></div>
-              <div class="pod-val" style="color:var(--mh-c4)">2 Active</div>
-              <div class="pod-mini-bar"><div style="width:36%"></div></div>
-              <div class="pod-meta"><span>coreaudiod</span><span>PreventIdleSleep</span></div>
+              <div class="pod-top"><span class="pod-name">ProMotion &amp; EDR</span><span class="pod-pill">120 Hz</span></div>
+              <svg viewBox="0 0 220 44" style="width:100%;height:40px;display:block">
+                <path d="M0 22 Q14 4, 28 22 T56 22 T84 22 T112 22 T140 22 T168 22 T196 22 T220 22" fill="none" stroke="var(--mh-c1)" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+              <div class="pod-meta"><span>1600 nit EDR Peak</span><span>P3 Wide</span></div>
             </div>
           </div>
-          <!-- Duplicate group for seamless loop -->
+          <!-- Seamless Duplicate Row 2 -->
           <div class="pod-group" aria-hidden="true">
-            <div class="lg-obj pod-brick" style="--p-col:var(--mh-gold)">
-              <div class="pod-top"><span class="pod-name">USB-PD / MagSafe</span><span class="pod-pill">20V · 3.25A</span></div>
-              <div class="pod-val" style="color:var(--mh-gold)">65W</div>
-              <div class="pod-mini-bar"><div style="width:68%"></div></div>
-              <div class="pod-meta"><span>Negotiated Adapter</span><span>5 PDO Profiles</span></div>
-            </div>
             <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-c1)">
-              <div class="pod-top"><span class="pod-name">ProMotion &amp; EDR</span><span class="pod-pill">Built-in XDR</span></div>
-              <div class="pod-val">120 Hz</div>
-              <div class="pod-mini-bar"><div style="width:88%"></div></div>
-              <div class="pod-meta"><span>1600 nit EDR Headroom</span><span>P3 Wide Color</span></div>
-            </div>
-            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-gold)">
-              <div class="pod-top"><span class="pod-name">Real APFS Storage</span><span class="pod-pill">Macintosh HD</span></div>
-              <div class="pod-val" style="color:var(--mh-mint)">202.8 GB</div>
-              <div class="pod-mini-bar"><div style="width:58%"></div></div>
-              <div class="pod-meta"><span>Immediately Free</span><span>+153 GB Purgeable</span></div>
+              <div class="pod-top"><span class="pod-name">Network Live Sparkline</span><span class="pod-pill">2.4 Gbps</span></div>
+              <svg viewBox="0 0 260 54" style="width:100%;height:48px;display:block"><path d="M0 44 C28 38, 46 14, 78 20 C110 26, 132 8, 166 15 C198 22, 224 10, 260 16 L260 54 L0 54 Z" fill="var(--mh-c1)" opacity="0.22"/><path d="M0 44 C28 38, 46 14, 78 20 C110 26, 132 8, 166 15 C198 22, 224 10, 260 16" fill="none" stroke="var(--mh-c1)" stroke-width="2.6" stroke-linecap="round"/><path d="M0 48 C34 44, 62 32, 98 37 C134 42, 166 26, 204 31 C228 34, 244 28, 260 32" fill="none" stroke="var(--mh-c4)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 3"/></svg>
+              <div class="pod-meta"><span style="color:var(--mh-c1)">↓ 142 MB/s · ↑ 28 MB/s</span><span>Gateway 3.8 ms</span></div>
             </div>
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-mint)">
-              <div class="pod-top"><span class="pod-name">AirPods Pro</span><span class="pod-pill">Bluetooth</span></div>
-              <div class="pod-val" style="font-size:21px;color:var(--mh-mint)">L 100% · R 100%</div>
-              <div class="pod-mini-bar"><div style="width:94%"></div></div>
-              <div class="pod-meta"><span>Case 84%</span><span>Auto-Switch Ready</span></div>
+              <div class="pod-top"><span class="pod-name">AirPods Pro Rings</span><span class="pod-pill">Bluetooth</span></div>
+              <div class="pod-dials-row"><svg style="width:58px;height:58px;margin:0 auto" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="5"/><circle cx="32" cy="32" r="24" fill="none" stroke="var(--mh-mint)" stroke-width="5" stroke-dasharray="150.8" stroke-dashoffset="0" transform="rotate(-90 32 32)"/><text x="32" y="34" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">100%</text><text x="32" y="44" text-anchor="middle" style="font-size:7px;font-weight:700;fill:rgba(255,255,255,0.7)">LEFT</text></svg><svg style="width:58px;height:58px;margin:0 auto" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="5"/><circle cx="32" cy="32" r="24" fill="none" stroke="var(--mh-mint)" stroke-width="5" stroke-dasharray="150.8" stroke-dashoffset="0" transform="rotate(-90 32 32)"/><text x="32" y="34" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">100%</text><text x="32" y="44" text-anchor="middle" style="font-size:7px;font-weight:700;fill:rgba(255,255,255,0.7)">RIGHT</text></svg><svg style="width:58px;height:58px;margin:0 auto" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="5"/><circle cx="32" cy="32" r="24" fill="none" stroke="var(--mh-gold)" stroke-width="5" stroke-dasharray="150.8" stroke-dashoffset="24" transform="rotate(-90 32 32)"/><text x="32" y="34" text-anchor="middle" style="font-size:12px;font-weight:800;fill:#fff">84%</text><text x="32" y="44" text-anchor="middle" style="font-size:7px;font-weight:700;fill:rgba(255,255,255,0.7)">CASE</text></svg></div>
+              <div class="pod-meta"><span>Instant L/R/Case</span><span>Low Energy</span></div>
+            </div>
+            <div class="lg-obj pod-brick" style="--p-col:var(--mh-gold)">
+              <div class="pod-top"><span class="pod-name">USB-PD / MagSafe</span><span class="pod-pill">5 PDOs</span></div>
+              <div class="pod-chips-3"><div class="pod-chip"><b style="color:var(--mh-gold)">65W</b><small>Power</small></div><div class="pod-chip"><b>20.0V</b><small>Volts</small></div><div class="pod-chip"><b>3.25A</b><small>Amps</small></div></div>
+              <div class="pod-meta"><span>Battery 100%</span><span>11 Cycles</span></div>
+            </div>
+            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-mint)">
+              <div class="pod-top"><span class="pod-name">APFS Real Free Space</span><span class="pod-pill">Macintosh HD</span></div>
+              <div style="display:flex;align-items:baseline;justify-content:space-between"><strong style="font-size:24px;color:var(--mh-mint)">202.8 GB</strong><span style="font-size:11.5px;color:var(--mh-gold);font-weight:700">+153 GB Purgeable</span></div>
+              <div class="pod-stacked"><i style="width:58%;background:var(--mh-c1)"></i><i style="width:18%;background:var(--mh-gold)"></i><i style="width:24%;background:var(--mh-mint)"></i></div>
+              <div class="pod-meta"><span>Matches Disk Utility</span><span>Read-Only Scan</span></div>
+            </div>
+            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-c3)">
+              <div class="pod-top"><span class="pod-name">Local LLM VRAM Budget</span><span class="pod-pill">37.4 GB</span></div>
+              <div class="pod-tiers"><span class="pod-tier">7B</span><span class="pod-tier">14B</span><span class="pod-tier">32B</span><span class="pod-tier on">70B Q4</span></div>
+              <div class="pod-meta"><span>Ollama / LM Studio</span><span style="color:var(--mh-c3)">22.3 GB Headroom</span></div>
             </div>
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-c1)">
-              <div class="pod-top"><span class="pod-name">Network &amp; Wi-Fi</span><span class="pod-pill">5 GHz</span></div>
-              <div class="pod-val">2.4 Gbps</div>
-              <div class="pod-mini-bar"><div style="width:92%"></div></div>
-              <div class="pod-meta"><span>RSSI -41 dBm</span><span>Gateway 3.8 ms</span></div>
-            </div>
-            <div class="lg-obj pod-brick" style="--p-col:var(--mh-c4)">
-              <div class="pod-top"><span class="pod-name">Sleep Preventers</span><span class="pod-pill">Assertions</span></div>
-              <div class="pod-val" style="color:var(--mh-c4)">2 Active</div>
-              <div class="pod-mini-bar"><div style="width:36%"></div></div>
-              <div class="pod-meta"><span>coreaudiod</span><span>PreventIdleSleep</span></div>
+              <div class="pod-top"><span class="pod-name">ProMotion &amp; EDR</span><span class="pod-pill">120 Hz</span></div>
+              <svg viewBox="0 0 220 44" style="width:100%;height:40px;display:block"><path d="M0 22 Q14 4, 28 22 T56 22 T84 22 T112 22 T140 22 T168 22 T196 22 T220 22" fill="none" stroke="var(--mh-c1)" stroke-width="2.8" stroke-linecap="round"/></svg>
+              <div class="pod-meta"><span>1600 nit EDR Peak</span><span>P3 Wide</span></div>
             </div>
           </div>
         </div>
 
-        <!-- ROW 3: Left -> Right (Studio, AI & Controls Pods) -->
+        <!-- ROW 3: Left -> Right (Dynamic Island Silhouette, All 6 Themes Orbs, Voice Wave AI, Uninstaller Bars, Crash Decoder, Sleep Assertions) -->
         <div class="pod-row ltr-slow">
           <div class="pod-group">
+            <!-- 13. Mini OLED Dynamic Island Silhouette -->
             <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-c3)">
-              <div class="pod-top"><span class="pod-name">Dynamic Island HUD</span><span class="pod-pill">Pro · OLED</span></div>
-              <div class="pod-val" style="font-size:22px">Hover to Bloom</div>
-              <div class="pod-mini-bar"><div style="width:82%"></div></div>
-              <div class="pod-meta"><span>Invisible at rest</span><span>1-Click Mic &amp; Awake</span></div>
+              <div class="pod-top"><span class="pod-name">OLED Dynamic Island</span><span class="pod-pill">Pro · Notch</span></div>
+              <div class="pod-island-sim">
+                <span style="display:inline-flex;align-items:center;gap:6px"><span class="mh-dot"></span><span>M5 Pro</span></span>
+                <span style="color:var(--mh-c1)">21%</span>
+                <span style="color:var(--mh-c3)">62%</span>
+                <span style="color:var(--mh-gold)">65W</span>
+              </div>
+              <div class="pod-meta"><span>Invisible at rest</span><span>Hover to Bloom</span></div>
             </div>
+
+            <!-- 14. All 6 Live Color Themes Showcase Pod -->
+            <div class="lg-obj mh-prism pod-brick wide-brick" style="--p-col:var(--mh-c4)">
+              <div class="pod-top"><span class="pod-name">All 6 Color Themes</span><span class="pod-pill">Global Sync</span></div>
+              <div class="pod-theme-row" aria-hidden="true">
+                <span class="pod-theme-orb" style="background:conic-gradient(#40e0ff,#7d6bff,#d952ff,#ff4da3,#ff9e5c,#40e0ff)" title="Halo Spectral"></span>
+                <span class="pod-theme-orb" style="background:linear-gradient(135deg,#0a84ff,#bf5af2,#ff375f)" title="Apple Vibrant"></span>
+                <span class="pod-theme-orb" style="background:linear-gradient(135deg,#9edfff,#e8b3ff,#ffccad)" title="Soft Pastel"></span>
+                <span class="pod-theme-orb" style="background:linear-gradient(135deg,#f5f7fc,#9ea8b8,#525866)" title="Titanium Mono"></span>
+                <span class="pod-theme-orb" style="background:linear-gradient(135deg,#40e0ff,#2e80ff,#33e6d6)" title="Ice Ocean"></span>
+                <span class="pod-theme-orb" style="background:linear-gradient(135deg,#ffd638,#ff7570,#ff4da3)" title="Solar Sunset"></span>
+              </div>
+              <div class="pod-meta"><span>Spectral · Vibrant · Pastel · Mono · Ocean · Sunset</span></div>
+            </div>
+
+            <!-- 15. Voice Dictation Waveform + Local/Cloud AI -->
+            <div class="lg-obj pod-brick" style="--p-col:var(--mh-mint)">
+              <div class="pod-top"><span class="pod-name">Ask Anything · Voice</span><span class="pod-pill">Zero Proxy</span></div>
+              <div class="pod-wave" aria-hidden="true">
+                <i style="height:10px"></i><i style="height:20px"></i><i style="height:30px"></i><i style="height:16px"></i>
+                <i style="height:34px"></i><i style="height:24px"></i><i style="height:14px"></i><i style="height:28px"></i>
+                <i style="height:18px"></i><i style="height:10px"></i>
+              </div>
+              <div class="pod-meta"><span>Ollama · OpenAI · Claude</span><span style="color:var(--mh-mint)">Direct</span></div>
+            </div>
+
+            <!-- 16. Clean Uninstaller Breakdown Bars -->
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-gold)">
-              <div class="pod-top"><span class="pod-name">Clean Uninstaller</span><span class="pod-pill">Reversible</span></div>
-              <div class="pod-val" style="color:var(--mh-gold)">2.4 GB</div>
-              <div class="pod-mini-bar"><div style="width:48%"></div></div>
-              <div class="pod-meta"><span>Leftovers Found</span><span>Safe macOS Trash</span></div>
+              <div class="pod-top"><span class="pod-name">Clean Uninstaller</span><span class="pod-pill">2.4 GB</span></div>
+              <div class="pod-stacked"><i style="width:52%;background:var(--mh-gold)"></i><i style="width:28%;background:var(--mh-c5)"></i><i style="width:20%;background:var(--mh-c4)"></i></div>
+              <div class="pod-meta"><span>Caches · Containers · Prefs</span><span style="color:var(--mh-gold)">Trash</span></div>
             </div>
+
+            <!-- 17. AI Crash Decoder (.ips) -->
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-c4)">
               <div class="pod-top"><span class="pod-name">AI Crash Decoder</span><span class="pod-pill">.ips · 14d</span></div>
-              <div class="pod-val" style="font-size:21px">Plain English</div>
-              <div class="pod-mini-bar"><div style="width:70%"></div></div>
-              <div class="pod-meta"><span>DiagnosticReports</span><span>1-Click Fix</span></div>
+              <div style="font-family:ui-monospace,monospace;font-size:11px;padding:8px 10px;border-radius:11px;background:rgba(0,0,0,0.32);border:1px solid rgba(255,255,255,0.12);color:var(--mh-c1)">EXC_RESOURCE → Decoded</div>
+              <div class="pod-meta"><span>Plain-English Fix</span><span>1-Click</span></div>
             </div>
-            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-mint)">
-              <div class="pod-top"><span class="pod-name">Local &amp; BYOK AI</span><span class="pod-pill">Zero Proxy</span></div>
-              <div class="pod-val" style="font-size:21px;color:var(--mh-mint)">Ollama · Cloud</div>
-              <div class="pod-mini-bar"><div style="width:100%"></div></div>
-              <div class="pod-meta"><span>Voice Dictation</span><span>Keychain Direct</span></div>
-            </div>
-            <div class="lg-obj pod-brick" style="--p-col:var(--mh-c1)">
-              <div class="pod-top"><span class="pod-name">Persistent History</span><span class="pod-pill">SQLite</span></div>
-              <div class="pod-val">7 Days</div>
-              <div class="pod-mini-bar"><div style="width:64%"></div></div>
-              <div class="pod-meta"><span>Local Trends</span><span>Custom Guardrails</span></div>
-            </div>
+
+            <!-- 18. Sleep Preventers & Privacy Guard -->
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-c5)">
-              <div class="pod-top"><span class="pod-name">Privacy &amp; Audio</span><span class="pod-pill">Cam / Mic</span></div>
-              <div class="pod-val" style="font-size:22px;color:var(--mh-mint)">All Quiet</div>
-              <div class="pod-mini-bar"><div style="width:18%"></div></div>
-              <div class="pod-meta"><span>1-Click Mic Mute</span><span>I/O Switcher</span></div>
+              <div class="pod-top"><span class="pod-name">Sleep &amp; Privacy</span><span class="pod-pill">Live Guard</span></div>
+              <div style="display:flex;gap:6px"><span class="pod-tier on" style="flex:1;border-color:var(--mh-mint);background:rgba(62,242,176,0.18)">Cam Quiet</span><span class="pod-tier on" style="flex:1;border-color:var(--mh-gold);background:rgba(255,212,82,0.18)">2 Sleep Locks</span></div>
+              <div class="pod-meta"><span>coreaudiod</span><span>1-Click Mic Mute</span></div>
             </div>
           </div>
-          <!-- Duplicate group for seamless loop -->
+          <!-- Seamless Duplicate Row 3 -->
           <div class="pod-group" aria-hidden="true">
             <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-c3)">
-              <div class="pod-top"><span class="pod-name">Dynamic Island HUD</span><span class="pod-pill">Pro · OLED</span></div>
-              <div class="pod-val" style="font-size:22px">Hover to Bloom</div>
-              <div class="pod-mini-bar"><div style="width:82%"></div></div>
-              <div class="pod-meta"><span>Invisible at rest</span><span>1-Click Mic &amp; Awake</span></div>
+              <div class="pod-top"><span class="pod-name">OLED Dynamic Island</span><span class="pod-pill">Pro · Notch</span></div>
+              <div class="pod-island-sim"><span style="display:inline-flex;align-items:center;gap:6px"><span class="mh-dot"></span><span>M5 Pro</span></span><span style="color:var(--mh-c1)">21%</span><span style="color:var(--mh-c3)">62%</span><span style="color:var(--mh-gold)">65W</span></div>
+              <div class="pod-meta"><span>Invisible at rest</span><span>Hover to Bloom</span></div>
+            </div>
+            <div class="lg-obj mh-prism pod-brick wide-brick" style="--p-col:var(--mh-c4)">
+              <div class="pod-top"><span class="pod-name">All 6 Color Themes</span><span class="pod-pill">Global Sync</span></div>
+              <div class="pod-theme-row"><span class="pod-theme-orb" style="background:conic-gradient(#40e0ff,#7d6bff,#d952ff,#ff4da3,#ff9e5c,#40e0ff)"></span><span class="pod-theme-orb" style="background:linear-gradient(135deg,#0a84ff,#bf5af2,#ff375f)"></span><span class="pod-theme-orb" style="background:linear-gradient(135deg,#9edfff,#e8b3ff,#ffccad)"></span><span class="pod-theme-orb" style="background:linear-gradient(135deg,#f5f7fc,#9ea8b8,#525866)"></span><span class="pod-theme-orb" style="background:linear-gradient(135deg,#40e0ff,#2e80ff,#33e6d6)"></span><span class="pod-theme-orb" style="background:linear-gradient(135deg,#ffd638,#ff7570,#ff4da3)"></span></div>
+              <div class="pod-meta"><span>Spectral · Vibrant · Pastel · Mono · Ocean · Sunset</span></div>
+            </div>
+            <div class="lg-obj pod-brick" style="--p-col:var(--mh-mint)">
+              <div class="pod-top"><span class="pod-name">Ask Anything · Voice</span><span class="pod-pill">Zero Proxy</span></div>
+              <div class="pod-wave"><i style="height:10px"></i><i style="height:20px"></i><i style="height:30px"></i><i style="height:16px"></i><i style="height:34px"></i><i style="height:24px"></i><i style="height:14px"></i><i style="height:28px"></i><i style="height:18px"></i><i style="height:10px"></i></div>
+              <div class="pod-meta"><span>Ollama · OpenAI · Claude</span><span style="color:var(--mh-mint)">Direct</span></div>
             </div>
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-gold)">
-              <div class="pod-top"><span class="pod-name">Clean Uninstaller</span><span class="pod-pill">Reversible</span></div>
-              <div class="pod-val" style="color:var(--mh-gold)">2.4 GB</div>
-              <div class="pod-mini-bar"><div style="width:48%"></div></div>
-              <div class="pod-meta"><span>Leftovers Found</span><span>Safe macOS Trash</span></div>
+              <div class="pod-top"><span class="pod-name">Clean Uninstaller</span><span class="pod-pill">2.4 GB</span></div>
+              <div class="pod-stacked"><i style="width:52%;background:var(--mh-gold)"></i><i style="width:28%;background:var(--mh-c5)"></i><i style="width:20%;background:var(--mh-c4)"></i></div>
+              <div class="pod-meta"><span>Caches · Containers · Prefs</span><span style="color:var(--mh-gold)">Trash</span></div>
             </div>
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-c4)">
               <div class="pod-top"><span class="pod-name">AI Crash Decoder</span><span class="pod-pill">.ips · 14d</span></div>
-              <div class="pod-val" style="font-size:21px">Plain English</div>
-              <div class="pod-mini-bar"><div style="width:70%"></div></div>
-              <div class="pod-meta"><span>DiagnosticReports</span><span>1-Click Fix</span></div>
-            </div>
-            <div class="lg-obj pod-brick wide-brick" style="--p-col:var(--mh-mint)">
-              <div class="pod-top"><span class="pod-name">Local &amp; BYOK AI</span><span class="pod-pill">Zero Proxy</span></div>
-              <div class="pod-val" style="font-size:21px;color:var(--mh-mint)">Ollama · Cloud</div>
-              <div class="pod-mini-bar"><div style="width:100%"></div></div>
-              <div class="pod-meta"><span>Voice Dictation</span><span>Keychain Direct</span></div>
-            </div>
-            <div class="lg-obj pod-brick" style="--p-col:var(--mh-c1)">
-              <div class="pod-top"><span class="pod-name">Persistent History</span><span class="pod-pill">SQLite</span></div>
-              <div class="pod-val">7 Days</div>
-              <div class="pod-mini-bar"><div style="width:64%"></div></div>
-              <div class="pod-meta"><span>Local Trends</span><span>Custom Guardrails</span></div>
+              <div style="font-family:ui-monospace,monospace;font-size:11px;padding:8px 10px;border-radius:11px;background:rgba(0,0,0,0.32);border:1px solid rgba(255,255,255,0.12);color:var(--mh-c1)">EXC_RESOURCE → Decoded</div>
+              <div class="pod-meta"><span>Plain-English Fix</span><span>1-Click</span></div>
             </div>
             <div class="lg-obj pod-brick" style="--p-col:var(--mh-c5)">
-              <div class="pod-top"><span class="pod-name">Privacy &amp; Audio</span><span class="pod-pill">Cam / Mic</span></div>
-              <div class="pod-val" style="font-size:22px;color:var(--mh-mint)">All Quiet</div>
-              <div class="pod-mini-bar"><div style="width:18%"></div></div>
-              <div class="pod-meta"><span>1-Click Mic Mute</span><span>I/O Switcher</span></div>
+              <div class="pod-top"><span class="pod-name">Sleep &amp; Privacy</span><span class="pod-pill">Live Guard</span></div>
+              <div style="display:flex;gap:6px"><span class="pod-tier on" style="flex:1;border-color:var(--mh-mint);background:rgba(62,242,176,0.18)">Cam Quiet</span><span class="pod-tier on" style="flex:1;border-color:var(--mh-gold);background:rgba(255,212,82,0.18)">2 Sleep Locks</span></div>
+              <div class="pod-meta"><span>coreaudiod</span><span>1-Click Mic Mute</span></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Hero Surface Texture Switcher (gliding glass pods over all 3 real textures!) -->
-      <div class="tex-switcher" role="group" aria-label="Preview moving glass pods over textured surfaces">
+      <!-- Hero Surface Texture + All 6 Real Color Themes Live Switcher! -->
+      <div class="hero-controls-bar" role="group" aria-label="Switch textured surface and live color theme">
         <span class="tex-switcher-label">Surface</span>
         <button class="tex-thumb-btn active" data-hero-tex="ochre">
-          <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-ochre.jpg')"></span>Ochre Plaster
+          <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-ochre.jpg')"></span>Ochre
         </button>
         <button class="tex-thumb-btn" data-hero-tex="slate">
-          <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-slate.jpg')"></span>Midnight Slate
+          <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-slate.jpg')"></span>Slate
         </button>
         <button class="tex-thumb-btn" data-hero-tex="plaster">
-          <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-plaster.jpg')"></span>Warm Limestone
+          <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-plaster.jpg')"></span>Limestone
         </button>
+        <span class="hero-bar-sep" aria-hidden="true"></span>
+        <span class="tex-switcher-label">6 Themes</span>
+        <div class="pg-group" role="group" aria-label="Live color themes">
+          <button class="pg-swatch active" data-pal="spectral" title="Halo Spectral" style="background:conic-gradient(#40e0ff,#7d6bff,#d952ff,#ff4da3,#ff9e5c,#40e0ff)"></button>
+          <button class="pg-swatch" data-pal="vibrant" title="Apple Vibrant" style="background:linear-gradient(135deg,#0a84ff,#bf5af2,#ff375f)"></button>
+          <button class="pg-swatch" data-pal="pastel" title="Soft Pastel" style="background:linear-gradient(135deg,#9edfff,#e8b3ff,#ffccad)"></button>
+          <button class="pg-swatch" data-pal="mono" title="Titanium Mono" style="background:linear-gradient(135deg,#f5f7fc,#9ea8b8,#525866)"></button>
+          <button class="pg-swatch" data-pal="ocean" title="Ice Ocean" style="background:linear-gradient(135deg,#40e0ff,#2e80ff,#33e6d6)"></button>
+          <button class="pg-swatch" data-pal="sunset" title="Solar Sunset" style="background:linear-gradient(135deg,#ffd638,#ff7570,#ff4da3)"></button>
+        </div>
       </div>
     </div>
   </section>
@@ -1373,12 +1478,14 @@
           <button class="pg-pill" data-wall-btn="plaster">Warm Limestone</button>
         </div>
 
-        <div class="pg-group" role="group" aria-label="Halo palette">
-          <span class="pg-label">Halo</span>
+        <div class="pg-group" role="group" aria-label="6 Color Themes">
+          <span class="pg-label">6 Themes</span>
           <button class="pg-swatch active" data-pal="spectral" title="Halo Spectral" style="background:conic-gradient(#40e0ff,#7d6bff,#d952ff,#ff4da3,#ff9e5c,#40e0ff)"></button>
-          <button class="pg-swatch" data-pal="cyan" title="Ice Cyan" style="background:linear-gradient(135deg,#40e0ff,#2f7cff)"></button>
-          <button class="pg-swatch" data-pal="mint" title="Emerald Mint" style="background:linear-gradient(135deg,#3ef2b0,#00c9a7)"></button>
-          <button class="pg-swatch" data-pal="gold" title="Solar Gold" style="background:linear-gradient(135deg,#ffd452,#ff7e47)"></button>
+          <button class="pg-swatch" data-pal="vibrant" title="Apple Vibrant" style="background:linear-gradient(135deg,#0a84ff,#bf5af2,#ff375f)"></button>
+          <button class="pg-swatch" data-pal="pastel" title="Soft Pastel" style="background:linear-gradient(135deg,#9edfff,#e8b3ff,#ffccad)"></button>
+          <button class="pg-swatch" data-pal="mono" title="Titanium Mono" style="background:linear-gradient(135deg,#f5f7fc,#9ea8b8,#525866)"></button>
+          <button class="pg-swatch" data-pal="ocean" title="Ice Ocean" style="background:linear-gradient(135deg,#40e0ff,#2e80ff,#33e6d6)"></button>
+          <button class="pg-swatch" data-pal="sunset" title="Solar Sunset" style="background:linear-gradient(135deg,#ffd638,#ff7570,#ff4da3)"></button>
         </div>
 
         <div class="pg-slider-wrap">
@@ -1998,10 +2105,12 @@
     oled:   { tint: 92, blur: 0,  halo: 1.08 },
   };
   const palettes = {
-    spectral: ["#40e0ff", "#7d6bff", "#d952ff", "#ff4da3", "#ff9e5c"],
-    cyan:     ["#40e0ff", "#2f7cff", "#5ce1e6", "#7da8ff", "#40e0ff"],
-    mint:     ["#3ef2b0", "#00c9a7", "#40e0ff", "#64ffda", "#3ef2b0"],
-    gold:     ["#ffd452", "#ff9e5c", "#ff6b6b", "#ffe082", "#ff9e5c"],
+    spectral: ["#40e0ff", "#7d6bff", "#d952ff", "#ff4da3", "#ff9e5c", "#3df0ad", "#ffd638"],
+    vibrant:  ["#0a84ff", "#5e5ce6", "#bf5af2", "#ff375f", "#ff9f0a", "#30d158", "#ffd60a"],
+    pastel:   ["#9edfff", "#c2b8ff", "#e8b3ff", "#ffadd1", "#ffccad", "#a3f2d1", "#ffeb9e"],
+    mono:     ["#f5f7fc", "#d6dbe6", "#b8bfcc", "#9ea8b8", "#e0dbd1", "#f5f7fc", "#e0dbd1"],
+    ocean:    ["#40e0ff", "#2e80ff", "#5c70fa", "#9ef0ff", "#42bdff", "#33e6d6", "#9ef0ff"],
+    sunset:   ["#ffd638", "#ff9e5c", "#ff7570", "#ff4da3", "#ff6e2e", "#ffb86c", "#ffd638"],
   };
 
   function setSurface(el, tex) {
@@ -2057,14 +2166,16 @@
 
   document.querySelectorAll("[data-pal]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-pal]").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const [c1, c2, c3, c4, c5] = palettes[btn.dataset.pal];
+      const key = btn.dataset.pal;
+      document.querySelectorAll("[data-pal]").forEach((b) => b.classList.toggle("active", b.dataset.pal === key));
+      const [c1, c2, c3, c4, c5, mint, gold] = palettes[key];
       root.style.setProperty("--mh-c1", c1);
       root.style.setProperty("--mh-c2", c2);
       root.style.setProperty("--mh-c3", c3);
       root.style.setProperty("--mh-c4", c4);
       root.style.setProperty("--mh-c5", c5);
+      root.style.setProperty("--mh-mint", mint);
+      root.style.setProperty("--mh-gold", gold);
     });
   });
 
