@@ -122,12 +122,12 @@ export const apps = [
     platforms: ["Mac"],
     tagline: "The inside of your Mac, decoded.",
     headline: "The inside of your Mac,\ndecoded.",
-    kicker: "Liquid Glass · AI · Apple Silicon",
+    kicker: "Liquid Glass Cockpit · Your Own AI · Apple Silicon",
     storyLabel: "Inside",
     intro:
-      "Designed in Liquid Glass and ready for your own AI — connect ChatGPT, Claude, Gemini, or local Ollama. Monitor, clean, protect, and understand your Apple Silicon Mac in one native app, replacing pricey subscriptions. Free forever, or $5.99 once.",
+      "A comprehensive Apple Silicon cockpit with every sensor, widget, and diagnostic in Liquid Glass — and for the first time, you can actually use all that data with your own AI (ChatGPT, Claude, Gemini, or local Ollama). Free forever, or $5.99 once.",
     statement:
-      "Why juggle $40/year cleaners, grey system monitors, and cryptic crash logs — when one Liquid Glass app connects your AI to decode the inside of your Mac for $5.99 once?",
+      "Every other Mac monitor dumps raw numbers and cryptic crash logs on you. MacHalo gives you the full Liquid Glass cockpit — and lets you actually put all that data to work with your own AI, for $5.99 once.",
     hero: { type: "image", src: "media/machalo-hero.jpg", poster: "media/machalo-hero.jpg" },
     tileImage: "media/machalo-tile.png",
     features: [
