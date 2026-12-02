@@ -476,7 +476,9 @@ writeFileSync("assets/favicon.svg", favicon);
 writeFileSync(".nojekyll", "");
 for (const a of apps) {
   mkdirSync(`apps/${a.slug}`, { recursive: true });
-  writeFileSync(`apps/${a.slug}/index.html`, appPage(a));
+  if (!a.customPage) {
+    writeFileSync(`apps/${a.slug}/index.html`, appPage(a));
+  }
 }
 
 // Generate SEO sitemap.xml & robots.txt for www.charlesmillet.com

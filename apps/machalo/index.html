@@ -11,23 +11,704 @@
 <link rel="canonical" href="https://www.charlesmillet.com/apps/machalo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Charles Millet">
-<meta property="og:title" content="MacHalo — Apple Silicon Mac Monitor, Liquid Glass Widgets &amp; AI Cockpit">
-<meta property="og:description" content="The inside of your Mac. Decoded. Real-time Apple Silicon CPU, GPU, RAM, SSD &amp; USB-PD telemetry, 9 transparent Liquid Glass desktop widgets, Clean App Uninstaller, Firewall, and AI Crash Decoder using your own AI (ChatGPT, Claude, Gemini, or Ollama). Free, or $5.99 one-time.">
+<meta property="og:title" content="MacHalo — The inside of your Mac. Decoded.">
+<meta property="og:description" content="A comprehensive Apple Silicon cockpit in crystal-clear Liquid Glass — with all your live hardware data finally usable with your own AI. Free forever, or $5.99 once.">
 <meta property="og:url" content="https://www.charlesmillet.com/apps/machalo/">
 <meta property="og:image" content="https://www.charlesmillet.com/assets/media/machalo-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MacHalo — Apple Silicon Mac Monitor, Liquid Glass Widgets &amp; AI Cockpit">
-<meta name="twitter:description" content="The inside of your Mac. Decoded. Real-time Apple Silicon CPU, GPU, RAM, SSD &amp; USB-PD telemetry, 9 transparent Liquid Glass desktop widgets, Clean App Uninstaller, Firewall, and AI Crash Decoder using your own AI (ChatGPT, Claude, Gemini, or Ollama). Free, or $5.99 one-time.">
+<meta name="twitter:title" content="MacHalo — The inside of your Mac. Decoded.">
+<meta name="twitter:description" content="A comprehensive Apple Silicon cockpit in crystal-clear Liquid Glass — 9 desktop widgets, Studio tools &amp; your own AI. Free, or $5.99 once.">
 <meta name="twitter:image" content="https://www.charlesmillet.com/assets/media/machalo-hero.jpg">
-<meta name="theme-color" content="#40e0ff">
+<meta name="theme-color" content="#07070c">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MacHalo","alternateName":"MacHalo — Apple Silicon Cockpit","description":"The inside of your Mac. Decoded. Real-time Apple Silicon CPU, GPU, RAM, SSD & USB-PD telemetry, 9 transparent Liquid Glass desktop widgets, Clean App Uninstaller, Firewall, and AI Crash Decoder using your own AI (ChatGPT, Claude, Gemini, or Ollama). Free, or $5.99 one-time.","url":"https://www.charlesmillet.com/apps/machalo/","image":"https://www.charlesmillet.com/assets/media/machalo-hero.jpg","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14.0 or later (Apple Silicon)","author":{"@type":"Person","name":"Charles Millet","url":"https://www.charlesmillet.com/"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"MacHalo Free"},{"@type":"Offer","price":"5.99","priceCurrency":"USD","name":"MacHalo Pro (One-Time)"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is MacHalo a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. MacHalo is free forever for core telemetry, 4 desktop widgets, Dynamic Island HUD, Disk Analyzer, Clean App Uninstaller, Memory Inspector, Network Stability and Local Ollama AI. MacHalo Pro is a single one-time lifetime purchase ($5.99 / 5,99 €) — no recurring fees."}},{"@type":"Question","name":"What is the difference between the Mac App Store version and the Direct Edition?","acceptedAnswer":{"@type":"Answer","text":"The Mac App Store edition runs strictly inside the macOS App Sandbox using official Apple APIs (all 9 widgets, Disk + App Uninstaller via user-selected folders, Memory, NetworkExtension Firewall, Crash Decoder, Local & Cloud AI). Buying Pro on the Mac App Store also unlocks the Direct Website Edition for free (automatic App Store receipt verification), adding unsandboxed power tools: AppleSMC Manual Fan Control, Kernel pf + /etc/hosts Firewall, Per-App Live Traffic, and LAN Device Scanner."}},{"@type":"Question","name":"Which Macs are supported?","acceptedAnswer":{"@type":"Answer","text":"MacHalo is built natively in Swift & SwiftUI for Apple Silicon Macs (M1, M2, M3, M4, and M5 series) running macOS 14.0 Sonoma or later."}},{"@type":"Question","name":"Does MacHalo collect any personal data or telemetry?","acceptedAnswer":{"@type":"Answer","text":"Never. Zero analytics SDKs, zero accounts, zero cloud telemetry. All hardware metrics and SQLite history stay locally on your Mac. Optional AI features run locally via Ollama / LM Studio, or connect directly from your Mac to your own API key."}},{"@type":"Question","name":"How are my settings backed up if I reinstall or switch Macs?","acceptedAnswer":{"@type":"Answer","text":"macOS preserves your local preferences on reinstall, and Settings includes 1-click Profile Export & Import (save directly to iCloud Drive) so your theme, halos, layouts and widgets transfer cleanly without ever exporting secrets or API keys."}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MacHalo","alternateName":"MacHalo — Apple Silicon Cockpit","description":"The inside of your Mac. Decoded. Real-time Apple Silicon CPU, GPU, RAM, SSD & USB-PD telemetry, 9 transparent Liquid Glass desktop widgets, Clean App Uninstaller, Firewall, and AI Crash Decoder using your own AI (ChatGPT, Claude, Gemini, or Ollama). Free, or $5.99 one-time.","url":"https://www.charlesmillet.com/apps/machalo/","image":"https://www.charlesmillet.com/assets/media/machalo-hero.jpg","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14.0 or later (Apple Silicon)","author":{"@type":"Person","name":"Charles Millet","url":"https://www.charlesmillet.com/"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"MacHalo Free"},{"@type":"Offer","price":"5.99","priceCurrency":"USD","name":"MacHalo Pro (One-Time)"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is MacHalo a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. MacHalo is free forever for core telemetry, 4 desktop widgets, Dynamic Island HUD, Disk Analyzer, Clean App Uninstaller, Memory Inspector, Network Stability and Local Ollama AI. MacHalo Pro is a single one-time lifetime purchase ($5.99 / 5,99 €) with no recurring fees."}},{"@type":"Question","name":"What is the difference between the Mac App Store version and the Direct Edition?","acceptedAnswer":{"@type":"Answer","text":"The Mac App Store edition runs strictly inside the macOS App Sandbox using official Apple APIs (all 9 widgets, Disk + App Uninstaller via user-selected folders, Memory, NetworkExtension Firewall, Crash Decoder, Local & Cloud AI). Buying Pro on the Mac App Store also unlocks the Direct Website Edition for free via automatic App Store receipt verification, adding AppleSMC Manual Fan Control, Kernel pf + /etc/hosts Firewall, Per-App Live Traffic, and LAN Device Scanner."}},{"@type":"Question","name":"Which Macs are supported?","acceptedAnswer":{"@type":"Answer","text":"MacHalo is built natively in Swift & SwiftUI for Apple Silicon Macs (M1, M2, M3, M4, and M5 series) running macOS 14.0 Sonoma or later."}},{"@type":"Question","name":"Does MacHalo collect any personal data or telemetry?","acceptedAnswer":{"@type":"Answer","text":"Never. Zero analytics SDKs, zero accounts, zero cloud telemetry. All hardware metrics and SQLite history stay locally on your Mac. Optional AI features run locally via Ollama / LM Studio, or connect directly from your Mac to your own API key."}},{"@type":"Question","name":"How are my settings backed up if I reinstall or switch Macs?","acceptedAnswer":{"@type":"Answer","text":"macOS preserves your local preferences on reinstall, and Settings includes 1-click Profile Export & Import (save directly to iCloud Drive) so your theme, halos, layouts and widgets transfer cleanly without ever exporting secrets or API keys."}}]}]</script>
+<style>
+  @property --mh-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  :root {
+    --mh-bg: #05050a;
+    --mh-surface: rgba(18, 18, 26, 0.72);
+    --mh-border: rgba(255, 255, 255, 0.11);
+    --mh-c1: #40e0ff;
+    --mh-c2: #7d6bff;
+    --mh-c3: #d952ff;
+    --mh-c4: #ff4da3;
+    --mh-c5: #ff9e5c;
+    --mh-mint: #3ef2b0;
+    --mh-gold: #ffd452;
+    --pg-panel: 0.04;
+    --pg-card: 0.30;
+    --pg-blur: 24px;
+    --pg-halo: 1;
+  }
+
+  body.mh-page {
+    background: var(--mh-bg);
+    color: #f6f6fa;
+    overflow-x: hidden;
+  }
+
+  /* Ambient prism aurora across the page */
+  .mh-aurora {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(760px 520px at 14% 6%, color-mix(in srgb, var(--mh-c1) 18%, transparent), transparent 68%),
+      radial-gradient(720px 520px at 86% 10%, color-mix(in srgb, var(--mh-c3) 18%, transparent), transparent 68%),
+      radial-gradient(640px 460px at 50% 62%, color-mix(in srgb, var(--mh-c2) 11%, transparent), transparent 72%);
+    transition: background 0.5s ease;
+  }
+
+  .mh-main { position: relative; z-index: 1; }
+  .mh-wrap { width: min(100% - 2 * var(--gutter), 1220px); margin-inline: auto; }
+
+  /* Prismatic animated halo border utility */
+  @keyframes mhSpin { to { --mh-angle: 360deg; } }
+  .mh-prism {
+    position: relative;
+    border-radius: 28px;
+    isolation: isolate;
+  }
+  .mh-prism::before {
+    content: "";
+    position: absolute;
+    inset: -1.5px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--mh-angle), var(--mh-c1), var(--mh-c2), var(--mh-c3), var(--mh-c4), var(--mh-c5), var(--mh-c1));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: mhSpin 8s linear infinite;
+    opacity: calc(0.88 * var(--pg-halo));
+    pointer-events: none;
+    z-index: 3;
+  }
+  .mh-prism::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: calc(28px + 14px);
+    background: conic-gradient(from var(--mh-angle), var(--mh-c1), var(--mh-c2), var(--mh-c3), var(--mh-c4), var(--mh-c5), var(--mh-c1));
+    filter: blur(26px);
+    opacity: calc(0.24 * var(--pg-halo));
+    animation: mhSpin 8s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* HERO */
+  .mh-hero {
+    padding: clamp(56px, 8vw, 96px) 0 clamp(40px, 6vw, 72px);
+    text-align: center;
+    position: relative;
+  }
+  .mh-icon-stage {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 26px;
+    display: grid;
+    place-items: center;
+  }
+  .mh-icon-stage::before {
+    content: "";
+    position: absolute;
+    inset: -26px;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--mh-c1) 46%, transparent), color-mix(in srgb, var(--mh-c3) 30%, transparent) 46%, transparent 72%);
+    filter: blur(22px);
+    animation: mhPulse 4.6s ease-in-out infinite alternate;
+  }
+  @keyframes mhPulse {
+    from { transform: scale(0.92); opacity: 0.72; }
+    to { transform: scale(1.12); opacity: 1; }
+  }
+  .mh-icon-stage img {
+    width: 96px;
+    height: 96px;
+    border-radius: 22px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
+  .mh-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--mh-c1);
+    background: rgba(64, 224, 255, 0.09);
+    border: 1px solid rgba(64, 224, 255, 0.24);
+    margin-bottom: 20px;
+  }
+  .mh-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--mh-mint);
+    box-shadow: 0 0 10px var(--mh-mint);
+  }
+  .mh-display {
+    font-size: clamp(44px, 7.6vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    margin: 0 auto;
+    max-width: 15ch;
+  }
+  .mh-grad-text {
+    background: linear-gradient(125deg, #ffffff 10%, var(--mh-c1) 46%, var(--mh-c3) 76%, var(--mh-c5) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .mh-sub {
+    font-size: clamp(18px, 2.2vw, 23px);
+    line-height: 1.48;
+    color: rgba(240, 240, 250, 0.76);
+    max-width: 680px;
+    margin: 24px auto 0;
+    font-weight: 450;
+  }
+  .mh-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 32px;
+  }
+  .mh-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--mh-c1), var(--mh-c2) 52%, var(--mh-c3));
+    box-shadow: 0 12px 34px color-mix(in srgb, var(--mh-c2) 45%, transparent);
+    transition: transform 0.22s var(--ease), filter 0.22s;
+  }
+  .mh-btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .mh-btn-glass {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    color: #fff;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: transform 0.22s var(--ease), background 0.22s;
+  }
+  .mh-btn-glass:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.13); }
+  .mh-specs-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 22px;
+    margin-top: 22px;
+    font-size: 13.5px;
+    color: rgba(235, 235, 248, 0.56);
+    font-weight: 500;
+  }
+
+  /* HERO 3D FLOATING SHOWCASE STAGE */
+  .mh-stage-wrap {
+    margin: clamp(44px, 6vw, 72px) auto 0;
+    position: relative;
+    perspective: 1400px;
+  }
+  .mh-stage-card {
+    position: relative;
+    border-radius: 34px;
+    overflow: hidden;
+    background: #140c05;
+    box-shadow: 0 42px 110px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    transform-style: preserve-3d;
+    transition: transform 0.35s var(--ease);
+  }
+  .mh-stage-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .mh-stage-caption {
+    position: absolute;
+    left: 22px;
+    bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.94);
+    background: rgba(12, 10, 14, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  /* SECTION HEADERS */
+  .mh-sec { padding: clamp(72px, 9vw, 128px) 0; position: relative; }
+  .mh-sec-head { max-width: 740px; margin-bottom: clamp(32px, 5vw, 56px); }
+  .mh-sec-head.center { text-align: center; margin-inline: auto; }
+  .mh-sec-kicker {
+    font-size: 13.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--mh-c1);
+    margin: 0 0 12px;
+  }
+  .mh-h2 {
+    font-size: clamp(32px, 4.8vw, 58px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    margin: 0 0 16px;
+  }
+  .mh-lead {
+    font-size: clamp(17px, 1.9vw, 20px);
+    line-height: 1.55;
+    color: rgba(235, 235, 248, 0.70);
+    margin: 0;
+  }
+
+  /* ===================================================================== */
+  /* INTERACTIVE LIQUID GLASS & THEME PLAYGROUND                           */
+  /* ===================================================================== */
+  .pg-shell {
+    border-radius: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(14, 14, 22, 0.72);
+    overflow: hidden;
+    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65);
+  }
+  .pg-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(10, 10, 16, 0.85);
+  }
+  .pg-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pg-label { font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.50); margin-right: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .pg-pill {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.82);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .pg-pill:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .pg-pill.active {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--mh-c1) 28%, rgba(255,255,255,0.12)), color-mix(in srgb, var(--mh-c3) 26%, rgba(255,255,255,0.08)));
+    border-color: var(--mh-c1);
+    color: #fff;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--mh-c1) 32%, transparent);
+  }
+  .pg-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .pg-swatch:hover { transform: scale(1.12); }
+  .pg-swatch.active { border-color: #fff; transform: scale(1.16); box-shadow: 0 0 14px rgba(255,255,255,0.45); }
+  .pg-slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.75);
+    font-variant-numeric: tabular-nums;
+  }
+  .pg-slider-wrap input[type="range"] {
+    width: 128px;
+    accent-color: var(--mh-c1);
+    cursor: pointer;
+  }
+
+  /* Wallpaper Canvas behind the live glass HUD */
+  .pg-canvas {
+    position: relative;
+    padding: clamp(28px, 4vw, 52px) clamp(18px, 4vw, 44px);
+    min-height: 520px;
+    display: grid;
+    grid-template-columns: minmax(290px, 380px) 1fr;
+    gap: clamp(22px, 3vw, 36px);
+    align-items: center;
+    transition: background 0.55s ease;
+    overflow: hidden;
+  }
+  .pg-canvas[data-wall="sandstone"] {
+    background:
+      radial-gradient(640px 440px at 22% 18%, rgba(255, 198, 110, 0.55), transparent 62%),
+      radial-gradient(780px 520px at 78% 76%, rgba(168, 92, 24, 0.72), transparent 66%),
+      linear-gradient(135deg, #c98632 0%, #a5611b 42%, #8d4b12 72%, #b97524 100%);
+  }
+  .pg-canvas[data-wall="aurora"] {
+    background:
+      radial-gradient(620px 420px at 20% 20%, rgba(20, 215, 240, 0.56), transparent 64%),
+      radial-gradient(660px 460px at 80% 35%, rgba(210, 56, 235, 0.52), transparent 66%),
+      radial-gradient(600px 420px at 52% 90%, rgba(255, 120, 62, 0.42), transparent 66%),
+      linear-gradient(150deg, #071022 0%, #101233 50%, #09061a 100%);
+  }
+  .pg-canvas[data-wall="dusk"] {
+    background:
+      radial-gradient(680px 460px at 28% 24%, rgba(255, 118, 94, 0.62), transparent 65%),
+      radial-gradient(680px 460px at 78% 70%, rgba(62, 128, 255, 0.56), transparent 65%),
+      linear-gradient(145deg, #2d1b4e 0%, #6d305c 48%, #213763 100%);
+  }
+  /* Fine tactile grain overlay so glass refraction feels organic */
+  .pg-canvas::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.16;
+    background-image: radial-gradient(rgba(255,255,255,0.28) 1px, transparent 0), radial-gradient(rgba(0,0,0,0.28) 1px, transparent 0);
+    background-size: 18px 18px;
+    background-position: 0 0, 9px 9px;
+    pointer-events: none;
+  }
+
+  /* Live Simulated Glass Popover */
+  .mh-live-panel {
+    position: relative;
+    z-index: 2;
+    padding: 16px;
+    border-radius: 26px;
+    background: rgba(8, 8, 14, var(--pg-panel));
+    backdrop-filter: blur(var(--pg-blur)) saturate(175%);
+    -webkit-backdrop-filter: blur(var(--pg-blur)) saturate(175%);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transition: background 0.25s ease, backdrop-filter 0.25s ease;
+  }
+  .mh-lp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .mh-lp-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+  .mh-lp-brand img { width: 22px; height: 22px; border-radius: 6px; }
+  .mh-pro-badge {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--mh-gold);
+    color: #0b0a0e;
+  }
+  .mh-lp-card {
+    border-radius: 18px;
+    padding: 13px;
+    background: rgba(8, 8, 14, var(--pg-card));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    margin-bottom: 10px;
+    transition: background 0.25s ease;
+  }
+  .mh-lp-card:last-child { margin-bottom: 0; }
+  .mh-rings {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .mh-ring-item { text-align: center; }
+  .mh-ring-svg { width: 76px; height: 76px; display: block; margin: 0 auto; }
+  .mh-ring-val { font-size: 15px; font-weight: 800; fill: #fff; font-variant-numeric: tabular-nums; }
+  .mh-ring-sub { font-size: 8.5px; font-weight: 700; fill: rgba(255,255,255,0.62); letter-spacing: 0.08em; }
+  .mh-bar-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin-top: 6px; }
+  .mh-bar-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+
+  /* Live Simulated Glass Desktop Widgets Grid inside Playground */
+  .mh-live-widgets {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .mh-lw {
+    border-radius: 22px;
+    padding: 15px 16px;
+    background: rgba(8, 8, 14, var(--pg-card));
+    backdrop-filter: blur(var(--pg-blur)) saturate(175%);
+    -webkit-backdrop-filter: blur(var(--pg-blur)) saturate(175%);
+    border: 1px solid color-mix(in srgb, var(--w-accent, var(--mh-c1)) 48%, rgba(255,255,255,0.22));
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform 0.25s var(--ease), background 0.25s ease;
+  }
+  .mh-lw:hover { transform: translateY(-3px); }
+  .mh-lw-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+  .mh-lw-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; color: var(--w-accent, var(--mh-c1)); }
+  .mh-lw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mh-lw-box {
+    border-radius: 12px;
+    padding: 9px 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .mh-lw-k { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; color: rgba(255,255,255,0.58); text-transform: uppercase; }
+  .mh-lw-v { font-size: 17px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .mh-lw-s { font-size: 10.5px; color: rgba(255,255,255,0.62); margin-top: 1px; }
+
+  @media (max-width: 920px) {
+    .pg-canvas { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .mh-live-widgets { grid-template-columns: 1fr; }
+  }
+
+  /* ===================================================================== */
+  /* BENTO SHOWCASE (MASSIVE REAL MAC CUTOUTS & CLOSE-UPS)                 */
+  /* ===================================================================== */
+  .mh-bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 22px;
+  }
+  .mh-bcard {
+    grid-column: span 6;
+    border-radius: 30px;
+    background: linear-gradient(180deg, rgba(24, 24, 34, 0.86), rgba(13, 13, 20, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: border-color 0.3s ease, transform 0.35s var(--ease);
+  }
+  .mh-bcard:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    transform: translateY(-3px);
+  }
+  .mh-bcard.wide { grid-column: span 12; }
+  .mh-bcard-body { padding: clamp(24px, 3vw, 38px) clamp(24px, 3vw, 38px) 22px; }
+  .mh-bcard-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--b-color, var(--mh-c1));
+    margin-bottom: 10px;
+  }
+  .mh-bcard h3 {
+    font-size: clamp(23px, 2.5vw, 32px);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    margin: 0 0 10px;
+    font-weight: 750;
+  }
+  .mh-bcard p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: rgba(235, 235, 248, 0.70);
+    margin: 0;
+    max-width: 62ch;
+  }
+  .mh-bcard-media {
+    margin-top: auto;
+    padding: 0 22px 22px;
+  }
+  .mh-bcard-media.bleed { padding: 0; }
+  .mh-bcard-media img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    display: block;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+  }
+  .mh-bcard-media.bleed img { border-radius: 0; box-shadow: none; }
+
+  @media (max-width: 860px) {
+    .mh-bcard, .mh-bcard.wide { grid-column: span 12; }
+  }
+
+  /* ===================================================================== */
+  /* INTERACTIVE AI DECODER SECTION                                        */
+  /* ===================================================================== */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+  }
+  .ai-prompts { display: grid; gap: 10px; margin: 22px 0; }
+  .ai-q {
+    text-align: left;
+    padding: 14px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: all 0.2s ease;
+  }
+  .ai-q:hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
+  .ai-q.active {
+    background: linear-gradient(135deg, rgba(64, 224, 255, 0.14), rgba(180, 77, 255, 0.14));
+    border-color: var(--mh-c1);
+    color: #fff;
+  }
+  .ai-answer-box {
+    border-radius: 22px;
+    padding: 20px 22px;
+    background: rgba(12, 12, 20, 0.90);
+    border: 1px solid rgba(64, 224, 255, 0.28);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+  }
+  .ai-ctx-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--mh-mint);
+    background: rgba(62, 242, 176, 0.10);
+    border: 1px solid rgba(62, 242, 176, 0.25);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .ai-answer-text {
+    font-size: 15.5px;
+    line-height: 1.62;
+    color: rgba(244, 244, 252, 0.88);
+    margin: 0;
+  }
+  .ai-providers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .ai-providers span {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .ai-visual-cutout img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 30px 64px rgba(0, 0, 0, 0.72));
+  }
+  @media (max-width: 920px) {
+    .ai-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===================================================================== */
+  /* PRICING: FREE FOREVER vs PRO $5.99 ONE-TIME + DIRECT BONUS            */
+  /* ===================================================================== */
+  .mh-pricing {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+  .mh-plan {
+    border-radius: 28px;
+    padding: clamp(26px, 3.4vw, 40px);
+    background: rgba(18, 18, 28, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    display: flex;
+    flex-direction: column;
+  }
+  .mh-plan.pro {
+    background: linear-gradient(160deg, rgba(24, 20, 42, 0.94), rgba(12, 14, 24, 0.96));
+    border-color: transparent;
+  }
+  .mh-price {
+    font-size: clamp(40px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin: 14px 0 6px;
+  }
+  .mh-price small { font-size: 16px; font-weight: 600; color: rgba(255,255,255,0.62); letter-spacing: 0; }
+  .mh-plist {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 28px;
+    display: grid;
+    gap: 11px;
+    font-size: 15px;
+    color: rgba(240, 240, 250, 0.84);
+  }
+  .mh-plist li { display: flex; gap: 10px; align-items: flex-start; }
+  .mh-chk { color: var(--mh-mint); font-weight: 800; flex: 0 0 auto; }
+  .mh-chk.gold { color: var(--mh-gold); }
+  .mh-bonus-box {
+    margin-top: auto;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(255, 212, 82, 0.09);
+    border: 1px solid rgba(255, 212, 82, 0.28);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: rgba(255, 245, 214, 0.92);
+  }
+  @media (max-width: 820px) {
+    .mh-pricing { grid-template-columns: 1fr; }
+  }
+
+  /* Scroll reveal smoothness */
+  .mh-fade { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+  .mh-fade.in { opacity: 1; transform: none; }
+</style>
 </head>
-<body class="theme-dark" style="--accent:#40e0ff;--accent-2:#b44dff">
+<body class="theme-dark mh-page" style="--accent:#40e0ff;--accent-2:#b44dff">
+<div class="mh-aurora" aria-hidden="true"></div>
 
 <header class="gnav dark">
   <nav class="wrap" aria-label="Main">
@@ -45,149 +726,425 @@
     </ul>
   </nav>
 </header>
+
 <div class="lnav">
   <div class="wrap">
     <a class="lnav-title" href="#overview"><img src="../../assets/icons/machalo.png" alt="">MacHalo</a>
     <div class="lnav-right">
-      <nav class="lnav-links" aria-label="MacHalo"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#devices">Inside</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a></nav>
-      <span class="btn small disabled">Soon</span>
+      <nav class="lnav-links" aria-label="MacHalo">
+        <a href="#playground">Liquid Glass</a>
+        <a href="#ai">Your AI</a>
+        <a href="#bento">Inside</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn small" href="#pricing">Coming Soon</a>
     </div>
   </div>
 </div>
-<main>
-  
-  <section class="app-hero" id="overview" data-tilt-zone>
-    <div class="wrap">
-      <img class="app-icon" src="../../assets/icons/machalo.png" alt="MacHalo icon" data-tilt="16">
-      <p class="kicker fade-up" style="--d:.1s">Liquid Glass Cockpit · Your Own AI · Apple Silicon</p>
-      <h1 class="display"><span class="hero-line"><span style="--d:0.15s">The inside of your Mac.</span></span><span class="hero-line"><span style="--d:0.27s">Decoded.</span></span></h1>
-      <p class="lead fade-up" style="--d:.45s">A comprehensive Apple Silicon cockpit in crystal-clear Liquid Glass — live CPU, GPU, Unified Memory, battery, SSD health, 9 desktop widgets, disk &amp; app uninstaller, and firewall — with all your live hardware data finally usable with your own AI (ChatGPT, Claude, Gemini, or local Ollama). Free forever, or $5.99 once.</p>
-      <div class="btns fade-up" style="--d:.55s">
-        <span class="btn disabled ">Coming soon to the App Store</span>
-        
+
+<main class="mh-main">
+
+  <!-- =================================================================== -->
+  <!-- 1. CINEMATIC HERO                                                   -->
+  <!-- =================================================================== -->
+  <section class="mh-hero" id="overview">
+    <div class="mh-wrap">
+      <div class="mh-icon-stage">
+        <img src="../../assets/icons/machalo.png" alt="MacHalo icon">
       </div>
-      <ul class="platform-list muted fade-up" style="--d:.6s"><li>Mac</li></ul>
-    </div>
-    <div class="expand" data-scrub="expand">
-      <div class="expand-inner"><img src="../../assets/media/machalo-hero.jpg" alt=""></div>
-    </div>
-  </section>
-
-  
-
-  
-  <section class="section">
-    <div class="wrap">
-      <p class="statement">Every sensor, vital, and diagnostic inside your Mac, gathered in one native Liquid Glass cockpit — and ready to work directly with your own AI, for $5.99 once.</p>
-    </div>
-  </section>
-
-  
-
-  <section class="section" id="features">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">Features</p>
-        <h2 class="h2">The inside of your Mac. Decoded.</h2>
+      <div class="mh-kicker"><span class="mh-dot"></span> Native Swift &amp; SwiftUI · Built for Apple Silicon M1–M5</div>
+      <h1 class="mh-display">The inside of your Mac.<br><span class="mh-grad-text">Decoded.</span></h1>
+      <p class="mh-sub">
+        A comprehensive Apple Silicon cockpit crafted in crystal-clear Liquid Glass — live sensors, 9 transparent desktop widgets, Studio tools, and all your Mac's data finally usable with your own AI.
+      </p>
+      <div class="mh-hero-ctas">
+        <a class="mh-btn-primary" href="#playground">Try Liquid Glass Live ↓</a>
+        <a class="mh-btn-glass" href="#pricing">Free Forever · $5.99 Pro Once</a>
+        <a class="mh-btn-glass" href="./support.html">Support &amp; Direct Bonus</a>
       </div>
-      <div class="features">
-        
-        <article class="feature reveal has-img" style="--d:0s">
-          <span class="num">01</span>
-          <img src="../../assets/media/machalo-feat-glass.png" alt="" loading="lazy">
-          <h3 class="h3">True 0%-Tint Liquid Glass &amp; Halos</h3>
-          <p class="muted">Real macOS frosted glass at 0% tint refracts your wallpaper right through your menu bar cockpit — or switch to Smoked Glass or Pure OLED in one click, with synchronized color themes and luminous halos everywhere.</p>
-        </article>
-        <article class="feature reveal has-img" style="--d:0.1s">
-          <span class="num">02</span>
-          <img src="../../assets/media/machalo-feat-studio.png" alt="" loading="lazy">
-          <h3 class="h3">Use All Your Data With Your Own AI</h3>
-          <p class="muted">Connect your own ChatGPT, Claude, Gemini, OpenRouter account/key, or local Ollama / LM Studio — ask your Mac anything by voice or text with live hardware context, run a 1-click Health Check, and decode crash logs in plain English.</p>
-        </article>
-        <article class="feature reveal has-img" style="--d:0s">
-          <span class="num">03</span>
-          <img src="../../assets/media/machalo-feat-widgets.png" alt="" loading="lazy">
-          <h3 class="h3">9 Live Liquid Glass Desktop Widgets</h3>
-          <p class="muted">Uniform, snap-to-grid translucent cards floating cleanly on your wallpaper for System Halo, Thermal, Battery &amp; Power, Quick Controls, Network &amp; Wi-Fi, Storage &amp; SSD, Activity, AirPods &amp; live local LLM VRAM budget.</p>
-        </article>
-        <article class="feature reveal has-img" style="--d:0.1s">
-          <span class="num">04</span>
-          <img src="../../assets/media/machalo-feat-sensors.png" alt="" loading="lazy">
-          <h3 class="h3">Complete Apple Silicon Studio</h3>
-          <p class="muted">P/E/Super cores, Metal GPU &amp; ANE, Unified Memory, S.M.A.R.T. SSD health, USB-PD wattage, 120 Hz ProMotion, APFS Disk Analyzer, Reversible Trash App Uninstaller, Memory Inspector &amp; Content Filter Firewall.</p>
-        </article>
+      <div class="mh-specs-row">
+        <span>macOS 14.0+</span>
+        <span>·</span>
+        <span>Apple Silicon M1–M5</span>
+        <span>·</span>
+        <span>App Sandbox Compliant</span>
+        <span>·</span>
+        <span>Zero Subscriptions</span>
+        <span>·</span>
+        <span>Zero Tracking</span>
       </div>
-    </div>
-  </section>
 
-  
-  <section class="section" id="devices">
-    <div class="wrap story">
-      <div class="story-steps">
-        
-        <div class="story-step active">
-          <p class="kicker">Design · Pure Liquid Glass</p>
-          <h3 class="h2">Crafted to belong on your desktop.</h3>
-          <p class="lead muted">True macOS frosted glass at 0% tint lets your wallpaper shine right through Overview, Controls, AirPods battery, Mic mute, and Keep Awake — or switch to Pure OLED in one click.</p>
-          <img class="story-inline" src="../../assets/media/machalo-story-glass.png" alt="" loading="lazy">
-        </div>
-        <div class="story-step">
-          <p class="kicker">AI · The Inside, Decoded</p>
-          <h3 class="h2">Turn live telemetry into clear answers.</h3>
-          <p class="lead muted">Feed your Mac's real-time hardware snapshot directly to your own AI — run a 1-click Mac Health Check, speak with Voice Dictation, spot sleep assertions, and decode .ips crash logs using ChatGPT, Claude, Gemini, or local Ollama.</p>
-          <img class="story-inline" src="../../assets/media/machalo-story-studio.png" alt="" loading="lazy">
-        </div>
-        <div class="story-step">
-          <p class="kicker">Widgets · 9 Live Glass Cards</p>
-          <h3 class="h2">Every vital, floating on your wallpaper.</h3>
-          <p class="lead muted">Nine matching translucent desktop widgets snap cleanly to a grid behind your windows — including live AirPods L/R/Case battery and your Mac's real-time local LLM VRAM headroom.</p>
-          <img class="story-inline" src="../../assets/media/machalo-story-widgets.png" alt="" loading="lazy">
-        </div>
-        <div class="story-step">
-          <p class="kicker">Apple Silicon · One-Time Pro</p>
-          <h3 class="h2">Complete cockpit. One-time $5.99.</h3>
-          <p class="lead muted">Built natively in Swift for M1 through M5. Start free forever, or unlock MacHalo Pro once for $5.99 (5,99 €) with no subscription — including a free Direct Edition Power Bonus (AppleSMC Fan Control, pf Firewall &amp; LAN Scanner) for Mac App Store Pro owners.</p>
-          <img class="story-inline" src="../../assets/media/machalo-story-telemetry.png" alt="" loading="lazy">
+      <!-- Real WindowServer Liquid Glass Hero Stage -->
+      <div class="mh-stage-wrap">
+        <div class="mh-stage-card" id="hero-stage">
+          <img src="../../assets/media/machalo-hero.jpg" alt="MacHalo Pure Liquid Glass transparent menu bar popovers captured live on Apple M5 Pro">
+          <div class="mh-stage-caption">
+            <span class="mh-dot"></span>
+            Real capture on Apple M5 Pro · Pure Liquid Glass (0% panel tint)
+          </div>
         </div>
       </div>
-      <div class="story-media" aria-hidden="true">
-        <img src="../../assets/media/machalo-story-glass.png" alt="" loading="lazy" class="active"><img src="../../assets/media/machalo-story-studio.png" alt="" loading="lazy"><img src="../../assets/media/machalo-story-widgets.png" alt="" loading="lazy"><img src="../../assets/media/machalo-story-telemetry.png" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 2. LIVE INTERACTIVE LIQUID GLASS & THEME PLAYGROUND                 -->
+  <!-- =================================================================== -->
+  <section class="mh-sec" id="playground">
+    <div class="mh-wrap">
+      <div class="mh-sec-head center mh-fade">
+        <p class="mh-sec-kicker">Interactive Preview</p>
+        <h2 class="mh-h2">Feel Liquid Glass in real time.</h2>
+        <p class="mh-lead">Slide from 0%-tint Pure Liquid Glass to Smoked Glass or Pure OLED, switch wallpapers, and change color palettes — just like inside MacHalo's Look &amp; Feel Studio.</p>
+      </div>
+
+      <div class="pg-shell mh-fade">
+        <div class="pg-toolbar">
+          <div class="pg-group" role="group" aria-label="Glass preset">
+            <span class="pg-label">Style</span>
+            <button class="pg-pill active" data-preset="glass">Pure Liquid Glass</button>
+            <button class="pg-pill" data-preset="smoked">Smoked Glass</button>
+            <button class="pg-pill" data-preset="oled">Pure OLED</button>
+          </div>
+
+          <div class="pg-group" role="group" aria-label="Wallpaper">
+            <span class="pg-label">Wallpaper</span>
+            <button class="pg-pill active" data-wall-btn="sandstone">Sandstone</button>
+            <button class="pg-pill" data-wall-btn="aurora">Aurora</button>
+            <button class="pg-pill" data-wall-btn="dusk">Dusk</button>
+          </div>
+
+          <div class="pg-group" role="group" aria-label="Color palette">
+            <span class="pg-label">Palette</span>
+            <button class="pg-swatch active" data-pal="spectral" title="Halo Spectral" style="background:conic-gradient(#40e0ff,#7d6bff,#d952ff,#ff4da3,#ff9e5c,#40e0ff)"></button>
+            <button class="pg-swatch" data-pal="cyan" title="Ice Cyan" style="background:linear-gradient(135deg,#40e0ff,#2f7cff)"></button>
+            <button class="pg-swatch" data-pal="mint" title="Emerald Mint" style="background:linear-gradient(135deg,#3ef2b0,#00c9a7)"></button>
+            <button class="pg-swatch" data-pal="gold" title="Solar Gold" style="background:linear-gradient(135deg,#ffd452,#ff7e47)"></button>
+          </div>
+
+          <div class="pg-slider-wrap">
+            <span>Tint</span>
+            <input id="pg-opacity" type="range" min="0" max="94" value="4" aria-label="Panel background tint">
+            <strong id="pg-opacity-val">4%</strong>
+          </div>
+        </div>
+
+        <div class="pg-canvas" id="pg-canvas" data-wall="sandstone">
+          <!-- Left: Live Liquid Glass Menu Bar Panel -->
+          <div class="mh-live-panel mh-prism">
+            <div class="mh-lp-head">
+              <div class="mh-lp-brand">
+                <img src="../../assets/icons/machalo.png" alt="">
+                <span>MacHalo</span>
+                <span class="mh-pro-badge">PRO</span>
+              </div>
+              <span style="font-size:11px;font-weight:700;color:var(--mh-mint);font-family:ui-monospace,monospace">● NOMINAL · M5 Pro</span>
+            </div>
+
+            <div class="mh-lp-card">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.65);font-weight:600">
+                <span>Apple Silicon Vitals</span>
+                <span style="font-family:ui-monospace,monospace">18c CPU · 20c GPU</span>
+              </div>
+              <div class="mh-rings">
+                <div class="mh-ring-item">
+                  <svg class="mh-ring-svg" viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="6"/>
+                    <circle id="ring-cpu" cx="40" cy="40" r="30" fill="none" stroke="var(--mh-c1)" stroke-width="6" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="145" transform="rotate(-90 40 40)"/>
+                    <text id="txt-cpu" x="40" y="42" text-anchor="middle" class="mh-ring-val">23%</text>
+                    <text x="40" y="54" text-anchor="middle" class="mh-ring-sub">CPU</text>
+                  </svg>
+                </div>
+                <div class="mh-ring-item">
+                  <svg class="mh-ring-svg" viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="6"/>
+                    <circle id="ring-gpu" cx="40" cy="40" r="30" fill="none" stroke="var(--mh-c3)" stroke-width="6" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="86" transform="rotate(-90 40 40)"/>
+                    <text id="txt-gpu" x="40" y="42" text-anchor="middle" class="mh-ring-val">54%</text>
+                    <text x="40" y="54" text-anchor="middle" class="mh-ring-sub">GPU</text>
+                  </svg>
+                </div>
+                <div class="mh-ring-item">
+                  <svg class="mh-ring-svg" viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="6"/>
+                    <circle id="ring-pwr" cx="40" cy="40" r="30" fill="none" stroke="var(--mh-c5)" stroke-width="6" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="118" transform="rotate(-90 40 40)"/>
+                    <text id="txt-pwr" x="40" y="42" text-anchor="middle" class="mh-ring-val">28W</text>
+                    <text x="40" y="54" text-anchor="middle" class="mh-ring-sub">POWER</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="mh-lp-card">
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700">
+                <span>Unified Memory</span>
+                <span style="color:var(--mh-c1);font-family:ui-monospace,monospace">35.4 / 48 GB</span>
+              </div>
+              <div class="mh-bar-track"><div class="mh-bar-fill" style="width:74%;background:linear-gradient(90deg,var(--mh-c1),var(--mh-c3))"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;color:rgba(255,255,255,0.62);margin-top:6px">
+                <span>Pressure: Normal</span>
+                <span>AI VRAM Budget: 37.4 GB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Floating Liquid Glass Desktop Widgets -->
+          <div class="mh-live-widgets">
+            <div class="mh-lw" style="--w-accent:var(--mh-mint)">
+              <div class="mh-lw-top"><span>Battery &amp; Power</span><span class="mh-lw-tag">100%</span></div>
+              <div class="mh-lw-grid">
+                <div class="mh-lw-box"><div class="mh-lw-k">AC Power</div><div class="mh-lw-v">100%</div><div class="mh-lw-s">11 cycles</div></div>
+                <div class="mh-lw-box"><div class="mh-lw-k">Health</div><div class="mh-lw-v">100%</div><div class="mh-lw-s">USB-PD 65W</div></div>
+              </div>
+            </div>
+
+            <div class="mh-lw" style="--w-accent:var(--mh-gold)">
+              <div class="mh-lw-top"><span>Storage &amp; SSD</span><span class="mh-lw-tag">APFS</span></div>
+              <div class="mh-lw-grid">
+                <div class="mh-lw-box"><div class="mh-lw-k">Real Free</div><div class="mh-lw-v">202.8 GB</div><div class="mh-lw-s">Purgeable +153 GB</div></div>
+                <div class="mh-lw-box"><div class="mh-lw-k">S.M.A.R.T.</div><div class="mh-lw-v">100%</div><div class="mh-lw-s">Verified</div></div>
+              </div>
+            </div>
+
+            <div class="mh-lw" style="--w-accent:var(--mh-c3)">
+              <div class="mh-lw-top"><span>AI &amp; Memory</span><span class="mh-lw-tag">STUDIO</span></div>
+              <div class="mh-lw-grid">
+                <div class="mh-lw-box"><div class="mh-lw-k">GPU VRAM</div><div class="mh-lw-v">37 GB</div><div class="mh-lw-s">Up to 70B Q4 LLM</div></div>
+                <div class="mh-lw-box"><div class="mh-lw-k">Headroom</div><div class="mh-lw-v">22.3 GB</div><div class="mh-lw-s">Normal</div></div>
+              </div>
+            </div>
+
+            <div class="mh-lw" style="--w-accent:var(--mh-c1)">
+              <div class="mh-lw-top"><span>Audio &amp; AirPods</span><span class="mh-lw-tag">2 BT</span></div>
+              <div style="display:grid;gap:7px;font-size:12px">
+                <div class="mh-lw-box" style="display:flex;justify-content:space-between;align-items:center">
+                  <span>AirPods Pro 3</span>
+                  <span style="color:var(--mh-mint);font-family:ui-monospace,monospace;font-weight:700">L 100% · R 100%</span>
+                </div>
+                <div class="mh-lw-box" style="display:flex;justify-content:space-between;align-items:center">
+                  <span>MacBook Pro Speakers</span>
+                  <span style="color:var(--mh-c1);font-weight:700">Mic Live</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  
-  <section class="section" id="gallery">
-    
-    
-    <div class="gallery reveal" style="margin-top:0">
-      <div class="gallery-track">
-        <figure class="gallery-item"><img src="../../assets/media/machalo-gal-menus.jpg" alt="Pure Liquid Glass translucent menu bar popovers (Overview &amp; Controls at 0% tint)" loading="lazy"><figcaption class="muted">Pure Liquid Glass translucent menu bar popovers (Overview &amp; Controls at 0% tint)</figcaption></figure><figure class="gallery-item"><img src="../../assets/media/machalo-gal-widgets.jpg" alt="All 9 live Liquid Glass desktop widgets on real macOS wallpaper" loading="lazy"><figcaption class="muted">All 9 live Liquid Glass desktop widgets on real macOS wallpaper</figcaption></figure><figure class="gallery-item"><img src="../../assets/media/machalo-gal-trio.jpg" alt="Pure OLED Overview, Sensors &amp; Controls: Apple M5 Pro, SSD Health 100%, USB-PD 65W &amp; AirPods" loading="lazy"><figcaption class="muted">Pure OLED Overview, Sensors &amp; Controls: Apple M5 Pro, SSD Health 100%, USB-PD 65W &amp; AirPods</figcaption></figure><figure class="gallery-item"><img src="../../assets/media/machalo-gal-lookfeel.jpg" alt="Look &amp; Feel Studio: Pure Glass, Smoked Glass, Pure OLED, halos, color themes &amp; widgets" loading="lazy"><figcaption class="muted">Look &amp; Feel Studio: Pure Glass, Smoked Glass, Pure OLED, halos, color themes &amp; widgets</figcaption></figure><figure class="gallery-item"><img src="../../assets/media/machalo-gal-firewall.jpg" alt="Built-in Apple NetworkExtension Content Filter Firewall inside MacHalo Studio" loading="lazy"><figcaption class="muted">Built-in Apple NetworkExtension Content Filter Firewall inside MacHalo Studio</figcaption></figure><figure class="gallery-item"><img src="../../assets/media/machalo-pro-vs-direct.jpg" alt="MacHalo Pro ($5.99 one-time) plus free Direct Edition Power Bonus for App Store Pro owners" loading="lazy"><figcaption class="muted">MacHalo Pro ($5.99 one-time) plus free Direct Edition Power Bonus for App Store Pro owners</figcaption></figure>
+  <!-- =================================================================== -->
+  <!-- 3. INTERACTIVE AI DECODER ("ALL YOUR DATA, FINALLY USABLE")         -->
+  <!-- =================================================================== -->
+  <section class="mh-sec" id="ai">
+    <div class="mh-wrap">
+      <div class="ai-grid mh-fade">
+        <div>
+          <p class="mh-sec-kicker">Your Own AI, Connected to Live Hardware</p>
+          <h2 class="mh-h2">All your Mac's data.<br>Finally usable.</h2>
+          <p class="mh-lead">
+            MacHalo captures your real-time Apple Silicon sensors, sleep assertions, and macOS crash logs — then hands that exact live snapshot to the AI you already use. Ask by voice or text, get clear answers instead of raw numbers.
+          </p>
+
+          <div class="ai-prompts" role="group" aria-label="Sample AI questions">
+            <button class="ai-q active" data-ai="sleep">
+              <span>“Why didn't my Mac go to sleep last night?”</span>
+              <span style="color:var(--mh-c1)">→</span>
+            </button>
+            <button class="ai-q" data-ai="crash">
+              <span>“Decode my latest WindowServer .ips crash report”</span>
+              <span style="color:var(--mh-c1)">→</span>
+            </button>
+            <button class="ai-q" data-ai="llm">
+              <span>“Can my Mac run a 70B local model right now?”</span>
+              <span style="color:var(--mh-c1)">→</span>
+            </button>
+          </div>
+
+          <div class="ai-answer-box">
+            <div class="ai-ctx-pill" id="ai-ctx">LIVE CONTEXT · 8 sleep assertions · Battery 100% · USB-PD 65W</div>
+            <p class="ai-answer-text" id="ai-ans">
+              <strong>coreaudiod</strong> and an active browser media stream are currently holding <code>PreventUserIdleSystemSleep</code> assertions. Close the idle audio tab or click <strong>Sleep Check</strong> before putting your MacBook in a bag to avoid warm-bag drain.
+            </p>
+          </div>
+
+          <div class="ai-providers">
+            <span>Ollama (Local · Free)</span>
+            <span>LM Studio (Local · Free)</span>
+            <span>ChatGPT (BYOK · Pro)</span>
+            <span>Claude (BYOK · Pro)</span>
+            <span>Gemini (BYOK · Pro)</span>
+            <span>OpenRouter (Pro)</span>
+            <span>On-Device Voice Dictation</span>
+          </div>
+        </div>
+
+        <div class="ai-visual-cutout">
+          <img src="../../assets/media/machalo-story-studio.png" alt="MacHalo Studio Look &amp; Feel and AI Advisor floating windows" loading="lazy">
+        </div>
       </div>
-      <div class="wrap gallery-nav"><button class="round-btn prev" aria-label="Previous"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><button class="round-btn next" aria-label="Next"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button></div>
     </div>
   </section>
 
-  
+  <!-- =================================================================== -->
+  <!-- 4. VISUAL BENTO SHOWCASE (MASSIVE REAL MAC CUTOUTS)                 -->
+  <!-- =================================================================== -->
+  <section class="mh-sec" id="bento">
+    <div class="mh-wrap">
+      <div class="mh-sec-head mh-fade">
+        <p class="mh-sec-kicker">Inside MacHalo</p>
+        <h2 class="mh-h2">Every screen, built natively in Swift.</h2>
+        <p class="mh-lead">Every screenshot below is captured live on Apple Silicon — zero mockups, zero Electron overhead.</p>
+      </div>
+
+      <div class="mh-bento">
+        <!-- Wide 1: All 9 Real Transparent Liquid Glass Desktop Widgets -->
+        <article class="mh-bcard wide mh-fade">
+          <div class="mh-bcard-body">
+            <span class="mh-bcard-tag" style="--b-color:var(--mh-c1)">Desktop Widgets · 9 Live Glass Cards</span>
+            <h3>Pinned directly on your wallpaper.</h3>
+            <p>Nine uniform, snap-to-grid translucent cards sit cleanly on your desktop layer behind normal windows. Click any widget to open its dedicated tool inside MacHalo Studio.</p>
+          </div>
+          <div class="mh-bcard-media bleed">
+            <img src="../../assets/media/machalo-gal-widgets.jpg" alt="All 9 real transparent Liquid Glass desktop widgets captured live on macOS" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Wide 2: Full Overview + Sensors + Controls Trio -->
+        <article class="mh-bcard wide mh-fade">
+          <div class="mh-bcard-body">
+            <span class="mh-bcard-tag" style="--b-color:var(--mh-c3)">Apple Silicon Telemetry · M1 through M5</span>
+            <h3>Every hardware metric that actually matters.</h3>
+            <p>P/E/Super CPU clusters, Metal GPU utilization &amp; ANE readiness, Unified Memory breakdown, S.M.A.R.T. NVMe SSD health, USB-PD / MagSafe negotiated wattage, 120 Hz ProMotion &amp; EDR, AirPods L/R/Case battery, and persistent SQLite history.</p>
+          </div>
+          <div class="mh-bcard-media bleed">
+            <img src="../../assets/media/machalo-gal-trio.jpg" alt="MacHalo Overview, Sensors and Controls panels side by side on Apple M5 Pro" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Half 1: Look & Feel Studio -->
+        <article class="mh-bcard mh-fade">
+          <div class="mh-bcard-body">
+            <span class="mh-bcard-tag" style="--b-color:var(--mh-c4)">Look &amp; Feel Studio</span>
+            <h3>Your glass, your halos, your colors.</h3>
+            <p>Fine-tune panel translucency, frosted card blur, rotating prismatic halo intensity, color themes, menu bar micro-widgets, and all 9 desktop widgets in real time.</p>
+          </div>
+          <div class="mh-bcard-media">
+            <img src="../../assets/media/machalo-gal-lookfeel.jpg" alt="MacHalo Look &amp; Feel Studio window" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Half 2: Built-In Firewall & Studio Tools -->
+        <article class="mh-bcard mh-fade">
+          <div class="mh-bcard-body">
+            <span class="mh-bcard-tag" style="--b-color:var(--mh-mint)">Studio Tools · Disk, Uninstaller &amp; Firewall</span>
+            <h3>Clean, inspect, and filter from one window.</h3>
+            <p>APFS Disk Space Analyzer (read-only by default), Reversible Trash Clean App Uninstaller, Memory Inspector, Network Stability probes, 1-click AI Crash Decoder, and Apple NetworkExtension Content Filter Firewall.</p>
+          </div>
+          <div class="mh-bcard-media">
+            <img src="../../assets/media/machalo-gal-firewall.jpg" alt="MacHalo Studio Content Filter Firewall powered by Apple NetworkExtension" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 5. PRICING: FREE FOREVER + $5.99 ONE-TIME PRO + DIRECT BONUS        -->
+  <!-- =================================================================== -->
+  <section class="mh-sec" id="pricing">
+    <div class="mh-wrap">
+      <div class="mh-sec-head center mh-fade">
+        <p class="mh-sec-kicker">Simple, Honest Pricing</p>
+        <h2 class="mh-h2">Free to start. $5.99 once for Pro.</h2>
+        <p class="mh-lead">No recurring subscription, no user account, no tracking. Pay once and own MacHalo Pro for life.</p>
+      </div>
+
+      <div class="mh-pricing mh-fade">
+        <!-- Free -->
+        <div class="mh-plan">
+          <span class="mh-bcard-tag" style="--b-color:var(--mh-c1)">MacHalo Free</span>
+          <h3 style="font-size:26px;margin:0">Essential Cockpit</h3>
+          <div class="mh-price">$0 <small>free forever</small></div>
+          <ul class="mh-plist">
+            <li><span class="mh-chk">✓</span> Live Menu Bar Telemetry (CPU, GPU, RAM, Power, Thermal, Network)</li>
+            <li><span class="mh-chk">✓</span> Full Apple Silicon Sensors (SSD Health, USB-PD, ProMotion, AI VRAM)</li>
+            <li><span class="mh-chk">✓</span> 4 Liquid Glass Desktop Widgets + Native Dynamic Island HUD</li>
+            <li><span class="mh-chk">✓</span> Audio / AirPods L-R-Case Battery, Mic Mute &amp; Keep Awake</li>
+            <li><span class="mh-chk">✓</span> APFS Disk Analyzer &amp; Clean App Uninstaller (Reversible Trash)</li>
+            <li><span class="mh-chk">✓</span> Memory Inspector, Network Stability &amp; 24-Hour Local History</li>
+            <li><span class="mh-chk">✓</span> Local AI Advisor (Ollama / LM Studio) + On-Device Voice Dictation</li>
+            <li><span class="mh-chk">✓</span> 1-Click Settings Profile Backup (iCloud Drive ready)</li>
+          </ul>
+          <span class="btn disabled" style="width:100%;justify-content:center">Coming soon to the Mac App Store</span>
+        </div>
+
+        <!-- Pro -->
+        <div class="mh-plan pro mh-prism">
+          <span class="mh-bcard-tag" style="--b-color:var(--mh-gold)">MacHalo Pro · Lifetime</span>
+          <h3 style="font-size:26px;margin:0">Complete Studio &amp; Desktop Suite</h3>
+          <div class="mh-price">$5.99 <small>/ 5,99 € · one-time purchase</small></div>
+          <ul class="mh-plist">
+            <li><span class="mh-chk gold">★</span> Everything in MacHalo Free</li>
+            <li><span class="mh-chk gold">★</span> All 9 Liquid Glass Desktop Widgets (+ Network, SSD, Activity, AirPods, AI VRAM)</li>
+            <li><span class="mh-chk gold">★</span> Built-in Content Filter Firewall (Apple NetworkExtension)</li>
+            <li><span class="mh-chk gold">★</span> 1-Click AI Crash Report Decoder (.ips &amp; .crash stack traces)</li>
+            <li><span class="mh-chk gold">★</span> 7-Day Persistent SQLite Hardware History</li>
+            <li><span class="mh-chk gold">★</span> Multi-Cloud AI Support (bring your own ChatGPT, Claude, Gemini or OpenRouter)</li>
+          </ul>
+          <div class="mh-bonus-box">
+            <strong>Included Free Direct Edition Power Bonus:</strong> Mac App Store Pro buyers can also download the Direct Website Edition and unlock it automatically for free — adding <strong>Manual AppleSMC Fan Control</strong>, <strong>Kernel pf + /etc/hosts Firewall</strong>, <strong>Per-App Live Traffic</strong>, and <strong>LAN Device Scanner</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 6. FAQ                                                              -->
+  <!-- =================================================================== -->
   <section class="section" id="faq">
-    <div class="wrap">
-      <div class="section-head reveal"><h2 class="h2">Questions.</h2></div>
+    <div class="mh-wrap">
+      <div class="mh-sec-head mh-fade">
+        <p class="mh-sec-kicker">Questions</p>
+        <h2 class="mh-h2">Everything you might wonder.</h2>
+      </div>
       <div class="faq">
-        <details class="reveal"><summary>Is MacHalo a subscription?</summary><div class="answer"><p class="muted">No. MacHalo is free forever for core telemetry, 4 desktop widgets, Dynamic Island HUD, Disk Analyzer, Clean App Uninstaller, Memory Inspector, Network Stability and Local Ollama AI. MacHalo Pro is a single one-time lifetime purchase ($5.99 / 5,99 €) — no recurring fees.</p></div></details><details class="reveal"><summary>What is the difference between the Mac App Store version and the Direct Edition?</summary><div class="answer"><p class="muted">The Mac App Store edition runs strictly inside the macOS App Sandbox using official Apple APIs (all 9 widgets, Disk + App Uninstaller via user-selected folders, Memory, NetworkExtension Firewall, Crash Decoder, Local &amp; Cloud AI). Buying Pro on the Mac App Store also unlocks the Direct Website Edition for free (automatic App Store receipt verification), adding unsandboxed power tools: AppleSMC Manual Fan Control, Kernel pf + /etc/hosts Firewall, Per-App Live Traffic, and LAN Device Scanner.</p></div></details><details class="reveal"><summary>Which Macs are supported?</summary><div class="answer"><p class="muted">MacHalo is built natively in Swift &amp; SwiftUI for Apple Silicon Macs (M1, M2, M3, M4, and M5 series) running macOS 14.0 Sonoma or later.</p></div></details><details class="reveal"><summary>Does MacHalo collect any personal data or telemetry?</summary><div class="answer"><p class="muted">Never. Zero analytics SDKs, zero accounts, zero cloud telemetry. All hardware metrics and SQLite history stay locally on your Mac. Optional AI features run locally via Ollama / LM Studio, or connect directly from your Mac to your own API key.</p></div></details><details class="reveal"><summary>How are my settings backed up if I reinstall or switch Macs?</summary><div class="answer"><p class="muted">macOS preserves your local preferences on reinstall, and Settings includes 1-click Profile Export &amp; Import (save directly to iCloud Drive) so your theme, halos, layouts and widgets transfer cleanly without ever exporting secrets or API keys.</p></div></details>
+        <details open>
+          <summary>Is MacHalo a subscription?</summary>
+          <div class="answer"><p class="muted">No. MacHalo is free forever for core telemetry, 4 desktop widgets, Dynamic Island HUD, Disk Analyzer, Clean App Uninstaller, Memory Inspector, Network Stability, and Local Ollama AI. MacHalo Pro is a single one-time lifetime purchase ($5.99 / 5,99 €) with no recurring fees.</p></div>
+        </details>
+        <details>
+          <summary>Do I need an AI subscription to use MacHalo?</summary>
+          <div class="answer"><p class="muted">Not at all. Every sensor, widget, disk analyzer, uninstaller, memory inspector, and firewall works completely without AI. When you want AI explanations or crash decoding, connect local Ollama or LM Studio for free — or plug in your own ChatGPT, Claude, Gemini, or OpenRouter key directly from your Mac.</p></div>
+        </details>
+        <details>
+          <summary>What is the difference between the Mac App Store version and the Direct Edition?</summary>
+          <div class="answer"><p class="muted">The Mac App Store edition runs strictly inside the macOS App Sandbox using official Apple APIs (all 9 widgets, Disk + App Uninstaller via user-selected folders, Memory, NetworkExtension Firewall, Crash Decoder, Local &amp; Cloud AI). Buying Pro on the Mac App Store also unlocks the Direct Edition for free via local Apple receipt verification, adding Manual AppleSMC Fan Control, Kernel pf + /etc/hosts Firewall, Per-App Live Traffic, and LAN Device Scanner.</p></div>
+        </details>
+        <details>
+          <summary>Which Macs are supported?</summary>
+          <div class="answer"><p class="muted">MacHalo is built natively in Swift &amp; SwiftUI for Apple Silicon Macs (M1, M2, M3, M4, and M5 series) running macOS 14.0 Sonoma or later.</p></div>
+        </details>
+        <details>
+          <summary>Does MacHalo collect any personal data or telemetry?</summary>
+          <div class="answer"><p class="muted">Never. Zero analytics SDKs, zero accounts, zero cloud telemetry. All hardware metrics and SQLite history stay strictly on your Mac. Optional diagnostic emails in Settings are 100% opt-in and opened in Mail for your review before sending.</p></div>
+        </details>
       </div>
     </div>
   </section>
 
+  <!-- CTA & More Apps -->
   <section class="section cta">
-    <div class="wrap reveal">
-      <img src="../../assets/icons/machalo.png" alt="">
+    <div class="mh-wrap">
+      <img src="../../assets/icons/machalo.png" alt="MacHalo icon">
       <h2 class="h2">MacHalo</h2>
       <p class="lead muted" style="margin:0 auto">The inside of your Mac. Decoded.</p>
       <div class="btns">
-        <span class="btn disabled ">Coming soon to the App Store</span>
-        <a class="link" href="https://www.charlesmillet.com/apps/machalo/support.html">Support</a>
-        <a class="link" href="https://www.charlesmillet.com/apps/machalo/privacy.html">Privacy</a>
-        <a class="link" href="https://www.charlesmillet.com/apps/machalo/terms.html">Terms</a>
+        <span class="btn disabled">Coming soon to the App Store</span>
+        <a class="link" href="./support.html">Support</a>
+        <a class="link" href="./privacy.html">Privacy</a>
+        <a class="link" href="./terms.html">Terms</a>
       </div>
     </div>
   </section>
@@ -196,12 +1153,17 @@
     <div class="wrap">
       <h2 class="h3" style="margin-bottom:24px">More from Charles Millet</h2>
       <div class="more-apps">
-        <a class="more-app" href="../../apps/home-glass/"><img src="../../assets/icons/home.svg" alt="">Home Glass</a><a class="more-app" href="../../apps/hello-duo/"><img src="../../assets/icons/hello.webp" alt="">Hello Duo</a><a class="more-app" href="../../apps/spatial-posts/"><img src="../../assets/icons/posts.webp" alt="">Spatial Posts</a><a class="more-app" href="../../apps/social-spatial-3d/"><img src="../../assets/icons/ss3d.webp" alt="">Social Spatial 3D</a><a class="more-app" href="../../apps/folio-player-plus/"><img src="../../assets/icons/folio.webp" alt="">Folio Player Plus</a><a class="more-app" href="../../apps/relief-player/"><img src="../../assets/icons/relief.webp" alt="">Relief Player</a><a class="more-app" href="../../apps/phone-remote/"><img src="../../assets/icons/remote.webp" alt="">Phone Remote</a>
+        <a class="more-app" href="../../apps/home-glass/"><img src="../../assets/icons/home.svg" alt="">Home Glass</a>
+        <a class="more-app" href="../../apps/hello-duo/"><img src="../../assets/icons/hello.webp" alt="">Hello Duo</a>
+        <a class="more-app" href="../../apps/spatial-posts/"><img src="../../assets/icons/posts.webp" alt="">Spatial Posts</a>
+        <a class="more-app" href="../../apps/social-spatial-3d/"><img src="../../assets/icons/ss3d.webp" alt="">Social Spatial 3D</a>
+        <a class="more-app" href="../../apps/folio-player-plus/"><img src="../../assets/icons/folio.webp" alt="">Folio Player Plus</a>
+        <a class="more-app" href="../../apps/relief-player/"><img src="../../assets/icons/relief.webp" alt="">Relief Player</a>
+        <a class="more-app" href="../../apps/phone-remote/"><img src="../../assets/icons/remote.webp" alt="">Phone Remote</a>
       </div>
     </div>
   </section>
 </main>
-
 
 <footer class="footer dark">
   <div class="wrap">
@@ -209,22 +1171,26 @@
     <div class="footer-cols">
       <div>
         <h4>Apps</h4>
-        <ul><li><a href="../../apps/home-glass/">Home Glass</a></li><li><a href="../../apps/hello-duo/">Hello Duo</a></li><li><a href="../../apps/spatial-posts/">Spatial Posts</a></li><li><a href="../../apps/social-spatial-3d/">Social Spatial 3D</a></li><li><a href="../../apps/machalo/">MacHalo</a></li><li><a href="../../apps/folio-player-plus/">Folio Player Plus</a></li><li><a href="../../apps/relief-player/">Relief Player</a></li></ul>
+        <ul>
+          <li><a href="../../apps/home-glass/">Home Glass</a></li>
+          <li><a href="../../apps/hello-duo/">Hello Duo</a></li>
+          <li><a href="../../apps/spatial-posts/">Spatial Posts</a></li>
+          <li><a href="../../apps/social-spatial-3d/">Social Spatial 3D</a></li>
+          <li><a href="../../apps/machalo/">MacHalo</a></li>
+          <li><a href="../../apps/folio-player-plus/">Folio Player Plus</a></li>
+          <li><a href="../../apps/relief-player/">Relief Player</a></li>
+        </ul>
       </div>
       <div>
         <h4>Projects</h4>
         <ul><li><a href="../../apps/phone-remote/">Phone Remote</a></li></ul>
       </div>
       <div>
-        <h4>Support</h4>
+        <h4>MacHalo</h4>
         <ul>
-          <li><a href="https://charlesmillet85.github.io/spatial-home/">Home Glass support</a></li><li><a href="https://charlesmillet85.github.io/hello-duo/">Hello Duo support</a></li><li><a href="https://charlesmillet85.github.io/spatial-posts/">Spatial Posts support</a></li><li><a href="mailto:charlesmillet@me.com?subject=Social%20Spatial%203D">Social Spatial 3D support</a></li><li><a href="https://www.charlesmillet.com/apps/machalo/support.html">MacHalo support</a></li><li><a href="https://charlesmillet85.github.io/folioplayerplus/support.html">Folio Player Plus support</a></li><li><a href="https://charlesmillet85.github.io/relief/">Relief Player support</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Privacy</h4>
-        <ul>
-          <li><a href="https://charlesmillet85.github.io/spatial-home/privacy">Home Glass privacy</a></li><li><a href="https://charlesmillet85.github.io/hello-duo/privacy.html">Hello Duo privacy</a></li><li><a href="https://charlesmillet85.github.io/spatial-posts/privacy">Spatial Posts privacy</a></li><li><a href="https://www.charlesmillet.com/apps/machalo/privacy.html">MacHalo privacy</a></li><li><a href="https://charlesmillet85.github.io/folioplayerplus/privacy.html">Folio Player Plus privacy</a></li><li><a href="https://charlesmillet85.github.io/relief/privacy.html">Relief Player privacy</a></li>
+          <li><a href="./support.html">Support &amp; Direct Bonus</a></li>
+          <li><a href="./privacy.html">Privacy Policy</a></li>
+          <li><a href="./terms.html">Terms &amp; EULA</a></li>
         </ul>
       </div>
       <div>
@@ -232,9 +1198,143 @@
         <ul><li><a href="mailto:charlesmillet@me.com">charlesmillet@me.com</a></li></ul>
       </div>
     </div>
-    <p class="muted">© 2026 Charles Millet. Apple, iPhone, iPad, Mac, Apple TV and Apple Vision Pro are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+    <p class="muted">© 2026 Charles Millet. Apple, Mac, macOS, Apple Silicon, AirPods and Mac App Store are trademarks of Apple Inc.</p>
   </div>
 </footer>
+
 <script src="../../assets/site.js" defer></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const canvas = document.getElementById("pg-canvas");
+  const slider = document.getElementById("pg-opacity");
+  const sliderVal = document.getElementById("pg-opacity-val");
+
+  const presets = {
+    glass:  { panel: 0.04, card: 0.28, blur: 26, halo: 1.0, slider: 4 },
+    smoked: { panel: 0.36, card: 0.56, blur: 22, halo: 0.9, slider: 36 },
+    oled:   { panel: 0.94, card: 0.96, blur: 0,  halo: 1.05, slider: 94 },
+  };
+  const palettes = {
+    spectral: ["#40e0ff", "#7d6bff", "#d952ff", "#ff4da3", "#ff9e5c"],
+    cyan:     ["#40e0ff", "#2f7cff", "#5ce1e6", "#7da8ff", "#40e0ff"],
+    mint:     ["#3ef2b0", "#00c9a7", "#40e0ff", "#64ffda", "#3ef2b0"],
+    gold:     ["#ffd452", "#ff9e5c", "#ff6b6b", "#ffe082", "#ff9e5c"],
+  };
+
+  function applyTint(pct) {
+    const v = pct / 100;
+    root.style.setProperty("--pg-panel", v.toFixed(2));
+    root.style.setProperty("--pg-card", Math.min(0.96, Math.max(0.22, v * 0.78 + 0.24)).toFixed(2));
+    root.style.setProperty("--pg-blur", pct >= 88 ? "0px" : "24px");
+    slider.value = pct;
+    sliderVal.textContent = pct + "%";
+  }
+
+  document.querySelectorAll("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const p = presets[btn.dataset.preset];
+      root.style.setProperty("--pg-halo", p.halo);
+      applyTint(p.slider);
+    });
+  });
+
+  slider.addEventListener("input", () => {
+    const pct = Number(slider.value);
+    document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("active"));
+    applyTint(pct);
+  });
+
+  document.querySelectorAll("[data-wall-btn]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-wall-btn]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      canvas.dataset.wall = btn.dataset.wallBtn;
+    });
+  });
+
+  document.querySelectorAll("[data-pal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-pal]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const [c1, c2, c3, c4, c5] = palettes[btn.dataset.pal];
+      root.style.setProperty("--mh-c1", c1);
+      root.style.setProperty("--mh-c2", c2);
+      root.style.setProperty("--mh-c3", c3);
+      root.style.setProperty("--mh-c4", c4);
+      root.style.setProperty("--mh-c5", c5);
+    });
+  });
+
+  // Gentle live Apple Silicon telemetry pulse in the interactive playground
+  const ringCPU = document.getElementById("ring-cpu");
+  const ringGPU = document.getElementById("ring-gpu");
+  const ringPWR = document.getElementById("ring-pwr");
+  const txtCPU = document.getElementById("txt-cpu");
+  const txtGPU = document.getElementById("txt-gpu");
+  const txtPWR = document.getElementById("txt-pwr");
+  const C = 188.5;
+  setInterval(() => {
+    const cpu = 16 + Math.floor(Math.random() * 14);
+    const gpu = 42 + Math.floor(Math.random() * 24);
+    const pwr = 22 + Math.floor(Math.random() * 14);
+    ringCPU.setAttribute("stroke-dashoffset", (C * (1 - cpu / 100)).toFixed(1));
+    ringGPU.setAttribute("stroke-dashoffset", (C * (1 - gpu / 100)).toFixed(1));
+    ringPWR.setAttribute("stroke-dashoffset", (C * (1 - Math.min(1, pwr / 75))).toFixed(1));
+    txtCPU.textContent = cpu + "%";
+    txtGPU.textContent = gpu + "%";
+    txtPWR.textContent = pwr + "W";
+  }, 2400);
+
+  // Interactive AI Decoder prompt switcher
+  const aiSamples = {
+    sleep: {
+      ctx: "LIVE CONTEXT · 8 sleep assertions · Battery 100% · USB-PD 65W",
+      html: "<strong>coreaudiod</strong> and an active browser media stream are currently holding <code>PreventUserIdleSystemSleep</code> assertions. Close the idle audio tab or click <strong>Sleep Check</strong> before putting your MacBook in a bag to avoid warm-bag drain.",
+    },
+    crash: {
+      ctx: "CRASH LOG · WindowServer-2026-12-01.ips · EXC_RESOURCE · GPU Hang",
+      html: "<strong>WindowServer</strong> hit a GPU watchdog timeout while switching external display refresh rates (120 Hz EDR). Disconnect and reconnect the DisplayPort / USB-C cable or reset display scaling in System Settings to prevent recurrence.",
+    },
+    llm: {
+      ctx: "UNIFIED MEMORY · 48 GB total · 37.4 GB GPU VRAM max · 22.3 GB free",
+      html: "Your Apple M5 Pro supports up to <strong>37.4 GB Metal VRAM</strong>. Right now 22.3 GB is immediately free — enough for a fast <strong>32B Q4</strong> model at full speed. Close 12 GB of browser tabs to fit a <strong>70B Q4</strong> model cleanly without swap.",
+    },
+  };
+  const aiCtx = document.getElementById("ai-ctx");
+  const aiAns = document.getElementById("ai-ans");
+  document.querySelectorAll("[data-ai]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-ai]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const s = aiSamples[btn.dataset.ai];
+      aiCtx.textContent = s.ctx;
+      aiAns.innerHTML = s.html;
+    });
+  });
+
+  // Subtle 3D tilt on hero stage
+  const stage = document.getElementById("hero-stage");
+  if (stage && window.matchMedia("(pointer: fine)").matches) {
+    stage.addEventListener("mousemove", (e) => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      stage.style.transform = `rotateY(${(x * 4.5).toFixed(2)}deg) rotateX(${(-y * 3.5).toFixed(2)}deg)`;
+    });
+    stage.addEventListener("mouseleave", () => { stage.style.transform = ""; });
+  }
+
+  // Smooth scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".mh-fade").forEach((el) => io.observe(el));
+})();
+</script>
 </body>
 </html>

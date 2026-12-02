@@ -112,6 +112,7 @@ export const apps = [
 
   {
     slug: "machalo",
+    customPage: true,
     name: "MacHalo",
     fullName: "MacHalo — Apple Silicon Cockpit",
     status: "soon",
