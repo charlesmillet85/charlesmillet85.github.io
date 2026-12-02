@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Phone Remote — Your iPhone, in a window on Vision Pro or Mac.</title>
-<meta name="description" content="An open-source experiment that shows your iPhone's live screen in a window on Apple Vision Pro or Mac, and lets you use it from there.">
-
+<title>Phone Remote | Mirror iPhone to Mac &amp; Apple Vision Pro</title>
+<meta name="description" content="Mirror your iPhone to Mac or Apple Vision Pro. Explore the open-source project and Phonemote, a prototype for controlling iPhone with a touch-enabled Mac display.">
 <meta name="author" content="Charles Millet">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.charlesmillet.com/apps/phone-remote/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Charles Millet">
-<meta property="og:title" content="Phone Remote — Your iPhone, in a window on Vision Pro or Mac.">
-<meta property="og:description" content="An open-source experiment that shows your iPhone's live screen in a window on Apple Vision Pro or Mac, and lets you use it from there.">
+<meta property="og:title" content="Phone Remote | Mirror iPhone to Mac &amp; Apple Vision Pro">
+<meta property="og:description" content="Mirror your iPhone to Mac or Apple Vision Pro. Explore the open-source project and Phonemote, a prototype for controlling iPhone with a touch-enabled Mac display.">
 <meta property="og:url" content="https://www.charlesmillet.com/apps/phone-remote/">
+<meta property="og:image:alt" content="Phone Remote app preview">
 <meta property="og:image" content="https://www.charlesmillet.com/assets/media/remote-loop.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Phone Remote — Your iPhone, in a window on Vision Pro or Mac.">
-<meta name="twitter:description" content="An open-source experiment that shows your iPhone's live screen in a window on Apple Vision Pro or Mac, and lets you use it from there.">
+<meta name="twitter:title" content="Phone Remote | Mirror iPhone to Mac &amp; Apple Vision Pro">
+<meta name="twitter:description" content="Mirror your iPhone to Mac or Apple Vision Pro. Explore the open-source project and Phonemote, a prototype for controlling iPhone with a touch-enabled Mac display.">
 <meta name="twitter:image" content="https://www.charlesmillet.com/assets/media/remote-loop.webp">
 <meta name="theme-color" content="#e8516f">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
-
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Phone Remote","description":"Mirror your iPhone to Mac or Apple Vision Pro. Explore the open-source project and Phonemote, a prototype for controlling iPhone with a touch-enabled Mac display.","url":"https://www.charlesmillet.com/apps/phone-remote/","image":"https://www.charlesmillet.com/assets/media/remote-loop.webp","operatingSystem":"iOS, macOS, visionOS","author":{"@type":"Person","name":"Charles Millet","url":"https://www.charlesmillet.com/"},"sameAs":"https://github.com/Whatevernumberyouwant2255/Phone-remote","license":"https://www.apache.org/licenses/LICENSE-2.0"}</script>
 </head>
 <body class="theme-light" style="--accent:#e8516f;--accent-2:#6b5cff">
 
@@ -34,13 +34,14 @@
     <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>Charles Millet</a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="gnav-list"><span></span><span></span></button>
     <ul id="gnav-list">
+      <li><a href="../../apps/folio-player-plus/">Folio Player Plus</a></li>
+      <li><a href="../../apps/unfold-rush/">Unfold Rush</a></li>
       <li><a href="../../apps/home-glass/">Home Glass</a></li>
       <li><a href="../../apps/hello-duo/">Hello Duo</a></li>
       <li><a href="../../apps/spatial-posts/">Spatial Posts</a></li>
       <li><a href="../../apps/social-spatial-3d/">Social Spatial 3D</a></li>
+      <li><a href="../../apps/pilot/">Pilot for Antigravity</a></li>
       <li><a href="../../apps/machalo/">MacHalo</a></li>
-      <li><a href="../../apps/pilot/">Pilot</a></li>
-      <li><a href="../../apps/folio-player-plus/">Folio Player Plus</a></li>
       <li><a href="../../apps/relief-player/">Relief Player</a></li>
       <li><a href="../../apps/phone-remote/" aria-current="page">Phone Remote</a></li>
     </ul>
@@ -50,7 +51,7 @@
   <div class="wrap">
     <a class="lnav-title" href="#overview"><img src="../../assets/icons/remote.webp" alt="">Phone Remote</a>
     <div class="lnav-right">
-      <nav class="lnav-links" aria-label="Phone Remote"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#gallery">Film</a></nav>
+      <nav class="lnav-links" aria-label="Phone Remote"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#devices">Touch prototype</a><a href="#gallery">Film</a></nav>
       <a class="btn small" href="https://github.com/Whatevernumberyouwant2255/Phone-remote">GitHub</a>
     </div>
   </div>
@@ -118,13 +119,34 @@
           <span class="num">04</span>
           
           <h3 class="h3">Open source</h3>
-          <p class="muted">Read the code, build it yourself. A personal project, provided as is.</p>
+          <p class="muted">Explore the original code and the setup instructions for iPhone, Mac and Apple Vision Pro.</p>
         </article>
       </div>
     </div>
   </section>
 
   
+  <section class="section" id="devices" aria-label="Touch prototype">
+    <div class="wrap section-head"><h2 class="h2">Touch prototype</h2></div>
+    <div class="wrap story">
+      <div class="story-steps">
+
+        <div class="story-step active">
+          <h3 class="h2">Touch the iPhone window on Mac</h3>
+          <p class="lead muted">Phonemote, the Mac-focused prototype, turns taps and swipes on a touch-enabled Mac display into gestures on the mirrored iPhone. You can also use a mouse and keyboard.</p>
+          <img class="story-inline" src="../../assets/media/remote-loop.webp" alt="Screen mirroring in the original Phone Remote project" loading="lazy">
+        </div>
+        <div class="story-step">
+          <h3 class="h2">Follow the iPhone Duo as it unfolds</h3>
+          <p class="lead muted">The prototype follows the Duo as its display changes and adapts to rotation. The current development setup has been tested over a USB cable and over local Wi-Fi.</p>
+          <img class="story-inline" src="../../assets/media/remote-film.webp" alt="Phone Remote on Apple Vision Pro and Mac" loading="lazy">
+        </div>
+      </div>
+      <div class="story-media" aria-hidden="true">
+        <img src="../../assets/media/remote-loop.webp" alt="" loading="lazy" class="active"><img src="../../assets/media/remote-film.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
 
   
   <section class="section" id="gallery">
@@ -158,7 +180,7 @@
     <div class="wrap">
       <h2 class="h3" style="margin-bottom:24px">More from Charles Millet</h2>
       <div class="more-apps">
-        <a class="more-app" href="../../apps/home-glass/"><img src="../../assets/icons/home.svg" alt="">Home Glass</a><a class="more-app" href="../../apps/hello-duo/"><img src="../../assets/icons/hello.webp" alt="">Hello Duo</a><a class="more-app" href="../../apps/spatial-posts/"><img src="../../assets/icons/posts.webp" alt="">Spatial Posts</a><a class="more-app" href="../../apps/social-spatial-3d/"><img src="../../assets/icons/ss3d.webp" alt="">Social Spatial 3D</a><a class="more-app" href="../../apps/machalo/"><img src="../../assets/icons/machalo.png" alt="">MacHalo</a><a class="more-app" href="../../apps/pilot/"><img src="../../assets/icons/pilot.png" alt="">Pilot</a><a class="more-app" href="../../apps/folio-player-plus/"><img src="../../assets/icons/folio.webp" alt="">Folio Player Plus</a><a class="more-app" href="../../apps/relief-player/"><img src="../../assets/icons/relief.webp" alt="">Relief Player</a>
+        <a class="more-app" href="../../apps/folio-player-plus/"><img src="../../assets/icons/folio.webp" alt="">Folio Player Plus</a><a class="more-app" href="../../apps/unfold-rush/"><img src="../../assets/icons/unfold-rush.jpg" alt="">Unfold Rush</a><a class="more-app" href="../../apps/home-glass/"><img src="../../assets/icons/home.svg" alt="">Home Glass</a><a class="more-app" href="../../apps/hello-duo/"><img src="../../assets/icons/hello.webp" alt="">Hello Duo</a><a class="more-app" href="../../apps/spatial-posts/"><img src="../../assets/icons/posts.webp" alt="">Spatial Posts</a><a class="more-app" href="../../apps/social-spatial-3d/"><img src="../../assets/icons/ss3d.webp" alt="">Social Spatial 3D</a><a class="more-app" href="../../apps/pilot/"><img src="../../assets/icons/pilot.png" alt="">Pilot for Antigravity</a><a class="more-app" href="../../apps/machalo/"><img src="../../assets/icons/machalo.png" alt="">MacHalo</a><a class="more-app" href="../../apps/relief-player/"><img src="../../assets/icons/relief.webp" alt="">Relief Player</a>
       </div>
     </div>
   </section>
@@ -171,11 +193,11 @@
 
 <footer class="footer">
   <div class="wrap">
-    <p class="note muted">A personal, experimental project, provided as is, without any warranty. Not on the App Store: controlling the iPhone relies on Apple's developer testing tools.</p>
+    <p class="note muted">Phone Remote is an open-source experiment. Remote control requires a developer setup. Phonemote is a Mac prototype in development.</p>
     <div class="footer-cols">
       <div>
         <h4>Apps</h4>
-        <ul><li><a href="../../apps/home-glass/">Home Glass</a></li><li><a href="../../apps/hello-duo/">Hello Duo</a></li><li><a href="../../apps/spatial-posts/">Spatial Posts</a></li><li><a href="../../apps/social-spatial-3d/">Social Spatial 3D</a></li><li><a href="../../apps/machalo/">MacHalo</a></li><li><a href="../../apps/pilot/">Pilot</a></li><li><a href="../../apps/folio-player-plus/">Folio Player Plus</a></li><li><a href="../../apps/relief-player/">Relief Player</a></li></ul>
+        <ul><li><a href="../../apps/folio-player-plus/">Folio Player Plus</a></li><li><a href="../../apps/unfold-rush/">Unfold Rush</a></li><li><a href="../../apps/home-glass/">Home Glass</a></li><li><a href="../../apps/hello-duo/">Hello Duo</a></li><li><a href="../../apps/spatial-posts/">Spatial Posts</a></li><li><a href="../../apps/social-spatial-3d/">Social Spatial 3D</a></li><li><a href="../../apps/pilot/">Pilot for Antigravity</a></li><li><a href="../../apps/machalo/">MacHalo</a></li><li><a href="../../apps/relief-player/">Relief Player</a></li></ul>
       </div>
       <div>
         <h4>Projects</h4>
@@ -184,13 +206,13 @@
       <div>
         <h4>Support</h4>
         <ul>
-          <li><a href="https://charlesmillet85.github.io/spatial-home/">Home Glass support</a></li><li><a href="https://charlesmillet85.github.io/hello-duo/">Hello Duo support</a></li><li><a href="https://charlesmillet85.github.io/spatial-posts/">Spatial Posts support</a></li><li><a href="mailto:charlesmillet@me.com?subject=Social%20Spatial%203D">Social Spatial 3D support</a></li><li><a href="https://www.charlesmillet.com/apps/machalo/support.html">MacHalo support</a></li><li><a href="https://www.charlesmillet.com/apps/pilot/support.html">Pilot support</a></li><li><a href="https://charlesmillet85.github.io/folioplayerplus/support.html">Folio Player Plus support</a></li><li><a href="https://charlesmillet85.github.io/relief/">Relief Player support</a></li>
+          <li><a href="https://charlesmillet85.github.io/folioplayerplus/support.html">Folio Player Plus support</a></li><li><a href="https://charlesmillet85.github.io/spatial-home/">Home Glass support</a></li><li><a href="https://charlesmillet85.github.io/hello-duo/">Hello Duo support</a></li><li><a href="https://charlesmillet85.github.io/spatial-posts/">Spatial Posts support</a></li><li><a href="mailto:charlesmillet@me.com?subject=Social%20Spatial%203D">Social Spatial 3D support</a></li><li><a href="https://www.charlesmillet.com/apps/pilot/support.html">Pilot for Antigravity support</a></li><li><a href="https://www.charlesmillet.com/apps/machalo/support.html">MacHalo support</a></li><li><a href="https://charlesmillet85.github.io/relief/">Relief Player support</a></li>
         </ul>
       </div>
       <div>
         <h4>Privacy</h4>
         <ul>
-          <li><a href="https://charlesmillet85.github.io/spatial-home/privacy">Home Glass privacy</a></li><li><a href="https://charlesmillet85.github.io/hello-duo/privacy.html">Hello Duo privacy</a></li><li><a href="https://charlesmillet85.github.io/spatial-posts/privacy">Spatial Posts privacy</a></li><li><a href="https://www.charlesmillet.com/apps/machalo/privacy.html">MacHalo privacy</a></li><li><a href="https://www.charlesmillet.com/apps/pilot/privacy.html">Pilot privacy</a></li><li><a href="https://charlesmillet85.github.io/folioplayerplus/privacy.html">Folio Player Plus privacy</a></li><li><a href="https://charlesmillet85.github.io/relief/privacy.html">Relief Player privacy</a></li>
+          <li><a href="https://charlesmillet85.github.io/folioplayerplus/privacy.html">Folio Player Plus privacy</a></li><li><a href="https://charlesmillet85.github.io/spatial-home/privacy">Home Glass privacy</a></li><li><a href="https://charlesmillet85.github.io/hello-duo/privacy.html">Hello Duo privacy</a></li><li><a href="https://charlesmillet85.github.io/spatial-posts/privacy">Spatial Posts privacy</a></li><li><a href="https://www.charlesmillet.com/apps/pilot/privacy.html">Pilot for Antigravity privacy</a></li><li><a href="https://www.charlesmillet.com/apps/machalo/privacy.html">MacHalo privacy</a></li><li><a href="https://charlesmillet85.github.io/relief/privacy.html">Relief Player privacy</a></li>
         </ul>
       </div>
       <div>

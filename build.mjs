@@ -4,7 +4,9 @@ import { site, apps as allApps } from "./data/apps.mjs";
 
 // Live apps first, then coming soon, then open-source projects (order kept within each group).
 const rank = { live: 0, soon: 1, open: 2 };
-const apps = [...allApps].sort((a, b) => rank[a.status] - rank[b.status]);
+const featuredSlugs = ["folio-player-plus", "unfold-rush", "home-glass", "pilot", "machalo"];
+const priority = (a) => featuredSlugs.includes(a.slug) ? featuredSlugs.indexOf(a.slug) : featuredSlugs.length;
+const apps = [...allApps].sort((a, b) => rank[a.status] - rank[b.status] || priority(a) - priority(b));
 
 const esc = (s = "") =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -23,22 +25,22 @@ const icon = {
 };
 
 /* ---------- shared pieces ---------- */
-const head = ({ title, description, keywords, root, accent, image, canonical, jsonLd }) => `<!doctype html>
+const head = ({ title, description, root, accent, image, imageAlt, canonical, jsonLd, robots = "index,follow" }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${keywords ? `<meta name="keywords" content="${esc(keywords)}">` : ""}
 <meta name="author" content="${esc(site.name)}">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="${esc(canonical)}">
+<meta name="robots" content="${robots}">
+${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ""}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${esc(canonical)}">
+${canonical ? `<meta property="og:url" content="${esc(canonical)}">` : ""}
+${imageAlt ? `<meta property="og:image:alt" content="${esc(imageAlt)}">` : ""}
 ${image ? `<meta property="og:image" content="${esc(site.url + image)}">` : ""}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
@@ -50,7 +52,7 @@ ${image ? `<meta name="twitter:image" content="${esc(site.url + image)}">` : ""}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="${root}assets/site.css">
-${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ""}
+${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>` : ""}
 </head>`;
 
 const gnav = (root, current, dark) => `
@@ -143,23 +145,44 @@ const tileFor = (root, a) => {
 // The first tile is full width; so is the last one when it would otherwise sit alone in its row.
 const isWide = (i, n) => i === 0 || (i === n - 1 && (n - 1) % 2 === 1);
 
+const appTile = (root, a, i, count, wide = true, filterable = false) => `
+        <a class="tile theme-${a.theme} reveal scale${wide && isWide(i, count) ? " wide" : ""}" href="apps/${a.slug}/"${filterable ? ` data-platforms="${esc(a.platforms.join("|"))}"` : ""} style="${accentVars(a)};--d:${(i % 2) * 0.08}s">
+          <span class="glow" aria-hidden="true"></span>
+          <img class="tile-icon" src="assets/${a.icon}" alt="">
+          ${a.status === "live" ? '<span class="badge">On the App Store</span>' : '<span class="badge">Coming soon</span>'}
+          <h3 class="h2">${esc(a.name)}</h3>
+          <p class="lead">${esc(a.tagline)}</p>
+          <span class="btns"><span class="link">Explore ${esc(a.name)}</span></span>
+          <span class="platforms muted">${esc(a.platforms.join(" · "))}</span>
+          <span class="tile-media${!tileMedia[a.slug] && !a.tileImage && a.hero.type === "layers" ? " layers-mini" : ""}">${tileFor(root, a)}</span>
+        </a>`;
+
 const home = () => {
   const root = "./";
-  const counts = Object.fromEntries(ALL_PLATFORMS.map((p) => [p, storeApps.filter((a) => a.platforms.includes(p)).length]));
-  return `${head({ title: site.title, description: site.description, root, canonical: site.url, image: "assets/media/home-ecosystem.webp" })}
+  const featured = featuredSlugs.map((slug) => apps.find((a) => a.slug === slug));
+  const otherApps = storeApps.filter((a) => !featuredSlugs.includes(a.slug));
+  const homeSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: site.url,
+    description: site.description,
+    author: { "@type": "Person", name: site.name, url: site.url },
+  };
+  return `${head({ title: site.title, description: site.description, root, canonical: site.url, image: "assets/media/home-ecosystem.webp", imageAlt: "Home Glass dashboard on Apple devices", jsonLd: homeSchema })}
 <body class="theme-light">
 ${gnav(root, null, false)}
 <main>
   <section class="home-hero">
     <div class="wrap">
       <h1 class="display">
-        <span class="hero-line"><span style="--d:.05s">Apps with</span></span>
-        <span class="hero-line"><span class="grad-word" style="--d:.18s">personality.</span></span>
+        <span class="hero-line"><span style="--d:.05s">Independent apps for</span></span>
+        <span class="hero-line"><span class="grad-word" style="--d:.18s">Apple devices.</span></span>
       </h1>
       <p class="lead fade-up">Independent apps for iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Designed and built by ${esc(site.name)}.</p>
     </div>
-    <div class="constellation" data-scrub="constellation" aria-label="All apps">
-      ${apps.map((a, i) => {
+    <div class="constellation" data-scrub="constellation" aria-label="Featured apps">
+      ${[...featured, ...projects].map((a, i) => {
         const s = spots[i % spots.length];
         return `<a href="apps/${a.slug}/" style="--x:${s.x};--y:${s.y};--r:${s.r};--z:${s.z}" aria-label="${esc(a.name)}"><img src="assets/${a.icon}" alt=""></a>`;
       }).join("\n      ")}
@@ -169,25 +192,19 @@ ${gnav(root, null, false)}
   <section class="section" id="apps">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 class="h2">The apps.</h2>
-        <p class="lead muted">Pick a device to see what runs on it.</p>
-      </div>
-      <div class="chips reveal" role="group" aria-label="Filter by device">
-        <button class="chip" data-platform="all" aria-pressed="true">All<span class="chip-count">${storeApps.length}</span></button>
-        ${ALL_PLATFORMS.map((p) => `<button class="chip" data-platform="${esc(p)}" aria-pressed="false">${esc(p)}<span class="chip-count">${counts[p]}</span></button>`).join("\n        ")}
+        <h2 class="h2">Latest releases</h2>
       </div>
       <div class="tiles">
-        ${storeApps.map((a, i) => `
-        <a class="tile theme-${a.theme} reveal scale${isWide(i, storeApps.length) ? " wide" : ""}" href="apps/${a.slug}/" data-platforms="${esc(a.platforms.join("|"))}" style="${accentVars(a)};--d:${(i % 2) * 0.08}s">
-          <span class="glow" aria-hidden="true"></span>
-          <img class="tile-icon" src="assets/${a.icon}" alt="">
-          ${a.status === "live" ? '<span class="badge">On the App Store</span>' : '<span class="badge">Coming soon</span>'}
-          <h3 class="h2">${esc(a.name)}</h3>
-          <p class="lead">${esc(a.tagline)}</p>
-          <span class="btns"><span class="link">Learn more</span></span>
-          <span class="platforms muted">${esc(a.platforms.join(" · "))}</span>
-          <span class="tile-media${!tileMedia[a.slug] && !a.tileImage && a.hero.type === "layers" ? " layers-mini" : ""}">${tileFor(root, a)}</span>
-        </a>`).join("")}
+${featured.slice(0, 3).map((a, i) => appTile(root, a, i, 3)).join("")}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" id="upcoming">
+    <div class="wrap">
+      <div class="section-head reveal"><h2 class="h2">Coming next</h2></div>
+      <div class="tiles">
+${featured.slice(3).map((a, i) => appTile(root, a, i, 2, false)).join("")}
       </div>
     </div>
   </section>
@@ -195,18 +212,30 @@ ${gnav(root, null, false)}
   <section class="section tight" id="projects" style="background:var(--grey-1)">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 class="h2">Projects.</h2>
-        <p class="lead muted">Open-source experiments. Read the code, build your own.</p>
+        <h2 class="h2">Projects in development</h2>
+        <p class="lead muted">Explore the original Phone Remote and the Mac prototype built around touch.</p>
       </div>
-      ${projects.map((a) => `
+${projects.map((a) => `
       <a class="project reveal" href="apps/${a.slug}/" style="${accentVars(a)}">
         <img src="assets/${a.icon}" alt="">
         <div>
           <h3 class="h3">${esc(a.name)}</h3>
-          <p class="muted">${esc(a.tagline)} ${esc(a.platforms.join(" · "))} · ${esc(a.license)}</p>
+          <p class="muted">${esc(a.intro)} The Phonemote prototype adds touch gestures on a touch-enabled Mac display and follows the iPhone Duo as it unfolds.</p>
         </div>
         <span class="btns"><span class="link">Learn more</span></span>
       </a>`).join("")}
+    </div>
+  </section>
+  <section class="section tight" id="more-apps">
+    <div class="wrap">
+      <div class="section-head reveal"><h2 class="h2">More apps</h2></div>
+      <div class="chips reveal" role="group" aria-label="Filter more apps by device">
+        <button class="chip" data-platform="all" aria-pressed="true">All<span class="chip-count">${otherApps.length}</span></button>
+        ${ALL_PLATFORMS.filter((p) => otherApps.some((a) => a.platforms.includes(p))).map((p) => `<button class="chip" data-platform="${esc(p)}" aria-pressed="false">${esc(p)}<span class="chip-count">${otherApps.filter((a) => a.platforms.includes(p)).length}</span></button>`).join("")}
+      </div>
+      <div class="tiles">
+${otherApps.map((a, i) => appTile(root, a, i, otherApps.length, true, true)).join("")}
+      </div>
     </div>
   </section>
 </main>
@@ -241,51 +270,30 @@ const appPage = (a) => {
   })();
 
   const canonicalUrl = `${site.url}apps/${a.slug}/`;
-  const ogImage = `assets/${a.hero.poster || a.gallery?.[0]?.src || a.icon}`;
-  const jsonLd = a.seo
-    ? [
-        {
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: a.name,
-          alternateName: a.fullName || a.name,
-          description: a.seo.description || a.intro,
-          url: canonicalUrl,
-          image: site.url + ogImage,
-          applicationCategory: a.seo.applicationCategory || "UtilitiesApplication",
-          operatingSystem: a.seo.operatingSystem || a.platforms.join(", "),
-          author: { "@type": "Person", name: site.name, url: site.url },
-          offers: [
-            { "@type": "Offer", price: "0", priceCurrency: a.seo.currency || "USD", name: `${a.name} Free` },
-            ...(a.seo.price
-              ? [{ "@type": "Offer", price: a.seo.price, priceCurrency: a.seo.currency || "USD", name: `${a.name} Pro (One-Time)` }]
-              : []),
-          ],
-        },
-        ...(a.faq?.length
-          ? [
-              {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                mainEntity: a.faq.map((f) => ({
-                  "@type": "Question",
-                  name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
-                })),
-              },
-            ]
-          : []),
-      ]
-    : null;
+  const preview = a.hero.poster || a.tileImage || a.gallery?.[0]?.src || a.icon;
+  const ogImage = `assets/${preview}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: a.name,
+    description: a.seo?.description || a.intro,
+    url: canonicalUrl,
+    image: site.url + ogImage,
+    applicationCategory: a.seo?.applicationCategory,
+    operatingSystem: a.platforms.map((p) => ({ iPhone: "iOS", iPad: "iPadOS", Mac: "macOS", "Apple TV": "tvOS", "Apple Vision Pro": "visionOS" })[p]).join(", "),
+    author: { "@type": "Person", name: site.name, url: site.url },
+    ...(a.storeUrl && { downloadUrl: a.storeUrl }),
+    ...(a.repoUrl && { sameAs: a.repoUrl, license: "https://www.apache.org/licenses/LICENSE-2.0" }),
+  };
 
   return `${head({
     title: a.seo?.title || `${a.fullName || a.name} — ${a.tagline}`,
     description: a.seo?.description || a.intro,
-    keywords: a.seo?.keywords,
     root,
     accent: a.accent,
     canonical: canonicalUrl,
     image: ogImage,
+    imageAlt: `${a.name} app preview`,
     jsonLd,
   })}
 <body class="theme-${a.theme}${a.compact ? " compact" : ""}" style="${accentVars(a)}">
@@ -378,15 +386,16 @@ ${gnav(root, a.slug, a.theme === "dark")}
   </section>
 
   ${a.story ? `
-  <section class="section" id="devices">
-    <div class="wrap story">
+  <section class="section" id="devices" aria-label="${esc(a.storyLabel || "Devices")}">
+${a.storyLabel ? `    <div class="wrap section-head"><h2 class="h2">${esc(a.storyLabel)}</h2></div>
+` : ""}    <div class="wrap story">
       <div class="story-steps">
-        ${a.story.map((s, i) => `
+${a.story.map((s, i) => `
         <div class="story-step${i === 0 ? " active" : ""}">
-          <p class="kicker">${esc(s.kicker)}</p>
-          <h3 class="h2">${esc(s.title)}</h3>
+${s.kicker ? `          <p class="kicker">${esc(s.kicker)}</p>
+` : ""}          <h3 class="h2">${esc(s.title)}</h3>
           <p class="lead muted">${esc(s.text)}</p>
-          <img class="story-inline" src="${A(s.image)}" alt="" loading="lazy">
+          <img class="story-inline" src="${A(s.image)}" alt="${esc(s.alt)}" loading="lazy">
         </div>`).join("")}
       </div>
       <div class="story-media" aria-hidden="true">
@@ -455,7 +464,7 @@ ${footer(root, a)}`;
 };
 
 /* ---------- 404 ---------- */
-const notFound = () => `${head({ title: `Page not found — ${site.name}`, description: site.description, root: "/", canonical: site.url })}
+const notFound = () => `${head({ title: `Page not found — ${site.name}`, description: site.description, root: "/", robots: "noindex,follow" })}
 <body class="theme-light">
 ${gnav("/", null, false)}
 <main class="section" style="text-align:center;min-height:60vh">
@@ -492,10 +501,11 @@ const sitemapUrls = [
   `${site.url}apps/pilot/privacy.html`,
   `${site.url}apps/pilot/terms.html`,
 ];
-const today = new Date().toISOString().slice(0, 10);
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
-  .map((u, i) => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod><priority>${i === 0 ? "1.0" : (u.includes("/machalo/") || u.includes("/pilot/")) ? "0.9" : "0.8"}</priority></url>`)
-  .join("\n")}\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls.map((url) => `  <url><loc>${esc(url)}</loc></url>`).join("\n")}
+</urlset>
+`;
 writeFileSync("sitemap.xml", sitemap);
 writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site.url}sitemap.xml\n`);
 

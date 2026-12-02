@@ -10,9 +10,9 @@
 
 export const site = {
   name: "Charles Millet",
-  title: "Charles Millet — Apps",
+  title: "Charles Millet | Independent Apps for iPhone, Mac & Vision Pro",
   description:
-    "Independent apps for iPhone, iPad, Mac, Apple TV and Apple Vision Pro, designed and built by Charles Millet.",
+    "Discover Folio Player Plus, Unfold Rush and Home Glass, plus upcoming apps for iPhone and Mac and the open-source Phone Remote project.",
   url: "https://www.charlesmillet.com/",
   email: "charlesmillet@me.com",
 };
@@ -20,6 +20,7 @@ export const site = {
 export const apps = [
   {
     slug: "home-glass",
+    seo: { title: "Home Glass | Dashboard for HomeKit & Home Assistant", description: "Control Apple Home and Home Assistant from a customizable dashboard with live device pictures, cameras and widgets across your Apple devices." },
     name: "Home Glass",
     fullName: "Home Glass for HomeKit",
     status: "live",
@@ -29,7 +30,7 @@ export const apps = [
     accent2: "#2f7cff",
     icon: "icons/home.svg",
     platforms: ["iPhone", "iPad", "Mac", "Apple TV", "Apple Vision Pro"],
-    tagline: "Your devices, one sleek app.",
+    tagline: "A customizable dashboard for Apple Home and Home Assistant.",
     headline: "Your home,\nas it really looks.",
     intro:
       "A beautifully designed, customizable dashboard that brings your rooms, connected devices and favourite controls together in one elegant space.",
@@ -62,6 +63,7 @@ export const apps = [
 
   {
     slug: "hello-duo",
+    seo: { title: "Hello Duo | Voice Personalities for iPhone Duo", description: "Give your iPhone Duo a voice. Choose a character that reacts when you fold, unfold or unlock your phone, and decide when it speaks." },
     name: "Hello Duo",
     status: "live",
     storeUrl: "https://apps.apple.com/us/app/hello-duo/id6826110929",
@@ -230,7 +232,7 @@ export const apps = [
   {
     slug: "pilot",
     customPage: true,
-    name: "Pilot",
+    name: "Pilot for Antigravity",
     fullName: "Pilot: Remote for Antigravity",
     status: "soon",
     theme: "dark",
@@ -319,14 +321,16 @@ export const apps = [
 
   {
     slug: "folio-player-plus",
+    seo: { title: "Folio Player Plus | Plex, Jellyfin & Emby for iPhone", description: "Play videos from Plex, Jellyfin, Emby and your own files. Folio Player Plus supports offline viewing and adapts to the iPhone Duo display." },
     name: "Folio Player Plus",
-    status: "soon",
+    status: "live",
+    storeUrl: "https://apps.apple.com/app/folio-player-plus/id6828555639",
     theme: "dark",
     accent: "#f0894a",
     accent2: "#3a3a40",
     icon: "icons/folio.webp",
     platforms: ["iPhone", "iPad"],
-    tagline: "The all-in-one player for the Duo.",
+    tagline: "Stream Plex, Jellyfin and Emby, or download your videos for offline viewing.",
     headline: "Your films.\nBoth screens.",
     intro:
       "The video player made for iPhone Duo. Open it and the film sits on one half while your library fills the other. Stand it up like a small laptop, and the picture rises to the top.",
@@ -350,7 +354,37 @@ export const apps = [
   },
 
   {
+    slug: "unfold-rush",
+    seo: { title: "Unfold Rush | Hidden-Object Game for iPhone & iPad", description: "Memorize ten objects, reveal an illustrated room and find them before time runs out. Play on iPhone Duo, iPhone or iPad. Five worlds are free." },
+    name: "Unfold Rush",
+    status: "live",
+    storeUrl: "https://apps.apple.com/app/unfold-rush/id6828176694",
+    theme: "dark",
+    accent: "#79b7ff",
+    accent2: "#214c84",
+    icon: "icons/unfold-rush.jpg",
+    tileImage: "media/unfold-rush-search.jpg",
+    platforms: ["iPhone", "iPad"],
+    tagline: "A timed hidden-object game built around the iPhone Duo.",
+    headline: "Memorize. Unfold. Find.",
+    intro: "Study ten missing objects, open your iPhone Duo to reveal an illustrated world, and find them before time runs out. You can also play without folding on iPhone and iPad.",
+    statement: "Explore 35 illustrated worlds, from a cozy living room to an orbital observatory. Start with five free worlds and unlock more with one-time purchases.",
+    hero: { type: "none" },
+    features: [
+      { title: "Memorize ten objects", text: "Study the missing objects before the countdown ends." },
+      { title: "Open the Duo to reveal the room", text: "Search the illustrated scene on the inner display, or choose the mode for playing without folding." },
+      { title: "Find them against the clock", text: "Tap the objects you remember. Wrong taps and checking the list cost time." },
+      { title: "Play across 35 worlds", text: "Try the first five worlds free. Optional iCloud sync keeps your progress across devices." },
+    ],
+    gallery: [
+      { src: "media/unfold-rush.jpg", alt: "Unfold Rush object memorization on iPhone" },
+      { src: "media/unfold-rush-search.jpg", alt: "Unfold Rush hidden-object search in an illustrated living room" },
+    ],
+  },
+
+  {
     slug: "relief-player",
+    seo: { title: "Relief Player | Spatial Video Player for Apple Vision Pro", description: "Explore Relief Player, an upcoming spatial video player for Apple Vision Pro that gives your personal movie library a sense of depth." },
     name: "Relief Player",
     status: "soon",
     theme: "dark",
@@ -383,6 +417,7 @@ export const apps = [
 
   {
     slug: "spatial-posts",
+    seo: { title: "Spatial Posts | 3D Social Timeline for Apple Vision Pro", description: "Read your social timeline on Apple Vision Pro with photos in 3D, a virtual cinema for videos and a dedicated window for long threads." },
     name: "Spatial Posts",
     status: "live",
     storeUrl: "https://apps.apple.com/app/spatial-posts/id6817199787",
@@ -411,6 +446,7 @@ export const apps = [
 
   {
     slug: "social-spatial-3d",
+    seo: { title: "Social Spatial 3D | Instagram for Apple Vision Pro", description: "Browse Instagram on Apple Vision Pro with Social Spatial 3D. Explore feeds, stories and reels in a spatial layout." },
     name: "Social Spatial 3D",
     status: "live",
     storeUrl: "https://apps.apple.com/app/social-spatial-3d/id6816729352",
@@ -445,6 +481,7 @@ export const apps = [
 
   {
     slug: "phone-remote",
+    seo: { title: "Phone Remote | Mirror iPhone to Mac & Apple Vision Pro", description: "Mirror your iPhone to Mac or Apple Vision Pro. Explore the open-source project and Phonemote, a prototype for controlling iPhone with a touch-enabled Mac display." },
     name: "Phone Remote",
     status: "open",
     repoUrl: "https://github.com/Whatevernumberyouwant2255/Phone-remote",
@@ -465,9 +502,14 @@ export const apps = [
       { title: "Look and pinch", text: "On Apple Vision Pro, look and pinch to tap, pinch and drag to swipe." },
       { title: "Click and type", text: "On Mac, click to tap, scroll to swipe, and type or paste from your keyboard." },
       { title: "Private by design", text: "Local Wi-Fi only, with TLS and a key derived from an 8-character pairing code." },
-      { title: "Open source", text: "Read the code, build it yourself. A personal project, provided as is." },
+      { title: "Open source", text: "Explore the original code and the setup instructions for iPhone, Mac and Apple Vision Pro." },
+    ],
+    storyLabel: "Touch prototype",
+    story: [
+      { title: "Touch the iPhone window on Mac", text: "Phonemote, the Mac-focused prototype, turns taps and swipes on a touch-enabled Mac display into gestures on the mirrored iPhone. You can also use a mouse and keyboard.", image: "media/remote-loop.webp", alt: "Screen mirroring in the original Phone Remote project" },
+      { title: "Follow the iPhone Duo as it unfolds", text: "The prototype follows the Duo as its display changes and adapts to rotation. The current development setup has been tested over a USB cable and over local Wi-Fi.", image: "media/remote-film.webp", alt: "Phone Remote on Apple Vision Pro and Mac" },
     ],
     film: { src: "media/remote-film.mp4", poster: "media/remote-film.webp", label: "Watch the overview" },
-    note: "A personal, experimental project, provided as is, without any warranty. Not on the App Store: controlling the iPhone relies on Apple's developer testing tools.",
+    note: "Phone Remote is an open-source experiment. Remote control requires a developer setup. Phonemote is a Mac prototype in development.",
   },
 ];
