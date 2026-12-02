@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="./assets/home-theme.js"></script>
 <link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/studio.css"><script defer src="./assets/studio.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Charles Millet","url":"https://www.charlesmillet.com/","description":"Discover Folio Player Plus, Unfold Rush and Home Glass, plus upcoming apps for iPhone and Mac and the open-source Phone Remote project.","author":{"@type":"Person","name":"Charles Millet","url":"https://www.charlesmillet.com/"}}</script>
 </head>
 <body class="theme-light home-page">
@@ -57,24 +58,37 @@
       <option value="dark">Dark</option>
     </select>
   </div>
-  <section class="home-hero">
-    <div class="wrap">
+<section class="sequence" aria-label="Studio introduction">
+  <div class="scene">
+    <div class="light" aria-hidden="true"></div>
+    <div class="opening">
       <h1 class="display">Apps with <span class="grad-word">personality.</span></h1>
+      <p>Independent apps that make Apple devices do something unexpected.</p>
     </div>
-  </section>
+    <div class="device-space" aria-hidden="true">
+      <div class="device">
+        <div class="leaf left"><div class="glass inside"></div><div class="glass cover"></div></div>
+        <div class="leaf right"><div class="glass inside"></div><div class="glass back"></div></div>
+      </div>
+    </div>
+    <div class="scene-caption">
+      <p>Hello Duo</p><p>Pick who greets you.</p>
+    </div>
+    <a class="scroll-cue" href="#unfold">Scroll to unfold <span aria-hidden="true"></span></a>
+  </div>
+  <span id="unfold" aria-hidden="true"></span>
+</section>
+<section class="folio-scene">
+  <div class="wrap">
+    <p class="kicker">Folio Player Plus</p>
+    <h2 class="h2">Your whole library. In your pocket.</h2>
+    <p class="lead">Plex, Jellyfin, Emby and your own files.</p>
+    <img src="assets/media/folio-duo-ouvert.webp" alt="A film fills the unfolded iPhone Duo display">
+    <a class="link" href="apps/folio-player-plus/">Explore Folio Player Plus</a>
+  </div>
+</section>
 
   <div class="wrap home-showcase">
-
-  <a class="tile theme-dark showcase-tile showcase-folio-player-plus" href="apps/folio-player-plus/">
-    <span class="glow" aria-hidden="true"></span>
-    <div>
-      <p class="kicker">Folio Player Plus</p>
-      <h2 class="h2">Your whole library.<br>In your pocket.</h2>
-      <p class="lead muted">Plex, Jellyfin, Emby and your own files.</p>
-      <span class="link">Explore Folio Player Plus</span>
-    </div>
-    <img class="showcase-product" src="assets/media/folio-home-duo.webp" alt="The Folio Player Plus library on the folded iPhone Duo" width="580" height="1164">
-  </a>
 
   <a class="tile theme-light showcase-tile showcase-hello-duo" href="apps/hello-duo/">
     <span class="glow" aria-hidden="true"></span>

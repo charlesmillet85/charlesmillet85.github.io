@@ -51,7 +51,7 @@ ${image ? `<meta name="twitter:image" content="${esc(site.url + image)}">` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-${homeTheme ? `<script src="${root}assets/home-theme.js"></script>\n` : ""}<link rel="stylesheet" href="${root}assets/site.css">
+${homeTheme ? `<script src="${root}assets/home-theme.js"></script>\n` : ""}<link rel="stylesheet" href="${root}assets/site.css">${homeTheme ? `\n<link rel="stylesheet" href="${root}assets/studio.css"><script defer src="${root}assets/studio.js"></script>` : ""}
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>` : ""}
 </head>`;
 
@@ -183,21 +183,37 @@ ${gnav(root, null, false)}
       <option value="dark">Dark</option>
     </select>
   </div>
-  <section class="home-hero">
-    <div class="wrap">
+<section class="sequence" aria-label="Studio introduction">
+  <div class="scene">
+    <div class="light" aria-hidden="true"></div>
+    <div class="opening">
       <h1 class="display">Apps with <span class="grad-word">personality.</span></h1>
+      <p>Independent apps that make Apple devices do something unexpected.</p>
     </div>
-  </section>
+    <div class="device-space" aria-hidden="true">
+      <div class="device">
+        <div class="leaf left"><div class="glass inside"></div><div class="glass cover"></div></div>
+        <div class="leaf right"><div class="glass inside"></div><div class="glass back"></div></div>
+      </div>
+    </div>
+    <div class="scene-caption">
+      <p>Hello Duo</p><p>Pick who greets you.</p>
+    </div>
+    <a class="scroll-cue" href="#unfold">Scroll to unfold <span aria-hidden="true"></span></a>
+  </div>
+  <span id="unfold" aria-hidden="true"></span>
+</section>
+<section class="folio-scene">
+  <div class="wrap">
+    <p class="kicker">Folio Player Plus</p>
+    <h2 class="h2">Your whole library. In your pocket.</h2>
+    <p class="lead">Plex, Jellyfin, Emby and your own files.</p>
+    <img src="assets/media/folio-duo-ouvert.webp" alt="A film fills the unfolded iPhone Duo display">
+    <a class="link" href="apps/folio-player-plus/">Explore Folio Player Plus</a>
+  </div>
+</section>
 
   <div class="wrap home-showcase">
-${showcaseTile(featured[0], {
-      headline: "Your whole library.\nIn your pocket.",
-      description: "Plex, Jellyfin, Emby and your own files.",
-      image: "folio-home-duo.webp",
-      alt: "The Folio Player Plus library on the folded iPhone Duo",
-      width: 580,
-      height: 1164,
-    })}
 ${showcaseTile(hello, {
       headline: "Pick who greets you.",
       description: "A new line when you unfold or unlock your iPhone Duo.",
