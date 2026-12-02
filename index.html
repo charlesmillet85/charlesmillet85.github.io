@@ -50,21 +50,34 @@
 <main>
   <section class="home-hero">
     <div class="wrap">
-      <h1 class="display">
-        <span class="hero-line"><span style="--d:.05s">Independent apps for</span></span>
-        <span class="hero-line"><span class="grad-word" style="--d:.18s">Apple devices.</span></span>
-      </h1>
-      <p class="lead fade-up">Independent apps for iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Designed and built by Charles Millet.</p>
-    </div>
-    <div class="constellation" data-scrub="constellation" aria-label="Featured apps">
-      <a href="apps/folio-player-plus/" style="--x:0;--y:-34;--r:0;--z:7" aria-label="Folio Player Plus"><img src="assets/icons/folio.webp" alt=""></a>
-      <a href="apps/unfold-rush/" style="--x:-140;--y:4;--r:-14;--z:6" aria-label="Unfold Rush"><img src="assets/icons/unfold-rush.jpg" alt=""></a>
-      <a href="apps/home-glass/" style="--x:140;--y:4;--r:12;--z:6" aria-label="Home Glass"><img src="assets/icons/home.svg" alt=""></a>
-      <a href="apps/pilot/" style="--x:-262;--y:64;--r:-22;--z:5" aria-label="Pilot for Antigravity"><img src="assets/icons/pilot.png" alt=""></a>
-      <a href="apps/machalo/" style="--x:262;--y:64;--r:20;--z:5" aria-label="MacHalo"><img src="assets/icons/machalo.png" alt=""></a>
-      <a href="apps/phone-remote/" style="--x:-76;--y:116;--r:-6;--z:4" aria-label="Phone Remote"><img src="assets/icons/remote.webp" alt=""></a>
+      <h1 class="display">Apps with <span class="grad-word">personality.</span></h1>
     </div>
   </section>
+
+  <div class="wrap home-showcase">
+
+  <a class="tile theme-dark showcase-tile showcase-folio-player-plus" href="apps/folio-player-plus/">
+    <span class="glow" aria-hidden="true"></span>
+    <div>
+      <p class="kicker">Folio Player Plus</p>
+      <h2 class="h2">Your whole library.<br>In your pocket.</h2>
+      <p class="lead muted">Plex, Jellyfin, Emby and your own files.</p>
+      <span class="link">Explore Folio Player Plus</span>
+    </div>
+    <img class="showcase-product" src="assets/media/folio-home-duo.webp" alt="The Folio Player Plus library on the folded iPhone Duo" width="580" height="1164">
+  </a>
+
+  <a class="tile theme-light showcase-tile showcase-hello-duo" href="apps/hello-duo/">
+    <span class="glow" aria-hidden="true"></span>
+    <div>
+      <p class="kicker">Hello Duo</p>
+      <h2 class="h2">Pick who greets you.</h2>
+      <p class="lead muted">A new line when you unfold or unlock your iPhone Duo.</p>
+      <span class="link">Explore Hello Duo</span>
+    </div>
+    <img class="showcase-product" src="assets/media/hello-home-duo.webp" alt="Hello Duo on the unfolded iPhone Duo, with the Bossy character selected" width="1244" height="974">
+  </a>
+  </div>
 
   <section class="section" id="apps">
     <div class="wrap">
@@ -73,17 +86,7 @@
       </div>
       <div class="tiles">
 
-        <a class="tile theme-dark reveal scale wide" href="apps/folio-player-plus/" style="--accent:#f0894a;--accent-2:#3a3a40;--d:0s">
-          <span class="glow" aria-hidden="true"></span>
-          <img class="tile-icon" src="assets/icons/folio.webp" alt="">
-          <span class="badge">On the App Store</span>
-          <h3 class="h2">Folio Player Plus</h3>
-          <p class="lead">Your whole video library in your pocket. Plex, Jellyfin, Emby and your own files in one place.</p>
-          <span class="btns"><span class="link">Explore Folio Player Plus</span></span>
-          <span class="platforms muted">iPhone · iPad</span>
-          <span class="tile-media"><img src="./assets/media/folio-still-30.webp" alt="Folio Player Plus library" loading="lazy"></span>
-        </a>
-        <a class="tile theme-dark reveal scale" href="apps/unfold-rush/" style="--accent:#79b7ff;--accent-2:#214c84;--d:0.08s">
+        <a class="tile theme-dark reveal scale" href="apps/unfold-rush/" style="--accent:#79b7ff;--accent-2:#214c84;--d:0s">
           <span class="glow" aria-hidden="true"></span>
           <img class="tile-icon" src="assets/icons/unfold-rush.jpg" alt="">
           <span class="badge">On the App Store</span>
@@ -93,7 +96,7 @@
           <span class="platforms muted">iPhone · iPad</span>
           <span class="tile-media"><img src="./assets/media/unfold-rush-search.jpg" alt="Unfold Rush" loading="lazy"></span>
         </a>
-        <a class="tile theme-dark reveal scale" href="apps/home-glass/" style="--accent:#ffa53a;--accent-2:#2f7cff;--d:0s">
+        <a class="tile theme-dark reveal scale" href="apps/home-glass/" style="--accent:#ffa53a;--accent-2:#2f7cff;--d:0.08s">
           <span class="glow" aria-hidden="true"></span>
           <img class="tile-icon" src="assets/icons/home.svg" alt="">
           <span class="badge">On the App Store</span>
@@ -157,22 +160,12 @@
     <div class="wrap">
       <div class="section-head reveal"><h2 class="h2">More apps</h2></div>
       <div class="chips reveal" role="group" aria-label="Filter more apps by device">
-        <button class="chip" data-platform="all" aria-pressed="true">All<span class="chip-count">4</span></button>
-        <button class="chip" data-platform="iPhone" aria-pressed="false">iPhone<span class="chip-count">1</span></button><button class="chip" data-platform="Apple Vision Pro" aria-pressed="false">Apple Vision Pro<span class="chip-count">3</span></button>
+        <button class="chip" data-platform="all" aria-pressed="true">All<span class="chip-count">3</span></button>
+        <button class="chip" data-platform="Apple Vision Pro" aria-pressed="false">Apple Vision Pro<span class="chip-count">3</span></button>
       </div>
       <div class="tiles">
 
-        <a class="tile theme-light reveal scale wide" href="apps/hello-duo/" data-platforms="iPhone" style="--accent:#2c4c8c;--accent-2:#f0e4d2;--d:0s">
-          <span class="glow" aria-hidden="true"></span>
-          <img class="tile-icon" src="assets/icons/hello.webp" alt="">
-          <span class="badge">On the App Store</span>
-          <h3 class="h2">Hello Duo</h3>
-          <p class="lead">Give your phone a personality.</p>
-          <span class="btns"><span class="link">Explore Hello Duo</span></span>
-          <span class="platforms muted">iPhone</span>
-          <span class="tile-media"><img src="./assets/media/hello-family.webp" alt="The Hello Duo characters" loading="lazy" style="object-fit:contain"></span>
-        </a>
-        <a class="tile theme-dark reveal scale" href="apps/spatial-posts/" data-platforms="Apple Vision Pro" style="--accent:#4fd6ff;--accent-2:#1b2a6b;--d:0.08s">
+        <a class="tile theme-dark reveal scale wide" href="apps/spatial-posts/" data-platforms="Apple Vision Pro" style="--accent:#4fd6ff;--accent-2:#1b2a6b;--d:0s">
           <span class="glow" aria-hidden="true"></span>
           <img class="tile-icon" src="assets/icons/posts.webp" alt="">
           <span class="badge">On the App Store</span>
@@ -182,7 +175,7 @@
           <span class="platforms muted">Apple Vision Pro</span>
           <span class="tile-media"><img src="./assets/media/posts-timeline.webp" alt="Spatial Posts on Apple Vision Pro" loading="lazy"></span>
         </a>
-        <a class="tile theme-dark reveal scale" href="apps/social-spatial-3d/" data-platforms="Apple Vision Pro" style="--accent:#c86bff;--accent-2:#ff8a5c;--d:0s">
+        <a class="tile theme-dark reveal scale" href="apps/social-spatial-3d/" data-platforms="Apple Vision Pro" style="--accent:#c86bff;--accent-2:#ff8a5c;--d:0.08s">
           <span class="glow" aria-hidden="true"></span>
           <img class="tile-icon" src="assets/icons/ss3d.webp" alt="">
           <span class="badge">On the App Store</span>
@@ -192,7 +185,7 @@
           <span class="platforms muted">Apple Vision Pro</span>
           <span class="tile-media"><img src="./assets/media/ss3d-stories.webp" alt="Social Spatial 3D" loading="lazy"></span>
         </a>
-        <a class="tile theme-dark reveal scale wide" href="apps/relief-player/" data-platforms="Apple Vision Pro" style="--accent:#f5b24a;--accent-2:#4a2a0a;--d:0.08s">
+        <a class="tile theme-dark reveal scale" href="apps/relief-player/" data-platforms="Apple Vision Pro" style="--accent:#f5b24a;--accent-2:#4a2a0a;--d:0s">
           <span class="glow" aria-hidden="true"></span>
           <img class="tile-icon" src="assets/icons/relief.webp" alt="">
           <span class="badge">Coming soon</span>

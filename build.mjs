@@ -119,17 +119,6 @@ const layersMarkup = (root, a, tilt = true) =>
   `<div class="layers"${tilt ? ' data-tilt="18"' : ""}>${a.hero.layers.map((l) => `<img src="${root}assets/${l}" alt="" loading="lazy">`).join("")}</div>`;
 
 /* ---------- home page ---------- */
-const spots = [
-  { x: 0, y: -34, r: 0, z: 7 },
-  { x: -140, y: 4, r: -14, z: 6 },
-  { x: 140, y: 4, r: 12, z: 6 },
-  { x: -262, y: 64, r: -22, z: 5 },
-  { x: 262, y: 64, r: 20, z: 5 },
-  { x: -76, y: 116, r: -6, z: 4 },
-  { x: 76, y: 116, r: 8, z: 4 },
-  { x: 0, y: -150, r: 4, z: 3 },
-];
-
 const tileMedia = {
   "home-glass": (root) => `<img src="${root}assets/media/home-ecosystem.webp" alt="Home Glass on iPhone, iPad, Mac and Apple Vision Pro" loading="lazy">`,
   "hello-duo": (root) => `<img src="${root}assets/media/hello-family.webp" alt="The Hello Duo characters" loading="lazy" style="object-fit:contain">`,
@@ -157,10 +146,23 @@ const appTile = (root, a, i, count, wide = true, filterable = false) => `
           <span class="tile-media${!tileMedia[a.slug] && !a.tileImage && a.hero.type === "layers" ? " layers-mini" : ""}">${tileFor(root, a)}</span>
         </a>`;
 
+const showcaseTile = (app, { headline, description, image, alt, width, height }) => `
+  <a class="tile theme-${app.theme} showcase-tile showcase-${app.slug}" href="apps/${app.slug}/">
+    <span class="glow" aria-hidden="true"></span>
+    <div>
+      <p class="kicker">${esc(app.name)}</p>
+      <h2 class="h2">${headline.split("\n").map(esc).join("<br>")}</h2>
+      <p class="lead muted">${esc(description)}</p>
+      <span class="link">Explore ${esc(app.name)}</span>
+    </div>
+    <img class="showcase-product" src="assets/media/${image}" alt="${esc(alt)}" width="${width}" height="${height}">
+  </a>`;
+
 const home = () => {
   const root = "./";
   const featured = featuredSlugs.map((slug) => apps.find((a) => a.slug === slug));
-  const otherApps = storeApps.filter((a) => !featuredSlugs.includes(a.slug));
+  const hello = apps.find((a) => a.slug === "hello-duo");
+  const otherApps = storeApps.filter((a) => !featuredSlugs.includes(a.slug) && a !== hello);
   const homeSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -175,19 +177,28 @@ ${gnav(root, null, false)}
 <main>
   <section class="home-hero">
     <div class="wrap">
-      <h1 class="display">
-        <span class="hero-line"><span style="--d:.05s">Independent apps for</span></span>
-        <span class="hero-line"><span class="grad-word" style="--d:.18s">Apple devices.</span></span>
-      </h1>
-      <p class="lead fade-up">Independent apps for iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Designed and built by ${esc(site.name)}.</p>
-    </div>
-    <div class="constellation" data-scrub="constellation" aria-label="Featured apps">
-      ${[...featured, ...projects].map((a, i) => {
-        const s = spots[i % spots.length];
-        return `<a href="apps/${a.slug}/" style="--x:${s.x};--y:${s.y};--r:${s.r};--z:${s.z}" aria-label="${esc(a.name)}"><img src="assets/${a.icon}" alt=""></a>`;
-      }).join("\n      ")}
+      <h1 class="display">Apps with <span class="grad-word">personality.</span></h1>
     </div>
   </section>
+
+  <div class="wrap home-showcase">
+${showcaseTile(featured[0], {
+      headline: "Your whole library.\nIn your pocket.",
+      description: "Plex, Jellyfin, Emby and your own files.",
+      image: "folio-home-duo.webp",
+      alt: "The Folio Player Plus library on the folded iPhone Duo",
+      width: 580,
+      height: 1164,
+    })}
+${showcaseTile(hello, {
+      headline: "Pick who greets you.",
+      description: "A new line when you unfold or unlock your iPhone Duo.",
+      image: "hello-home-duo.webp",
+      alt: "Hello Duo on the unfolded iPhone Duo, with the Bossy character selected",
+      width: 1244,
+      height: 974,
+    })}
+  </div>
 
   <section class="section" id="apps">
     <div class="wrap">
@@ -195,7 +206,7 @@ ${gnav(root, null, false)}
         <h2 class="h2">Latest releases</h2>
       </div>
       <div class="tiles">
-${featured.slice(0, 3).map((a, i) => appTile(root, a, i, 3)).join("")}
+${featured.slice(1, 3).map((a, i) => appTile(root, a, i, 2, false)).join("")}
       </div>
     </div>
   </section>
