@@ -41,8 +41,45 @@
     const vh = innerHeight;
     return clamp((vh * start - r.top) / (vh * (start - end)));
   };
+  /* fold scenes: a phone that goes from closed to unfolded at a scroll threshold, or on tap */
+  const folds = $$("[data-fold]");
+  const setFold = (el, s) => {
+    el.dataset.state = String(s);
+    const btn = $(".duo", el);
+    if (btn) btn.setAttribute("aria-pressed", String(s === 1));
+  };
+  folds.forEach((el) => {
+    el._auto = -1;
+    const btn = $(".duo", el);
+    if (btn) btn.addEventListener("click", () => setFold(el, el.dataset.state === "1" ? 0 : 1));
+  });
+  const stepScenes = $$("[data-steps]");
+  const navH = 52;
   const onScroll = () => {
     ticking = false;
+    folds.forEach((el) => {
+      const pin = $(".pin", el);
+      const r = el.getBoundingClientRect();
+      const range = el.offsetHeight - pin.offsetHeight;
+      let p;
+      if (range > 40) p = clamp((navH - r.top) / range);
+      else if (el.dataset.fold === "hero") p = clamp(scrollY / (innerHeight * 0.32));
+      else {
+        // not pinned: stay closed while the phone is in the lower half, unfold once its centre rises above mid-screen
+        const d = $(".duo", el).getBoundingClientRect();
+        p = clamp((innerHeight * 0.62 - (d.top + d.height / 2)) / (innerHeight * 0.4));
+      }
+      if (reduced) p = 1;
+      el.style.setProperty("--p", clamp(p * 1.6).toFixed(4));
+      const auto = p > 0.4 ? 1 : 0;
+      if (auto !== el._auto) { el._auto = auto; setFold(el, auto); }
+    });
+    stepScenes.forEach((el) => {
+      const n = Number(el.dataset.steps);
+      const scene = el.querySelector(".rush-scene") || el;
+      const p = reduced ? 1 : progress(scene, 0.8, 0.12);
+      el.dataset.state = String(Math.min(n - 1, Math.floor(p * n)));
+    });
     scrubbers.forEach((el) => {
       const kind = el.dataset.scrub;
       let p;
@@ -198,10 +235,44 @@
     sections.forEach((s) => lio.observe(s));
   }
 
+  /* ---------- home: theme menu (Auto follows the system) ---------- */
+  const themeSelect = $("#theme-select");
+  if (themeSelect) {
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const read = () => { try { return localStorage.getItem("theme") || "auto"; } catch { return "auto"; } };
+    const apply = (t) => {
+      const dark = t === "dark" || (t !== "light" && mq.matches);
+      document.documentElement.dataset.scheme = dark ? "dark" : "light";
+      const meta = $('meta[name="theme-color"]');
+      if (meta) meta.content = dark ? "#0b0b0e" : "#f6f5f2";
+    };
+    themeSelect.value = read();
+    themeSelect.addEventListener("change", () => {
+      try { themeSelect.value === "auto" ? localStorage.removeItem("theme") : localStorage.setItem("theme", themeSelect.value); } catch {}
+      apply(themeSelect.value);
+    });
+    mq.addEventListener("change", () => apply(read()));
+  }
+
+  /* ---------- home: each Hello Duo character says its line ---------- */
+  $$(".cast-pick").forEach((group) => {
+    const say = group.parentElement.querySelector(".cast-say");
+    const buttons = $$("button", group);
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      buttons.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      say.innerHTML = "";
+      const strong = document.createElement("strong");
+      strong.textContent = `“${b.dataset.line}”`;
+      const who = document.createElement("span");
+      who.textContent = b.dataset.name;
+      say.append(strong, " ", who);
+    }));
+  });
+
   /* ---------- home: filter tiles by platform ---------- */
   const chips = $$(".chip");
   if (chips.length) {
-    const tiles = $$(".tile[data-platforms]");
+    const tiles = $$(".tile[data-platforms], .index-row[data-platforms]");
     chips.forEach((chip) => chip.addEventListener("click", () => {
       const want = chip.dataset.platform;
       chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));

@@ -15,6 +15,11 @@ export const site = {
     "Discover Folio Player Plus, Unfold Rush and Home Glass, plus upcoming apps for iPhone and Mac and the open-source Phone Remote project.",
   url: "https://www.charlesmillet.com/",
   email: "charlesmillet@me.com",
+  developerUrl: "https://apps.apple.com/developer/id6795369961",
+  // App Store Connect provider token (App Analytics > Campaigns). While empty, store links carry no campaign parameters.
+  providerToken: "",
+  // The apps on the App Store, shown first: in the navigation bar, on the home page and in the index.
+  priority: ["home-glass", "unfold-rush", "machalo", "folio-player-plus", "pilot", "hello-duo", "spatial-posts", "social-spatial-3d"],
 };
 
 export const apps = [
@@ -29,6 +34,19 @@ export const apps = [
     accent: "#ffa53a",
     accent2: "#2f7cff",
     icon: "icons/home.svg",
+    store: { price: "0", category: "LifestyleApplication" },
+    home: {
+      lead: "A customizable dashboard for Apple Home and Home Assistant.",
+      caption: "Every device is drawn the way it really looks, so you find the fan, the lock or the TV at a glance.",
+      facts: "Free download · 7-day full trial, then a free tier · iPhone, iPad, Mac, Apple TV and Apple Vision Pro",
+    },
+    factsTitle: "A dashboard for Apple Home and Home Assistant.",
+    facts: [
+      { label: "Price", value: "Free to download, with a 7-day full trial. After the trial, the free tier keeps the Dashboard, 3 rooms and 2 speakers." },
+      { label: "Works with", value: "Apple Home, Home Assistant, Matter and supported integrations such as Philips Hue, SwitchBot, Shelly, IKEA, Nuki, Somfy and Govee." },
+      { label: "Devices", value: "iPhone, iPad, Mac, Apple TV and Apple Vision Pro." },
+      { label: "Requires", value: "Version 26 or later of the system on each device." },
+    ],
     platforms: ["iPhone", "iPad", "Mac", "Apple TV", "Apple Vision Pro"],
     tagline: "A customizable dashboard for Apple Home and Home Assistant.",
     headline: "Your home,\nas it really looks.",
@@ -66,12 +84,20 @@ export const apps = [
     seo: { title: "Hello Duo | Voice Personalities for iPhone Duo", description: "Give your iPhone Duo a voice. Choose a character that reacts when you fold, unfold or unlock your phone, and decide when it speaks." },
     name: "Hello Duo",
     status: "live",
-    storeUrl: "https://apps.apple.com/us/app/hello-duo/id6826110929",
+    storeUrl: "https://apps.apple.com/app/hello-duo/id6826110929",
     theme: "light",
     compact: true,
     accent: "#2c4c8c",
     accent2: "#f0e4d2",
     icon: "icons/hello.webp",
+    store: { price: "0", category: "EntertainmentApplication" },
+    home: { lead: "Give your iPhone Duo a voice. Pick a character and it speaks when you fold, unfold or unlock your phone." },
+    factsTitle: "Voice personalities for iPhone Duo.",
+    facts: [
+      { label: "Price", value: "Free to download, with the sunny iPhone and the gym bro in full. Then $0.99 per character, or unlock everyone at once. No subscription." },
+      { label: "Made for", value: "iPhone Duo: it speaks when you unfold, fold or unlock. On other iPhones, it speaks when you unlock." },
+      { label: "Requires", value: "iOS 26 or later." },
+    ],
     platforms: ["iPhone"],
     tagline: "Give your phone a personality.",
     headline: "Hello Duo",
@@ -122,6 +148,11 @@ export const apps = [
     accent: "#40e0ff",
     accent2: "#b44dff",
     icon: "icons/machalo.png",
+    home: {
+      lead: "The inside of your Mac. Decoded.",
+      caption: "CPU, GPU, memory, battery and storage, live in Liquid Glass widgets on your desktop and in a menu bar cockpit built for Apple Silicon.",
+      facts: "Free, or $5.99 once for Pro · macOS 14 or later · Apple Silicon",
+    },
     platforms: ["Mac"],
     tagline: "The inside of your Mac. Decoded.",
     headline: "The inside of your Mac.\nDecoded.",
@@ -239,6 +270,11 @@ export const apps = [
     accent: "#40e0ff",
     accent2: "#7c6bff",
     icon: "icons/pilot.png",
+    home: {
+      lead: "Google Antigravity, steered from your iPhone.",
+      caption: "Approve tool calls from the Lock Screen, read Git diffs and follow your agents away from your desk, over Wi-Fi, private iCloud or Tailscale.",
+      facts: "Free to try, or $4.99 once · iPhone, iPad and Mac · No subscription",
+    },
     platforms: ["iPhone", "iPad", "Mac"],
     tagline: "Remote control for Google Antigravity on iPhone & iPad.",
     headline: "Control Google Antigravity.\nFrom your iPhone.",
@@ -329,6 +365,23 @@ export const apps = [
     accent: "#f0894a",
     accent2: "#3a3a40",
     icon: "icons/folio.webp",
+    store: { price: "0", category: "EntertainmentApplication" },
+    home: {
+      lead: "Your whole video library in your pocket.",
+      beats: [
+        { title: "Closed", text: "Plex, Jellyfin, Emby and your own files, in one library on the cover display." },
+        { title: "Unfolded", text: "The film on the whole inner display." },
+      ],
+      facts: "Free download · Requires iOS 27.1 · Plex, Jellyfin, Emby and offline downloads free for 14 days",
+    },
+    factsTitle: "Plex, Jellyfin and Emby on iPhone and iPad.",
+    facts: [
+      { label: "Price", value: "Free to download. Plex, Jellyfin, Emby, WebDAV, SFTP and offline downloads are Plus features, free during the 14-day trial." },
+      { label: "Sources", value: "Plex, Jellyfin and Emby servers, local files, and SMB, WebDAV and SFTP shares." },
+      { label: "Formats", value: "MKV, MP4 and MOV. HEVC and H.264 up to 4K, with HDR10, HLG and Dolby Vision." },
+      { label: "Offline", value: "Download videos to your device and watch them without a connection." },
+      { label: "Requires", value: "iOS 27.1 or iPadOS 27.1 or later." },
+    ],
     platforms: ["iPhone", "iPad"],
     tagline: "Your whole video library in your pocket. Plex, Jellyfin, Emby and your own files in one place.",
     headline: "Your whole library.\nIn your pocket.",
@@ -363,6 +416,23 @@ export const apps = [
     accent: "#79b7ff",
     accent2: "#214c84",
     icon: "icons/unfold-rush.jpg",
+    store: { price: "0", category: "GameApplication" },
+    home: {
+      lead: "A hidden-object game against the clock.",
+      beats: [
+        { title: "Memorize", text: "Study ten missing objects before the countdown ends." },
+        { title: "Unfold", text: "Open the Duo and the illustrated room appears." },
+        { title: "Find", text: "Tap what you remember before time runs out." },
+      ],
+      facts: "Free download · First five worlds free · Also plays without folding on iPhone and iPad",
+    },
+    factsTitle: "A hidden-object game for iPhone Duo, iPhone and iPad.",
+    facts: [
+      { label: "Price", value: "Free to download. The first five worlds are free, and more unlock with one-time purchases." },
+      { label: "Ways to play", value: "Fold and unfold an iPhone Duo, or choose the mode without folding on any iPhone or iPad." },
+      { label: "Worlds", value: "35 illustrated worlds, from a cozy living room to an orbital observatory." },
+      { label: "Requires", value: "iOS 17 or iPadOS 17 or later." },
+    ],
     tileImage: "media/unfold-rush-search.jpg",
     platforms: ["iPhone", "iPad"],
     tagline: "A timed hidden-object game built around the iPhone Duo.",
@@ -383,39 +453,6 @@ export const apps = [
   },
 
   {
-    slug: "relief-player",
-    seo: { title: "Relief Player | Spatial Video Player for Apple Vision Pro", description: "Explore Relief Player, an upcoming spatial video player for Apple Vision Pro that gives your personal movie library a sense of depth." },
-    name: "Relief Player",
-    status: "soon",
-    theme: "dark",
-    accent: "#f5b24a",
-    accent2: "#4a2a0a",
-    icon: "icons/relief.webp",
-    platforms: ["Apple Vision Pro"],
-    tagline: "Your films, in depth.",
-    headline: "Every film.\nIn depth.",
-    intro:
-      "A video player for Apple Vision Pro that turns ordinary 2D films into live depth, in real time, on the device.",
-    statement:
-      "A screen four metres wide. Curve it, move it, dim the room around it. Then watch your own films come out of the frame.",
-    hero: { type: "image", src: "media/relief-living-room.webp", poster: "media/relief-living-room.webp" },
-    tileImage: "media/relief-salon.webp",
-    story: [
-      { kicker: "Your living room", title: "A giant screen, wherever you sit.", text: "Put on Apple Vision Pro and your film fills the wall, four metres wide.", image: "media/relief-07-salon-relief.webp" },
-      { kicker: "Home", title: "Pick up where you left off.", text: "Continue watching and recently added, with the artwork and story of every title.", image: "media/relief-03-accueil.webp" },
-      { kicker: "Library", title: "Your whole collection, sorted.", text: "Browse by folder, source or genre, and filter in a tap.", image: "media/relief-06-bibliotheque.webp" },
-      { kicker: "Sources", title: "Every place your films live.", text: "Files and folders, network shares and video links, side by side.", image: "media/relief-01-sources.webp" },
-    ],
-    features: [
-      { title: "Live depth", text: "Every frame is analysed on the Neural Engine and turned into depth as it plays, right on your Vision Pro." },
-      { title: "Your screen, your way", text: "Choose its size and curve, lock it in place, dim the room or let your surroundings show through." },
-      { title: "Your library", text: "Local files and folders, network shares and web links, MKV included. Plex, Jellyfin and Emby with Plus." },
-      { title: "Subtitles and sound", text: "SRT, WebVTT, ASS, PGS and VobSub, drawn right in front of the screen, flat or curved." },
-    ],
-    links: { support: "https://charlesmillet85.github.io/relief/", privacy: "https://charlesmillet85.github.io/relief/privacy.html" },
-  },
-
-  {
     slug: "spatial-posts",
     seo: { title: "Spatial Posts | 3D Social Timeline for Apple Vision Pro", description: "Read your social timeline on Apple Vision Pro with photos in 3D, a virtual cinema for videos and a dedicated window for long threads." },
     name: "Spatial Posts",
@@ -425,6 +462,13 @@ export const apps = [
     accent: "#4fd6ff",
     accent2: "#1b2a6b",
     icon: "icons/posts.webp",
+    store: { price: "4.99", category: "SocialNetworkingApplication" },
+    factsTitle: "A 3D social timeline for Apple Vision Pro.",
+    facts: [
+      { label: "Price", value: "$4.99 on the App Store." },
+      { label: "Device", value: "Apple Vision Pro." },
+      { label: "Requires", value: "visionOS 26 or later. For adults, 18+." },
+    ],
     platforms: ["Apple Vision Pro"],
     tagline: "Your timeline, floating in your space.",
     headline: "Posts,\nin a new dimension.",
@@ -446,7 +490,7 @@ export const apps = [
 
   {
     slug: "social-spatial-3d",
-    seo: { title: "Social Spatial 3D | Instagram for Apple Vision Pro", description: "Browse Instagram on Apple Vision Pro with Social Spatial 3D. Explore feeds, stories and reels in a spatial layout." },
+    seo: { title: "Social Spatial 3D | Instagram for Apple Vision Pro", description: "Browse Instagram on Apple Vision Pro with Social Spatial 3D. Photos, stories and reels convert from 2D to 3D or Spatial in real time, on your device." },
     name: "Social Spatial 3D",
     status: "live",
     storeUrl: "https://apps.apple.com/app/social-spatial-3d/id6816729352",
@@ -454,9 +498,17 @@ export const apps = [
     accent: "#c86bff",
     accent2: "#ff8a5c",
     icon: "icons/ss3d.webp",
+    store: { price: "4.99", category: "SocialNetworkingApplication" },
+    factsTitle: "Instagram on Apple Vision Pro, in 3D.",
+    facts: [
+      { label: "Price", value: "$4.99 on the App Store." },
+      { label: "Device", value: "Apple Vision Pro." },
+      { label: "Sign-in", value: "On Instagram's own page. The 3D conversion happens on your Vision Pro." },
+      { label: "Requires", value: "visionOS 26 or later." },
+    ],
     platforms: ["Apple Vision Pro"],
     tagline: "Your Instagram, in 3D on Vision Pro.",
-    headline: "Your photos.\nNow with depth.",
+    headline: "Your Instagram.\nNow with depth.",
     intro:
       "The immersive way to view your Instagram photos and videos on Apple Vision Pro. Every photo and video is converted from 2D to 3D or Spatial in real time, entirely on your device.",
     statement:
@@ -481,7 +533,7 @@ export const apps = [
 
   {
     slug: "phone-remote",
-    seo: { title: "Phone Remote | Mirror iPhone to Mac & Apple Vision Pro", description: "Mirror your iPhone to Mac or Apple Vision Pro. Explore the open-source project and Phonemote, a prototype for controlling iPhone with a touch-enabled Mac display." },
+    seo: { title: "Phone Remote | Use your iPhone from Mac or Apple Vision Pro", description: "Free and open source: your iPhone's live screen in a window on Mac or Apple Vision Pro, usable from there. Plus Phonemote, a Mac app in development." },
     name: "Phone Remote",
     status: "open",
     repoUrl: "https://github.com/Whatevernumberyouwant2255/Phone-remote",
@@ -494,22 +546,32 @@ export const apps = [
     tagline: "Your iPhone, in a window on Vision Pro or Mac.",
     headline: "Your iPhone.\nAnywhere you look.",
     intro:
-      "An open-source experiment that shows your iPhone's live screen in a window on Apple Vision Pro or Mac, and lets you use it from there.",
+      "A free, open-source project that shows your iPhone's live screen in a phone-shaped window on Apple Vision Pro or Mac, and lets you use it from there.",
     statement:
       "No server, no account, no internet. Your devices find each other on your Wi-Fi and connect directly, encrypted with a pairing code.",
     hero: { type: "video", src: "media/remote-loop.mp4", poster: "media/remote-loop.webp", muted: true },
     features: [
-      { title: "Look and pinch", text: "On Apple Vision Pro, look and pinch to tap, pinch and drag to swipe." },
-      { title: "Click and type", text: "On Mac, click to tap, scroll to swipe, and type or paste from your keyboard." },
-      { title: "Private by design", text: "Local Wi-Fi only, with TLS and a key derived from an 8-character pairing code." },
-      { title: "Open source", text: "Explore the original code and the setup instructions for iPhone, Mac and Apple Vision Pro." },
+      { title: "Look and pinch", text: "On Apple Vision Pro, look and pinch to tap, pinch and drag to swipe. A Home button sits under the phone." },
+      { title: "Click, scroll and type", text: "On Mac, click to tap, scroll to swipe, hold to long-press, and type or paste from your keyboard. ⌘1 goes Home." },
+      { title: "Private by design", text: "Local Wi-Fi only, with TLS and a key derived from an 8-character pairing code. Nothing is collected." },
+      { title: "One script, or ready-made files", text: "Install everything from Xcode with a single script, or sideload the ready-made builds from the repository." },
     ],
-    storyLabel: "Touch prototype",
+    factsTitle: "An open-source way to use your iPhone from Mac or Apple Vision Pro.",
+    facts: [
+      { label: "Price", value: "Free. No payments, no donations." },
+      { label: "Licence", value: "Apache-2.0, source on GitHub" },
+      { label: "Devices", value: "iPhone, with Apple Vision Pro or Mac" },
+      { label: "Connection", value: "Direct, over your own Wi-Fi, encrypted with a pairing code" },
+      { label: "Mirroring", value: "You confirm Start Broadcast on the iPhone each time" },
+      { label: "Control", value: "Optional. Needs a Mac with Xcode and Developer Mode on the iPhone" },
+      { label: "Availability", value: "GitHub only. Control relies on Apple's developer testing tools, which the App Store does not allow" },
+    ],
+    storyLabel: "Phonemote, the Mac app in development",
     story: [
-      { title: "Touch the iPhone window on Mac", text: "Phonemote, the Mac-focused prototype, turns taps and swipes on a touch-enabled Mac display into gestures on the mirrored iPhone. You can also use a mouse and keyboard.", image: "media/remote-loop.webp", alt: "Screen mirroring in the original Phone Remote project" },
-      { title: "Follow the iPhone Duo as it unfolds", text: "The prototype follows the Duo as its display changes and adapts to rotation. The current development setup has been tested over a USB cable and over local Wi-Fi.", image: "media/remote-film.webp", alt: "Phone Remote on Apple Vision Pro and Mac" },
+      { title: "Your iPhone on your Mac, with nothing installed on the phone", text: "Phonemote shows the iPhone in a window shaped like the phone. Touch it on a touch-enabled Mac display, or use a mouse, a trackpad and the keyboard. It talks to the iPhone through Apple's developer services, so the iPhone needs Developer Mode.", image: "media/remote-loop.webp", alt: "Screen mirroring in the original Phone Remote project" },
+      { title: "Built around iPhone Duo", text: "The window follows the Duo as it unfolds and rotates. Current builds work over a USB-C cable and over local Wi-Fi, play the iPhone's sound on the Mac, and can unlock the iPhone with the Mac's Touch ID.", image: "media/remote-film.webp", alt: "Phone Remote on Apple Vision Pro and Mac" },
     ],
     film: { src: "media/remote-film.mp4", poster: "media/remote-film.webp", label: "Watch the overview" },
-    note: "Phone Remote is an open-source experiment. Remote control requires a developer setup. Phonemote is a Mac prototype in development.",
+    note: "Phone Remote is a personal, experimental project, provided as is and without warranty. Control relies on Apple's developer tools. Phonemote is in development and not available yet; it is not approved by Apple, and an iOS update can stop it working.",
   },
 ];
