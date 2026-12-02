@@ -126,15 +126,15 @@ export const apps = [
     kicker: "Liquid Glass Cockpit · Your Own AI · Apple Silicon",
     storyLabel: "Inside",
     intro:
-      "A comprehensive Apple Silicon cockpit in crystal-clear Liquid Glass — live CPU, GPU, Unified Memory, battery, SSD health, 9 desktop widgets, disk & app uninstaller, and firewall — with all your live hardware data finally usable with your own AI (ChatGPT, Claude, Gemini, or local Ollama). Free forever, or $5.99 once.",
+      "A comprehensive Apple Silicon cockpit in crystal-clear Liquid Glass — live CPU, GPU, Unified Memory, battery, APFS storage, 9 desktop widgets, disk & app uninstaller, and crash decoder — with all your live hardware data finally usable with your own AI (OpenAI, Claude, Gemini, or local Ollama). Free forever, or $5.99 once.",
     statement:
       "Every sensor, vital, and diagnostic inside your Mac, gathered in one native Liquid Glass cockpit — and ready to work directly with your own AI, for $5.99 once.",
     seo: {
       title: "MacHalo — Apple Silicon Mac Monitor, Liquid Glass Widgets & AI Cockpit",
       description:
-        "The inside of your Mac. Decoded. Real-time Apple Silicon CPU, GPU, RAM, SSD & USB-PD telemetry, 9 transparent Liquid Glass desktop widgets, Clean App Uninstaller, Firewall, and AI Crash Decoder using your own AI (ChatGPT, Claude, Gemini, or Ollama). Free, or $5.99 one-time.",
+        "The inside of your Mac. Decoded. Real-time Apple Silicon CPU, GPU, RAM, Battery & USB-PD telemetry, 9 transparent Liquid Glass desktop widgets, Clean App Uninstaller, and AI Crash Decoder using your own AI (OpenAI, Claude, Gemini, or Ollama). Free, or $5.99 one-time.",
       keywords:
-        "MacHalo, Mac system monitor, Apple Silicon monitor, macOS Liquid Glass widgets, Mac desktop widgets, Mac menu bar stats, CPU GPU RAM monitor Mac, Mac AI diagnostics, Ollama VRAM Mac, Mac crash report decoder, Mac app uninstaller, APFS disk analyzer, macOS firewall, M1 M2 M3 M4 M5 telemetry, one-time purchase Mac utility",
+        "MacHalo, Mac system monitor, Apple Silicon monitor, macOS Liquid Glass widgets, Mac desktop widgets, Mac menu bar stats, CPU GPU RAM monitor Mac, Mac AI diagnostics, Ollama VRAM Mac, Mac crash report decoder, Mac app uninstaller, APFS disk analyzer, M1 M2 M3 M4 M5 telemetry, one-time purchase Mac utility",
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "macOS 14.0 or later (Apple Silicon)",
       price: "5.99",
@@ -193,9 +193,8 @@ export const apps = [
     gallery: [
       { src: "media/machalo-gal-menus.jpg", alt: "Pure Liquid Glass translucent menu bar popovers (Overview & Controls at 0% tint)" },
       { src: "media/machalo-gal-widgets.jpg", alt: "All 9 live Liquid Glass desktop widgets on real macOS wallpaper" },
-      { src: "media/machalo-gal-trio.jpg", alt: "Pure OLED Overview, Sensors & Controls: Apple M5 Pro, SSD Health 100%, USB-PD 65W & AirPods" },
+      { src: "media/machalo-gal-trio.jpg", alt: "Pure OLED Overview, Sensors & Controls: Apple Silicon CPU, GPU, Unified Memory, USB-PD & AirPods" },
       { src: "media/machalo-gal-lookfeel.jpg", alt: "Look & Feel Studio: Pure Glass, Smoked Glass, Pure OLED, halos, color themes & widgets" },
-      { src: "media/machalo-gal-firewall.jpg", alt: "Built-in Apple NetworkExtension Content Filter Firewall inside MacHalo Studio" },
       { src: "media/machalo-pro-vs-direct.jpg", alt: "MacHalo Pro ($5.99 one-time) plus free Direct Edition Power Bonus for App Store Pro owners" },
     ],
     faq: [
@@ -226,6 +225,88 @@ export const apps = [
       terms: "https://www.charlesmillet.com/apps/machalo/terms.html",
     },
     note: "Requires macOS 14.0 or later on Apple Silicon. Manual AppleSMC fan control, kernel pf firewall, per-app traffic and LAN scanning are exclusive to the Direct Edition outside the Mac App Store.",
+  },
+
+  {
+    slug: "pilot",
+    name: "Pilot",
+    fullName: "Pilot: Remote for Antigravity",
+    status: "soon",
+    theme: "dark",
+    accent: "#40e0ff",
+    accent2: "#7c6bff",
+    icon: "icons/pilot.png",
+    platforms: ["iPhone", "iPad", "Mac"],
+    tagline: "Steer Antigravity from your pocket.",
+    headline: "Your AI coding agent.\nRight in your pocket.",
+    kicker: "Zero-Server 5G · Private iCloud · Liquid Glass",
+    intro:
+      "A native iPhone & iPad companion paired with the free Pilot Bridge Mac menu bar app to control Google Antigravity away from your desk — over local Wi-Fi, Private iCloud (5G, zero VPN), or Tailscale. Zero third-party servers, zero monthly subscription.",
+    statement:
+      "Approve tool calls from your Lock Screen Live Activity, inspect Git diffs, circle UI bugs with PencilKit, and keep your Mac awake until the job ships — for $4.99 once.",
+    seo: {
+      title: "Pilot: Remote for Antigravity — Zero-Server iOS & Mac Companion",
+      description:
+        "Steer local and cloud Google Antigravity coding agents from iPhone and iPad over local Wi-Fi, Private iCloud (5G without VPN), or Tailscale. Lock Screen Live Activities, Git Diff, PencilKit markup, and Keep Mac Awake. Free download, or $4.99 one-time.",
+      keywords:
+        "Pilot Remote for Antigravity, Antigravity iOS app, remote AI coding agent, Private CloudKit 5G, Lock Screen Live Activities, mobile Git diff, PencilKit bug markup, Mac menu bar bridge, zero subscription developer tool",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "iOS 17.0 or later · macOS 14.0 or later",
+      price: "4.99",
+      currency: "USD",
+    },
+    hero: { type: "image", src: "media/pilot-lockscreen.jpg", poster: "media/pilot-lockscreen.jpg" },
+    tileImage: "media/pilot-lockscreen.jpg",
+    features: [
+      {
+        title: "Wi-Fi + Private iCloud 5G (Zero Servers)",
+        text: "Direct zero-latency Bonjour WebSocket at home, automatic failover to your own Private CloudKit database on 5G (no VPN or relay server needed), plus optional Tailscale support.",
+      },
+      {
+        title: "Lock Screen Live Activities & 1-Tap Approvals",
+        text: "Follow active agent turns on your Lock Screen and Dynamic Island, approve or deny commands with 4 safety autonomy levels, and stay protected against destructive commands.",
+      },
+      {
+        title: "Native Git Diff, Mac File Viewer & PencilKit",
+        text: "Inspect line-by-line diffs (side-by-side on iPad / iPhone Duo), revert files or commit & push, tap any file link in chat to view Mac code/Markdown/images, and circle UI bugs on screenshots with your finger.",
+      },
+      {
+        title: "Keep Mac Awake & On-Device Catch Me Up",
+        text: "Pilot Bridge prevents macOS idle sleep automatically while an agent turn is active, syncs live with Antigravity Desktop via the official Sidecar, and summarizes sessions on-device with Apple Intelligence.",
+      },
+    ],
+    gallery: [
+      { src: "media/pilot-lockscreen.jpg", alt: "Live Activity running over 5G+ via Private iCloud on the iPhone Lock Screen" },
+      { src: "media/pilot-settings.jpg", alt: "Liquid Glass MacHalo dock and instant Wi-Fi, Tailscale & Private iCloud controls" },
+    ],
+    faq: [
+      {
+        q: "Is Pilot a monthly or weekly subscription?",
+        a: "No. Pilot is free to download with a full offline Interactive Demo Mode and local pairing. Pilot Pro is a single one-time lifetime purchase ($4.99 / 4,99 € with Family Sharing) — zero subscriptions, zero hidden relay fees.",
+      },
+      {
+        q: "How does 5G remote control work without a third-party server or VPN?",
+        a: "Pilot uses Apple's Private CloudKit database tied exclusively to your own Apple Account. Your Mac publishes snapshots and receives commands solely inside your private iCloud container — no developer server ever sees your code, prompts, or credentials.",
+      },
+      {
+        q: "What happens if my Mac goes to sleep while an agent is working?",
+        a: "Pilot Bridge includes an automatic Keep Mac Awake toggle (IOKit PreventUserIdleSystemSleep) that keeps your Mac awake only while an agent turn or approval is active, then releases it automatically.",
+      },
+      {
+        q: "Does Pilot work with my open Antigravity Desktop conversations?",
+        a: "Yes. Pilot Bridge automatically configures the official Antigravity Sidecar so your active Antigravity Desktop chats mirror two-way in real time on your iPhone and iPad.",
+      },
+      {
+        q: "Is Pilot affiliated with Google?",
+        a: "No. Pilot: Remote for Antigravity is an independent third-party companion app built by Charles Millet and is not affiliated with, endorsed by, or sponsored by Google LLC.",
+      },
+    ],
+    links: {
+      support: "https://www.charlesmillet.com/apps/pilot/support.html",
+      privacy: "https://www.charlesmillet.com/apps/pilot/privacy.html",
+      terms: "https://www.charlesmillet.com/apps/pilot/terms.html",
+    },
+    note: "Pilot: Remote for Antigravity is an independent companion application not affiliated with Google LLC. Antigravity and Gemini are trademarks of Google LLC. Requires iOS 17+ and macOS 14+ with Google Antigravity installed locally.",
   },
 
   {

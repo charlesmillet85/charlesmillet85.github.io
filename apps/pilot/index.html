@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pilot: Remote for Antigravity — Zero-Server iOS &amp; Mac Companion</title>
+<meta name="description" content="Steer local and cloud Google Antigravity coding agents from iPhone and iPad over local Wi-Fi, Private iCloud (5G without VPN), or Tailscale. Lock Screen Live Activities, Git Diff, PencilKit markup, and Keep Mac Awake. Free download, or $4.99 one-time.">
+<meta name="keywords" content="Pilot Remote for Antigravity, Antigravity iOS app, remote AI coding agent, Private CloudKit 5G, Lock Screen Live Activities, mobile Git diff, PencilKit bug markup, Mac menu bar bridge, zero subscription developer tool">
+<meta name="author" content="Charles Millet">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.charlesmillet.com/apps/pilot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Charles Millet">
+<meta property="og:title" content="Pilot: Remote for Antigravity — Zero-Server iOS &amp; Mac Companion">
+<meta property="og:description" content="Steer local and cloud Google Antigravity coding agents from iPhone and iPad over local Wi-Fi, Private iCloud (5G without VPN), or Tailscale. Lock Screen Live Activities, Git Diff, PencilKit markup, and Keep Mac Awake. Free download, or $4.99 one-time.">
+<meta property="og:url" content="https://www.charlesmillet.com/apps/pilot/">
+<meta property="og:image" content="https://www.charlesmillet.com/assets/media/pilot-lockscreen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pilot: Remote for Antigravity — Zero-Server iOS &amp; Mac Companion">
+<meta name="twitter:description" content="Steer local and cloud Google Antigravity coding agents from iPhone and iPad over local Wi-Fi, Private iCloud (5G without VPN), or Tailscale. Lock Screen Live Activities, Git Diff, PencilKit markup, and Keep Mac Awake. Free download, or $4.99 one-time.">
+<meta name="twitter:image" content="https://www.charlesmillet.com/assets/media/pilot-lockscreen.jpg">
+<meta name="theme-color" content="#40e0ff">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pilot","alternateName":"Pilot: Remote for Antigravity","description":"Steer local and cloud Google Antigravity coding agents from iPhone and iPad over local Wi-Fi, Private iCloud (5G without VPN), or Tailscale. Lock Screen Live Activities, Git Diff, PencilKit markup, and Keep Mac Awake. Free download, or $4.99 one-time.","url":"https://www.charlesmillet.com/apps/pilot/","image":"https://www.charlesmillet.com/assets/media/pilot-lockscreen.jpg","applicationCategory":"DeveloperApplication","operatingSystem":"iOS 17.0 or later · macOS 14.0 or later","author":{"@type":"Person","name":"Charles Millet","url":"https://www.charlesmillet.com/"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Pilot Free"},{"@type":"Offer","price":"4.99","priceCurrency":"USD","name":"Pilot Pro (One-Time)"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Pilot a monthly or weekly subscription?","acceptedAnswer":{"@type":"Answer","text":"No. Pilot is free to download with a full offline Interactive Demo Mode and local pairing. Pilot Pro is a single one-time lifetime purchase ($4.99 / 4,99 € with Family Sharing) — zero subscriptions, zero hidden relay fees."}},{"@type":"Question","name":"How does 5G remote control work without a third-party server or VPN?","acceptedAnswer":{"@type":"Answer","text":"Pilot uses Apple's Private CloudKit database tied exclusively to your own Apple Account. Your Mac publishes snapshots and receives commands solely inside your private iCloud container — no developer server ever sees your code, prompts, or credentials."}},{"@type":"Question","name":"What happens if my Mac goes to sleep while an agent is working?","acceptedAnswer":{"@type":"Answer","text":"Pilot Bridge includes an automatic Keep Mac Awake toggle (IOKit PreventUserIdleSystemSleep) that keeps your Mac awake only while an agent turn or approval is active, then releases it automatically."}},{"@type":"Question","name":"Does Pilot work with my open Antigravity Desktop conversations?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pilot Bridge automatically configures the official Antigravity Sidecar so your active Antigravity Desktop chats mirror two-way in real time on your iPhone and iPad."}},{"@type":"Question","name":"Is Pilot affiliated with Google?","acceptedAnswer":{"@type":"Answer","text":"No. Pilot: Remote for Antigravity is an independent third-party companion app built by Charles Millet and is not affiliated with, endorsed by, or sponsored by Google LLC."}}]}]</script>
+</head>
+<body class="theme-dark" style="--accent:#40e0ff;--accent-2:#7c6bff">
+
+<header class="gnav dark">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>Charles Millet</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="gnav-list"><span></span><span></span></button>
+    <ul id="gnav-list">
+      <li><a href="../../apps/home-glass/">Home Glass</a></li>
+      <li><a href="../../apps/hello-duo/">Hello Duo</a></li>
+      <li><a href="../../apps/spatial-posts/">Spatial Posts</a></li>
+      <li><a href="../../apps/social-spatial-3d/">Social Spatial 3D</a></li>
+      <li><a href="../../apps/machalo/">MacHalo</a></li>
+      <li><a href="../../apps/pilot/" aria-current="page">Pilot</a></li>
+      <li><a href="../../apps/folio-player-plus/">Folio Player Plus</a></li>
+      <li><a href="../../apps/relief-player/">Relief Player</a></li>
+      <li><a href="../../apps/phone-remote/">Phone Remote</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="lnav">
+  <div class="wrap">
+    <a class="lnav-title" href="#overview"><img src="../../assets/icons/pilot.png" alt="">Pilot</a>
+    <div class="lnav-right">
+      <nav class="lnav-links" aria-label="Pilot"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a></nav>
+      <span class="btn small disabled">Soon</span>
+    </div>
+  </div>
+</div>
+<main>
+  
+  <section class="app-hero" id="overview" data-tilt-zone>
+    <div class="wrap">
+      <img class="app-icon" src="../../assets/icons/pilot.png" alt="Pilot icon" data-tilt="16">
+      <p class="kicker fade-up" style="--d:.1s">Zero-Server 5G · Private iCloud · Liquid Glass</p>
+      <h1 class="display"><span class="hero-line"><span style="--d:0.15s">Your AI coding agent.</span></span><span class="hero-line"><span style="--d:0.27s">Right in your pocket.</span></span></h1>
+      <p class="lead fade-up" style="--d:.45s">A native iPhone &amp; iPad companion paired with the free Pilot Bridge Mac menu bar app to control Google Antigravity away from your desk — over local Wi-Fi, Private iCloud (5G, zero VPN), or Tailscale. Zero third-party servers, zero monthly subscription.</p>
+      <div class="btns fade-up" style="--d:.55s">
+        <span class="btn disabled ">Coming soon to the App Store</span>
+        
+      </div>
+      <ul class="platform-list muted fade-up" style="--d:.6s"><li>iPhone</li><li>iPad</li><li>Mac</li></ul>
+    </div>
+    <div class="expand" data-scrub="expand">
+      <div class="expand-inner"><img src="../../assets/media/pilot-lockscreen.jpg" alt=""></div>
+    </div>
+  </section>
+
+  
+
+  
+  <section class="section">
+    <div class="wrap">
+      <p class="statement">Approve tool calls from your Lock Screen Live Activity, inspect Git diffs, circle UI bugs with PencilKit, and keep your Mac awake until the job ships — for $4.99 once.</p>
+    </div>
+  </section>
+
+  
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Features</p>
+        <h2 class="h2">Steer Antigravity from your pocket.</h2>
+      </div>
+      <div class="features">
+        
+        <article class="feature reveal" style="--d:0s">
+          <span class="num">01</span>
+          
+          <h3 class="h3">Wi-Fi + Private iCloud 5G (Zero Servers)</h3>
+          <p class="muted">Direct zero-latency Bonjour WebSocket at home, automatic failover to your own Private CloudKit database on 5G (no VPN or relay server needed), plus optional Tailscale support.</p>
+        </article>
+        <article class="feature reveal" style="--d:0.1s">
+          <span class="num">02</span>
+          
+          <h3 class="h3">Lock Screen Live Activities &amp; 1-Tap Approvals</h3>
+          <p class="muted">Follow active agent turns on your Lock Screen and Dynamic Island, approve or deny commands with 4 safety autonomy levels, and stay protected against destructive commands.</p>
+        </article>
+        <article class="feature reveal" style="--d:0s">
+          <span class="num">03</span>
+          
+          <h3 class="h3">Native Git Diff, Mac File Viewer &amp; PencilKit</h3>
+          <p class="muted">Inspect line-by-line diffs (side-by-side on iPad / iPhone Duo), revert files or commit &amp; push, tap any file link in chat to view Mac code/Markdown/images, and circle UI bugs on screenshots with your finger.</p>
+        </article>
+        <article class="feature reveal" style="--d:0.1s">
+          <span class="num">04</span>
+          
+          <h3 class="h3">Keep Mac Awake &amp; On-Device Catch Me Up</h3>
+          <p class="muted">Pilot Bridge prevents macOS idle sleep automatically while an agent turn is active, syncs live with Antigravity Desktop via the official Sidecar, and summarizes sessions on-device with Apple Intelligence.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  
+
+  
+  <section class="section" id="gallery">
+    
+    
+    <div class="gallery reveal" style="margin-top:0">
+      <div class="gallery-track">
+        <figure class="gallery-item"><img src="../../assets/media/pilot-lockscreen.jpg" alt="Live Activity running over 5G+ via Private iCloud on the iPhone Lock Screen" loading="lazy"><figcaption class="muted">Live Activity running over 5G+ via Private iCloud on the iPhone Lock Screen</figcaption></figure><figure class="gallery-item"><img src="../../assets/media/pilot-settings.jpg" alt="Liquid Glass MacHalo dock and instant Wi-Fi, Tailscale &amp; Private iCloud controls" loading="lazy"><figcaption class="muted">Liquid Glass MacHalo dock and instant Wi-Fi, Tailscale &amp; Private iCloud controls</figcaption></figure>
+      </div>
+      <div class="wrap gallery-nav"><button class="round-btn prev" aria-label="Previous"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><button class="round-btn next" aria-label="Next"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button></div>
+    </div>
+  </section>
+
+  
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal"><h2 class="h2">Questions.</h2></div>
+      <div class="faq">
+        <details class="reveal"><summary>Is Pilot a monthly or weekly subscription?</summary><div class="answer"><p class="muted">No. Pilot is free to download with a full offline Interactive Demo Mode and local pairing. Pilot Pro is a single one-time lifetime purchase ($4.99 / 4,99 € with Family Sharing) — zero subscriptions, zero hidden relay fees.</p></div></details><details class="reveal"><summary>How does 5G remote control work without a third-party server or VPN?</summary><div class="answer"><p class="muted">Pilot uses Apple's Private CloudKit database tied exclusively to your own Apple Account. Your Mac publishes snapshots and receives commands solely inside your private iCloud container — no developer server ever sees your code, prompts, or credentials.</p></div></details><details class="reveal"><summary>What happens if my Mac goes to sleep while an agent is working?</summary><div class="answer"><p class="muted">Pilot Bridge includes an automatic Keep Mac Awake toggle (IOKit PreventUserIdleSystemSleep) that keeps your Mac awake only while an agent turn or approval is active, then releases it automatically.</p></div></details><details class="reveal"><summary>Does Pilot work with my open Antigravity Desktop conversations?</summary><div class="answer"><p class="muted">Yes. Pilot Bridge automatically configures the official Antigravity Sidecar so your active Antigravity Desktop chats mirror two-way in real time on your iPhone and iPad.</p></div></details><details class="reveal"><summary>Is Pilot affiliated with Google?</summary><div class="answer"><p class="muted">No. Pilot: Remote for Antigravity is an independent third-party companion app built by Charles Millet and is not affiliated with, endorsed by, or sponsored by Google LLC.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap reveal">
+      <img src="../../assets/icons/pilot.png" alt="">
+      <h2 class="h2">Pilot</h2>
+      <p class="lead muted" style="margin:0 auto">Steer Antigravity from your pocket.</p>
+      <div class="btns">
+        <span class="btn disabled ">Coming soon to the App Store</span>
+        <a class="link" href="https://www.charlesmillet.com/apps/pilot/support.html">Support</a>
+        <a class="link" href="https://www.charlesmillet.com/apps/pilot/privacy.html">Privacy</a>
+        <a class="link" href="https://www.charlesmillet.com/apps/pilot/terms.html">Terms</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <h2 class="h3" style="margin-bottom:24px">More from Charles Millet</h2>
+      <div class="more-apps">
+        <a class="more-app" href="../../apps/home-glass/"><img src="../../assets/icons/home.svg" alt="">Home Glass</a><a class="more-app" href="../../apps/hello-duo/"><img src="../../assets/icons/hello.webp" alt="">Hello Duo</a><a class="more-app" href="../../apps/spatial-posts/"><img src="../../assets/icons/posts.webp" alt="">Spatial Posts</a><a class="more-app" href="../../apps/social-spatial-3d/"><img src="../../assets/icons/ss3d.webp" alt="">Social Spatial 3D</a><a class="more-app" href="../../apps/machalo/"><img src="../../assets/icons/machalo.png" alt="">MacHalo</a><a class="more-app" href="../../apps/folio-player-plus/"><img src="../../assets/icons/folio.webp" alt="">Folio Player Plus</a><a class="more-app" href="../../apps/relief-player/"><img src="../../assets/icons/relief.webp" alt="">Relief Player</a><a class="more-app" href="../../apps/phone-remote/"><img src="../../assets/icons/remote.webp" alt="">Phone Remote</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer class="footer dark">
+  <div class="wrap">
+    <p class="note muted">Pilot: Remote for Antigravity is an independent companion application not affiliated with Google LLC. Antigravity and Gemini are trademarks of Google LLC. Requires iOS 17+ and macOS 14+ with Google Antigravity installed locally.</p>
+    <div class="footer-cols">
+      <div>
+        <h4>Apps</h4>
+        <ul><li><a href="../../apps/home-glass/">Home Glass</a></li><li><a href="../../apps/hello-duo/">Hello Duo</a></li><li><a href="../../apps/spatial-posts/">Spatial Posts</a></li><li><a href="../../apps/social-spatial-3d/">Social Spatial 3D</a></li><li><a href="../../apps/machalo/">MacHalo</a></li><li><a href="../../apps/pilot/">Pilot</a></li><li><a href="../../apps/folio-player-plus/">Folio Player Plus</a></li><li><a href="../../apps/relief-player/">Relief Player</a></li></ul>
+      </div>
+      <div>
+        <h4>Projects</h4>
+        <ul><li><a href="../../apps/phone-remote/">Phone Remote</a></li></ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="https://charlesmillet85.github.io/spatial-home/">Home Glass support</a></li><li><a href="https://charlesmillet85.github.io/hello-duo/">Hello Duo support</a></li><li><a href="https://charlesmillet85.github.io/spatial-posts/">Spatial Posts support</a></li><li><a href="mailto:charlesmillet@me.com?subject=Social%20Spatial%203D">Social Spatial 3D support</a></li><li><a href="https://www.charlesmillet.com/apps/machalo/support.html">MacHalo support</a></li><li><a href="https://www.charlesmillet.com/apps/pilot/support.html">Pilot support</a></li><li><a href="https://charlesmillet85.github.io/folioplayerplus/support.html">Folio Player Plus support</a></li><li><a href="https://charlesmillet85.github.io/relief/">Relief Player support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Privacy</h4>
+        <ul>
+          <li><a href="https://charlesmillet85.github.io/spatial-home/privacy">Home Glass privacy</a></li><li><a href="https://charlesmillet85.github.io/hello-duo/privacy.html">Hello Duo privacy</a></li><li><a href="https://charlesmillet85.github.io/spatial-posts/privacy">Spatial Posts privacy</a></li><li><a href="https://www.charlesmillet.com/apps/machalo/privacy.html">MacHalo privacy</a></li><li><a href="https://www.charlesmillet.com/apps/pilot/privacy.html">Pilot privacy</a></li><li><a href="https://charlesmillet85.github.io/folioplayerplus/privacy.html">Folio Player Plus privacy</a></li><li><a href="https://charlesmillet85.github.io/relief/privacy.html">Relief Player privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="mailto:charlesmillet@me.com">charlesmillet@me.com</a></li></ul>
+      </div>
+    </div>
+    <p class="muted">© 2026 Charles Millet. Apple, iPhone, iPad, Mac, Apple TV and Apple Vision Pro are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pilot Privacy Policy — Zero Servers, Zero Tracking</title>
+<meta name="description" content="Pilot: Remote for Antigravity Privacy Policy. Data Not Collected. Zero third-party servers, zero analytics, zero tracking — Wi-Fi local, Private iCloud (CloudKit), and optional Tailscale.">
+<link rel="canonical" href="https://www.charlesmillet.com/apps/pilot/privacy.html">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  .doc-wrap { max-width: 780px; margin: 0 auto; padding: 120px 24px 80px; }
+  .doc-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(62,242,176,0.12); color: #3ef2b0; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+  .doc-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); border-radius: 20px; padding: 26px; margin-top: 20px; }
+  .doc-card h2 { font-size: 19px; margin-bottom: 10px; }
+  .doc-card p, .doc-card li { color: rgba(255,255,255,0.74); line-height: 1.65; font-size: 15.5px; }
+  .doc-card ul { padding-left: 20px; margin-top: 8px; display: grid; gap: 8px; }
+</style>
+</head>
+<body class="theme-dark" style="--accent:#40e0ff;--accent-2:#7c6bff">
+
+<header class="gnav dark">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>Charles Millet</a>
+    <ul id="gnav-list">
+      <li><a href="./">Pilot Overview</a></li>
+      <li><a href="./support.html">Support</a></li>
+      <li><a href="./privacy.html" aria-current="page">Privacy</a></li>
+      <li><a href="./terms.html">Terms</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="doc-wrap">
+  <div class="doc-badge">Privacy Policy · Version 1.0 · Effective December 2026</div>
+  <h1 class="h2" style="margin-bottom:14px">Pilot Privacy Policy</h1>
+  <p class="lead muted">Data Not Collected. Zero third-party relay servers, zero analytics, zero ad SDKs. Your code, prompts, and credentials remain strictly between your own Mac and your own iOS devices.</p>
+
+  <section class="doc-card">
+    <h2>1. Data Controller &amp; Contact</h2>
+    <p><strong>Pilot: Remote for Antigravity</strong> (iOS / iPadOS) and <strong>Pilot Bridge</strong> (macOS) are developed and published independently by <strong>Charles Millet</strong> (France).<br>
+    Privacy &amp; Support Contact: <a href="mailto:charlesmillet@me.com" style="color:#40e0ff">charlesmillet@me.com</a>.</p>
+  </section>
+
+  <section class="doc-card">
+    <h2>2. Data Not Collected</h2>
+    <ul>
+      <li>Pilot does <strong>not</strong> collect, store, sell, rent, or transmit analytics, behavioral telemetry, device fingerprints, advertising identifiers, prompts, or source code to the developer or any third-party relay server.</li>
+      <li>No developer-hosted account or sign-in is required.</li>
+      <li>In-App Purchases (Pilot Pro) are processed entirely by Apple via StoreKit 2.</li>
+    </ul>
+  </section>
+
+  <section class="doc-card">
+    <h2>3. How Your Mac &amp; iPhone Communicate</h2>
+    <ul>
+      <li><strong>Local Wi-Fi (Bonjour):</strong> Direct local-network WebSocket between your iPhone/iPad and your Mac, secured with a locally generated Bearer token stored encrypted in the iOS Keychain.</li>
+      <li><strong>Private iCloud (CloudKit):</strong> Session snapshots, remote commands, and approval alerts sync exclusively inside <em>your own</em> private Apple iCloud database (<code>privateCloudDatabase</code>). The developer has zero visibility into or access to your iCloud records.</li>
+      <li><strong>Tailscale (Optional):</strong> Peer-to-peer encrypted traffic over your own private WireGuard tailnet.</li>
+    </ul>
+  </section>
+
+  <section class="doc-card">
+    <h2>4. Optional iOS &amp; macOS Permissions</h2>
+    <ul>
+      <li><strong>Local Network:</strong> Used solely to discover your Mac on Wi-Fi via Bonjour (<code>_antigravity-companion._tcp</code>).</li>
+      <li><strong>Camera:</strong> Used solely when scanning the local pairing QR code displayed by Pilot Bridge on your Mac. No camera frames are stored or transmitted.</li>
+      <li><strong>Microphone &amp; Speech Recognition:</strong> Activated only when you explicitly tap the microphone button to dictate prompts.</li>
+      <li><strong>Notifications:</strong> Used to deliver turn-completion alerts and Time-Sensitive tool approval prompts (including Lock Screen actions and Live Activities).</li>
+    </ul>
+  </section>
+
+  <section class="doc-card">
+    <h2>5. On-Device Apple Intelligence</h2>
+    <p>The optional “Catch Me Up” session summary uses Apple's on-device Foundation Models when available on your iPhone or iPad. No conversation content is sent to any external server for summarization.</p>
+  </section>
+
+  <section class="doc-card">
+    <h2>6. Third-Party Software</h2>
+    <p>Pilot is an independent remote client for the official Google Antigravity software running on your own Mac. Any AI model requests are executed directly by Antigravity on your Mac under your own Google account and Google's privacy policy.</p>
+  </section>
+</main>
+
+</body>
+</html>
