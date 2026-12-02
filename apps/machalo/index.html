@@ -110,7 +110,6 @@
     overflow: hidden;
     transition: background-image 0.55s ease;
   }
-  .tex-band.sand    { background-image: url("../../assets/media/machalo-tex-sand.jpg"); }
   .tex-band.emerald { background-image: url("../../assets/media/machalo-tex-emerald.jpg"); }
   .tex-band.basalt  { background-image: url("../../assets/media/machalo-tex-basalt.jpg"); }
   .tex-band.ochre   { background-image: url("../../assets/media/machalo-tex-ochre.jpg"); }
@@ -1430,9 +1429,6 @@
         <button class="tex-thumb-btn active" data-hero-tex="slate">
           <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-slate.jpg')"></span>Slate
         </button>
-        <button class="tex-thumb-btn" data-hero-tex="sand">
-          <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-sand.jpg')"></span>Sand
-        </button>
         <button class="tex-thumb-btn" data-hero-tex="emerald">
           <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-emerald.jpg')"></span>Emerald
         </button>
@@ -1487,7 +1483,6 @@
         <div class="pg-group" role="group" aria-label="Surface texture">
           <span class="pg-label">Surface</span>
           <button class="pg-pill active" data-wall-btn="slate">Slate</button>
-          <button class="pg-pill" data-wall-btn="sand">Sand</button>
           <button class="pg-pill" data-wall-btn="emerald">Emerald</button>
           <button class="pg-pill" data-wall-btn="basalt">Basalt</button>
           <button class="pg-pill" data-wall-btn="ochre">Ochre</button>
@@ -2130,7 +2125,7 @@
   };
 
   function setSurface(el, tex) {
-    el.classList.remove("sand", "emerald", "basalt", "ochre", "slate", "plaster");
+    el.classList.remove("emerald", "basalt", "ochre", "slate", "plaster");
     el.classList.add(tex);
   }
 
