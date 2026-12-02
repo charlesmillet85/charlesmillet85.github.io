@@ -161,7 +161,7 @@ export const apps = [
       {
         title: "Complete Apple Silicon Studio",
         img: "media/machalo-feat-sensors.png",
-        text: "P/E/Super cores, Metal GPU & ANE, Unified Memory, S.M.A.R.T. SSD health, USB-PD wattage, 120 Hz ProMotion, APFS Disk Analyzer, Reversible Trash App Uninstaller, Memory Inspector & Content Filter Firewall.",
+        text: "P/E/Super cores, Metal GPU & ANE, Unified Memory, USB-PD wattage, 120 Hz ProMotion, APFS Disk Analyzer, Reversible Trash App Uninstaller, Memory & AI VRAM Inspector, Network Stability & AI Crash Decoder.",
       },
     ],
     story: [
@@ -205,7 +205,7 @@ export const apps = [
       },
       {
         q: "What is the difference between the Mac App Store version and the Direct Edition?",
-        a: "The Mac App Store edition runs strictly inside the macOS App Sandbox using official Apple APIs (all 9 widgets, Disk + App Uninstaller via user-selected folders, Memory, NetworkExtension Firewall, Crash Decoder, Local & Cloud AI). Buying Pro on the Mac App Store also unlocks the Direct Website Edition for free (automatic App Store receipt verification), adding unsandboxed power tools: AppleSMC Manual Fan Control, Kernel pf + /etc/hosts Firewall, Per-App Live Traffic, and LAN Device Scanner.",
+        a: "MacHalo Lite on the Mac App Store runs strictly inside the macOS App Sandbox using official Apple APIs (all 9 widgets, Disk + App Uninstaller via user-selected folders, Memory & AI VRAM, Network Stability, Crash Decoder, Local & BYOK Cloud AI). Buying Pro on the Mac App Store also unlocks the Direct Website Edition for free (automatic App Store receipt verification), adding unsandboxed power tools: AppleSMC Manual Fan Control, Kernel pf + /etc/hosts Firewall, Per-App Live Traffic, NVMe S.M.A.R.T., and LAN Device Scanner.",
       },
       {
         q: "Which Macs are supported?",

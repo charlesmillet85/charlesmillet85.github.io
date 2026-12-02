@@ -61,6 +61,7 @@
     <ul>
       <li><strong>Bluetooth:</strong> Reads battery levels of connected AirPods and Bluetooth peripherals locally.</li>
       <li><strong>Location (When In Use):</strong> Used solely by macOS CoreWLAN to display your current Wi-Fi network name (SSID). Location coordinates are never stored or transmitted.</li>
+      <li><strong>Local Network:</strong> Used only when you open the Network Stability monitor to probe latency to your local router gateway.</li>
       <li><strong>Microphone &amp; Speech Recognition:</strong> Activated only when you click the dictation microphone button inside Ask Anything.</li>
       <li><strong>User-Selected Folders (NSOpenPanel / Security-Scoped Bookmarks):</strong> Used in the Mac App Store sandbox only when you explicitly grant folder access for Disk Analyzer, Clean App Uninstaller, or Crash Reports.</li>
     </ul>
@@ -70,21 +71,28 @@
     <h2>4. Optional AI Features (Local &amp; Bring-Your-Own-Key)</h2>
     <ul>
       <li><strong>Local AI (Ollama / LM Studio):</strong> Communicates exclusively with <code>127.0.0.1</code> (localhost) on your own Mac. Zero data leaves your machine.</li>
-      <li><strong>Optional Cloud AI (BYOK):</strong> If you explicitly enter your own API key or sign in to a third-party provider (OpenAI, Anthropic, Google Gemini, OpenRouter), your prompts and selected hardware snapshot go directly from your Mac to that provider under their privacy policy. There is no MacHalo middleman server. Credentials are stored strictly in the macOS Keychain.</li>
+      <li><strong>Optional Cloud AI (BYOK):</strong> Before any prompt is sent to a third-party cloud provider (OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, Moonshot/Kimi, or Alibaba/Qwen), MacHalo displays an explicit consent prompt. Personal file paths (<code>/Users/&lt;name&gt;/</code>) and local IP addresses are redacted from cloud context snapshots, and prompts go directly from your Mac to your chosen provider under their privacy policy. There is no MacHalo middleman server. API keys are stored strictly in the macOS Keychain.</li>
     </ul>
   </section>
 
   <section class="doc-card">
-    <h2>5. Purchases &amp; Licensing</h2>
+    <h2>5. Optional On-Demand Network Diagnostics</h2>
     <ul>
-      <li><strong>Mac App Store Edition:</strong> Purchases and restores are processed exclusively by Apple via StoreKit 2. The developer never receives your payment details.</li>
-      <li><strong>Direct Website Edition:</strong> Optional Pro license checkout and key validation are processed by Lemon Squeezy (Merchant of Record). Only your license key and generated instance ID are stored locally in the macOS Keychain.</li>
+      <li>When you open <strong>Studio › Network Stability</strong> or click <strong>Test RPM</strong>, MacHalo optionally queries <code>https://api.ipify.org</code> to display your public IPv4 address and connects to Cloudflare's public speed-test endpoint (<code>speed.cloudflare.com</code>) to measure download throughput and responsiveness. No personal identifiers or hardware telemetry are sent in these requests.</li>
     </ul>
   </section>
 
   <section class="doc-card">
-    <h2>6. Opt-In Support &amp; Diagnostic Emails</h2>
-    <p>If you choose to click <strong>Support</strong>, <strong>Suggestion</strong>, or <strong>Diagnostic</strong> in Settings, MacHalo opens your Mail app with a prefilled, anonymized summary for your review. Nothing is ever sent automatically. Emails you send to <a href="mailto:charlesmillet@me.com" style="color:#40e0ff">charlesmillet@me.com</a> are used strictly to answer your request and may be deleted upon request under GDPR / applicable privacy laws.</p>
+    <h2>6. Purchases &amp; Licensing</h2>
+    <ul>
+      <li><strong>MacHalo Lite (Mac App Store Edition):</strong> Purchases and restores are processed exclusively by Apple via StoreKit 2. The developer never receives your payment details, and no third-party payment SDK or checkout URL is included.</li>
+      <li><strong>MacHalo Direct Edition:</strong> Optional Pro license checkout and key validation are processed by Lemon Squeezy (Merchant of Record). Only your license key and generated instance ID are stored locally in the macOS Keychain.</li>
+    </ul>
+  </section>
+
+  <section class="doc-card">
+    <h2>7. Opt-In Support &amp; Diagnostic Emails</h2>
+    <p>If you choose to click <strong>Support</strong>, <strong>Suggestion</strong>, or <strong>Diagnostic</strong> in Settings, MacHalo opens your Mail app with a prefilled, redacted summary (personal home paths and IP addresses stripped) for your review. Nothing is ever sent automatically. Emails you send to <a href="mailto:charlesmillet@me.com" style="color:#40e0ff">charlesmillet@me.com</a> are used strictly to answer your request and may be deleted upon request under GDPR / applicable privacy laws.</p>
   </section>
 </main>
 
