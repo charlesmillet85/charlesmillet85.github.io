@@ -24,10 +24,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script src="./assets/home-theme.js"></script>
 <link rel="stylesheet" href="./assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Charles Millet","url":"https://www.charlesmillet.com/","description":"Discover Folio Player Plus, Unfold Rush and Home Glass, plus upcoming apps for iPhone and Mac and the open-source Phone Remote project.","author":{"@type":"Person","name":"Charles Millet","url":"https://www.charlesmillet.com/"}}</script>
 </head>
-<body class="theme-light">
+<body class="theme-light home-page">
 
 <header class="gnav">
   <nav class="wrap" aria-label="Main">
@@ -48,6 +49,14 @@
   </nav>
 </header>
 <main>
+  <div class="wrap home-theme-control" hidden>
+    <label for="home-theme">Theme</label>
+    <select id="home-theme">
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
   <section class="home-hero">
     <div class="wrap">
       <h1 class="display">Apps with <span class="grad-word">personality.</span></h1>

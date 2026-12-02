@@ -25,7 +25,7 @@ const icon = {
 };
 
 /* ---------- shared pieces ---------- */
-const head = ({ title, description, root, accent, image, imageAlt, canonical, jsonLd, robots = "index,follow" }) => `<!doctype html>
+const head = ({ title, description, root, accent, image, imageAlt, canonical, jsonLd, homeTheme = false, robots = "index,follow" }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -51,7 +51,7 @@ ${image ? `<meta name="twitter:image" content="${esc(site.url + image)}">` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="${root}assets/site.css">
+${homeTheme ? `<script src="${root}assets/home-theme.js"></script>\n` : ""}<link rel="stylesheet" href="${root}assets/site.css">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>` : ""}
 </head>`;
 
@@ -171,10 +171,18 @@ const home = () => {
     description: site.description,
     author: { "@type": "Person", name: site.name, url: site.url },
   };
-  return `${head({ title: site.title, description: site.description, root, canonical: site.url, image: "assets/media/home-ecosystem.webp", imageAlt: "Home Glass dashboard on Apple devices", jsonLd: homeSchema })}
-<body class="theme-light">
+  return `${head({ title: site.title, description: site.description, root, canonical: site.url, homeTheme: true, image: "assets/media/home-ecosystem.webp", imageAlt: "Home Glass dashboard on Apple devices", jsonLd: homeSchema })}
+<body class="theme-light home-page">
 ${gnav(root, null, false)}
 <main>
+  <div class="wrap home-theme-control" hidden>
+    <label for="home-theme">Theme</label>
+    <select id="home-theme">
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
   <section class="home-hero">
     <div class="wrap">
       <h1 class="display">Apps with <span class="grad-word">personality.</span></h1>
