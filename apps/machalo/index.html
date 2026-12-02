@@ -42,8 +42,8 @@
     --mh-c5: #ff9e5c;
     --mh-mint: #3ef2b0;
     --mh-gold: #ffd452;
-    --pg-tint: 0.22;
-    --pg-blur: 14px;
+    --pg-tint: 0.28;
+    --pg-blur: 26px;
     --pg-halo: 1;
   }
 
@@ -141,32 +141,35 @@
     z-index: 2;
   }
 
-  /* TRUE MACOS NSVisualEffectView LIQUID GLASS (CALIBRATED TO CHARLES'S EXACT SWEET SPOT) */
+  /* TRUE MACOS NSVisualEffectView LIQUID GLASS (CALIBRATED TO CHARLES'S REFERENCE SCREENSHOT) */
   .lg-obj {
     position: relative;
     border-radius: 26px;
-    background: rgba(8, 12, 20, var(--obj-tint, 0.22));
-    backdrop-filter: blur(var(--obj-blur, 14px)) saturate(165%);
-    -webkit-backdrop-filter: blur(var(--obj-blur, 14px)) saturate(165%);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(7, 16, 32, var(--obj-tint, 0.28));
+    backdrop-filter: blur(var(--obj-blur, 26px)) saturate(190%) brightness(1.06);
+    -webkit-backdrop-filter: blur(var(--obj-blur, 26px)) saturate(190%) brightness(1.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
     box-shadow:
-      0 22px 52px rgba(0, 0, 0, 0.42),
-      inset 0 0.5px 0 rgba(255, 255, 255, 0.24);
+      0 24px 56px rgba(0, 0, 0, 0.44),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08);
     color: #fff;
     transition: transform 0.32s var(--ease), background 0.25s ease, backdrop-filter 0.25s ease, box-shadow 0.32s ease;
   }
   .lg-obj:hover {
     transform: translateY(-3px);
     box-shadow:
-      0 28px 62px rgba(0, 0, 0, 0.44),
-      inset 0 0.5px 0 rgba(255, 255, 255, 0.30);
+      0 28px 62px rgba(0, 0, 0, 0.46),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.10);
   }
-  /* Subtle inner frosted sub-chips matching real MacHalo desktop widgets */
+  /* Recessed dark crystal sub-chips matching real MacHalo desktop widgets */
   .lg-sub {
-    border-radius: 16px;
-    padding: 12px 14px;
-    background: rgba(255, 255, 255, 0.055);
-    border: 1px solid rgba(255, 255, 255, 0.095);
+    border-radius: 15px;
+    padding: 13px 15px;
+    background: rgba(5, 11, 22, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
   }
   .lg-obj h3, .lg-obj strong, .lg-num, .lg-title {
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
@@ -475,13 +478,10 @@
     gap: 16px;
     padding: 8px 0 12px;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
   }
   .pod-row {
     display: flex;
     width: max-content;
-    will-change: transform;
   }
   .pod-row.ltr-fast { animation: mhBrickLTR 46s linear infinite; }
   .pod-row.rtl-mid  { animation: mhBrickRTL 54s linear infinite; }
@@ -500,9 +500,9 @@
     width: 286px;
     padding: 18px 20px;
     border-radius: 22px;
-    --obj-tint: 0.22;
-    --obj-blur: 14px;
-    border-color: color-mix(in srgb, var(--p-col, var(--mh-c1)) 62%, rgba(255, 255, 255, 0.20));
+    --obj-tint: 0.28;
+    --obj-blur: 26px;
+    border-color: color-mix(in srgb, var(--p-col, var(--mh-c1)) 68%, rgba(255, 255, 255, 0.22));
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -764,10 +764,11 @@
   }
   .pg-widget {
     padding: clamp(22px, 2.6vw, 30px);
-    background: rgba(8, 12, 20, var(--pg-tint));
-    backdrop-filter: blur(var(--pg-blur)) saturate(165%);
-    -webkit-backdrop-filter: blur(var(--pg-blur)) saturate(165%);
-    border-color: color-mix(in srgb, var(--w-accent, var(--mh-c1)) 62%, rgba(255, 255, 255, 0.22));
+    background: rgba(7, 16, 32, var(--pg-tint));
+    backdrop-filter: blur(var(--pg-blur)) saturate(190%) brightness(1.06);
+    -webkit-backdrop-filter: blur(var(--pg-blur)) saturate(190%) brightness(1.06);
+    border-width: 1.5px;
+    border-color: color-mix(in srgb, var(--w-accent, var(--mh-c1)) 68%, rgba(255, 255, 255, 0.24));
   }
   .pg-w-head {
     display: flex;
@@ -1501,19 +1502,19 @@
 
         <div class="pg-slider-wrap">
           <span>Tint</span>
-          <input id="pg-opacity" type="range" min="0" max="94" value="22" aria-label="Glass tint opacity">
-          <strong id="pg-opacity-val">22%</strong>
+          <input id="pg-opacity" type="range" min="0" max="94" value="28" aria-label="Glass tint opacity">
+          <strong id="pg-opacity-val">28%</strong>
         </div>
 
         <div class="pg-slider-wrap">
           <span>Blur</span>
-          <input id="pg-blur" type="range" min="0" max="40" value="14" aria-label="Optical backdrop blur">
-          <strong id="pg-blur-val">14px</strong>
+          <input id="pg-blur" type="range" min="0" max="44" value="26" aria-label="Optical backdrop blur">
+          <strong id="pg-blur-val">26px</strong>
         </div>
       </div>
 
       <!-- 4 Frameless Macro Glass Widgets Floating Directly Over Raw Texture -->
-      <div class="pg-macro-widgets mh-fade">
+      <div class="pg-macro-widgets">
         <div class="lg-obj mh-prism pg-widget" style="--w-accent:var(--mh-c1)">
           <div class="pg-w-head">
             <span>System Halo</span>
@@ -2111,8 +2112,8 @@
   const blurVal = document.getElementById("pg-blur-val");
 
   const presets = {
-    glass:  { tint: 22, blur: 14, halo: 1.0 },
-    smoked: { tint: 48, blur: 22, halo: 0.9 },
+    glass:  { tint: 28, blur: 26, halo: 1.0 },
+    smoked: { tint: 52, blur: 32, halo: 0.9 },
     oled:   { tint: 94, blur: 0,  halo: 1.08 },
   };
   const palettes = {
