@@ -120,14 +120,14 @@ export const apps = [
     accent2: "#b44dff",
     icon: "icons/machalo.png",
     platforms: ["Mac"],
-    tagline: "Liquid Glass design. Private on-device AI.",
+    tagline: "Liquid Glass design. Private AI. One $5.99 all-rounder.",
     headline: "Your Mac, in Liquid Glass.\nWith private AI built in.",
-    kicker: "Design & AI · Built for Apple Silicon",
+    kicker: "Design · Private AI · All-in-One Utility",
     storyLabel: "Inside",
     intro:
-      "Forget grey 2018 system monitors. MacHalo brings crystal-clear 0%-tint Liquid Glass, 9 snap-to-grid desktop widgets, a native Dynamic Island HUD, and a private on-device AI advisor to Apple Silicon Macs — free to start, or $5.99 once for life.",
+      "Replace a stack of pricey Mac subscriptions with one native Apple Silicon app. True 0%-tint Liquid Glass, 9 desktop widgets, a Dynamic Island HUD, private on-device AI, disk & app uninstaller, and firewall — free forever, or $5.99 once for life.",
     statement:
-      "Most Mac utilities look like spreadsheets and leave you decoding cryptic numbers alone. MacHalo pairs true Liquid Glass craft with private local AI that actually explains what your Mac is doing.",
+      "Why pay $40 a year for a cleaner, $15 for a menu bar monitor, $15 for widgets, and another fee for a notch HUD — when one native Liquid Glass & AI app does it all for $5.99 once?",
     hero: { type: "image", src: "media/machalo-hero.jpg", poster: "media/machalo-hero.jpg" },
     tileImage: "media/machalo-tile.png",
     features: [
