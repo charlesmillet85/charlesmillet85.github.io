@@ -120,8 +120,8 @@ export const apps = [
     accent2: "#b44dff",
     icon: "icons/machalo.png",
     platforms: ["Mac"],
-    tagline: "The inside of your Mac, decoded.",
-    headline: "The inside of your Mac,\ndecoded.",
+    tagline: "The inside of your Mac. Decoded.",
+    headline: "The inside of your Mac.\nDecoded.",
     kicker: "Liquid Glass Cockpit · Your Own AI · Apple Silicon",
     storyLabel: "Inside",
     intro:
@@ -131,7 +131,7 @@ export const apps = [
     seo: {
       title: "MacHalo — Apple Silicon Mac Monitor, Liquid Glass Widgets & AI Cockpit",
       description:
-        "The inside of your Mac, decoded. Real-time Apple Silicon CPU, GPU, RAM, SSD & USB-PD telemetry, 9 transparent Liquid Glass desktop widgets, Clean App Uninstaller, Firewall, and AI Crash Decoder using your own AI (ChatGPT, Claude, Gemini, or Ollama). Free, or $5.99 one-time.",
+        "The inside of your Mac. Decoded. Real-time Apple Silicon CPU, GPU, RAM, SSD & USB-PD telemetry, 9 transparent Liquid Glass desktop widgets, Clean App Uninstaller, Firewall, and AI Crash Decoder using your own AI (ChatGPT, Claude, Gemini, or Ollama). Free, or $5.99 one-time.",
       keywords:
         "MacHalo, Mac system monitor, Apple Silicon monitor, macOS Liquid Glass widgets, Mac desktop widgets, Mac menu bar stats, CPU GPU RAM monitor Mac, Mac AI diagnostics, Ollama VRAM Mac, Mac crash report decoder, Mac app uninstaller, APFS disk analyzer, macOS firewall, M1 M2 M3 M4 M5 telemetry, one-time purchase Mac utility",
       applicationCategory: "UtilitiesApplication",
