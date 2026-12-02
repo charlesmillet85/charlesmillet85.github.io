@@ -229,6 +229,7 @@ export const apps = [
 
   {
     slug: "pilot",
+    customPage: true,
     name: "Pilot",
     fullName: "Pilot: Remote for Antigravity",
     status: "soon",
@@ -237,64 +238,71 @@ export const apps = [
     accent2: "#7c6bff",
     icon: "icons/pilot.png",
     platforms: ["iPhone", "iPad", "Mac"],
-    tagline: "Steer Antigravity from your pocket.",
-    headline: "Your AI coding agent.\nRight in your pocket.",
-    kicker: "Zero-Server 5G · Private iCloud · Liquid Glass",
+    tagline: "Remote control for Google Antigravity on iPhone & iPad.",
+    headline: "Control Google Antigravity.\nFrom your iPhone.",
+    kicker: "Remote Control for Google Antigravity · Zero Servers · $4.99 Once",
     intro:
-      "A native iPhone & iPad companion paired with the free Pilot Bridge Mac menu bar app to control Google Antigravity away from your desk — over local Wi-Fi, Private iCloud (5G, zero VPN), or Tailscale. Zero third-party servers, zero monthly subscription.",
+      "Pilot is a native iPhone & iPad remote control for Google Antigravity. Approve tool calls from your Lock Screen, inspect Git diffs, circle UI bugs with PencilKit, and steer local Mac or cloud Antigravity sessions over Wi-Fi, Private iCloud (5G, zero VPN), or Tailscale — with zero third-party servers and zero monthly subscription.",
     statement:
-      "Approve tool calls from your Lock Screen Live Activity, inspect Git diffs, circle UI bugs with PencilKit, and keep your Mac awake until the job ships — for $4.99 once.",
+      "A true native remote pilot for Google Antigravity: 1-tap approvals, Live Activities, Git Diff, Mac file viewer, and automatic Keep Mac Awake — free to try, or $4.99 once.",
     seo: {
-      title: "Pilot: Remote for Antigravity — Zero-Server iOS & Mac Companion",
+      title: "Pilot — Remote Control for Google Antigravity on iPhone, iPad & Mac",
       description:
-        "Steer local and cloud Google Antigravity coding agents from iPhone and iPad over local Wi-Fi, Private iCloud (5G without VPN), or Tailscale. Lock Screen Live Activities, Git Diff, PencilKit markup, and Keep Mac Awake. Free download, or $4.99 one-time.",
+        "Control Google Antigravity remotely from iPhone and iPad. Approve commands from Lock Screen Live Activities, review Git diffs, mark up screenshots with PencilKit, and connect over Wi-Fi, Private iCloud 5G (no VPN, zero third-party servers), or Tailscale. Free download, or $4.99 one-time.",
       keywords:
-        "Pilot Remote for Antigravity, Antigravity iOS app, remote AI coding agent, Private CloudKit 5G, Lock Screen Live Activities, mobile Git diff, PencilKit bug markup, Mac menu bar bridge, zero subscription developer tool",
+        "Pilot Remote for Antigravity, Google Antigravity remote control iOS, Google Antigravity iPhone app, control Google Antigravity from phone, Antigravity remote approvals Dynamic Island, Antigravity mobile client no subscription, agy ACP iOS remote, Private CloudKit 5G remote coding, Antigravity Mac menu bar bridge",
       applicationCategory: "DeveloperApplication",
-      operatingSystem: "iOS 17.0 or later · macOS 14.0 or later",
+      operatingSystem: "iOS 17.0 or later · iPadOS 17.0 or later · macOS 14.0 or later",
       price: "4.99",
       currency: "USD",
     },
-    hero: { type: "image", src: "media/pilot-lockscreen.jpg", poster: "media/pilot-lockscreen.jpg" },
-    tileImage: "media/pilot-lockscreen.jpg",
+    hero: { type: "image", src: "media/pilot-hero.jpg", poster: "media/pilot-hero.jpg" },
+    tileImage: "media/pilot-tile.png",
     features: [
       {
-        title: "Wi-Fi + Private iCloud 5G (Zero Servers)",
-        text: "Direct zero-latency Bonjour WebSocket at home, automatic failover to your own Private CloudKit database on 5G (no VPN or relay server needed), plus optional Tailscale support.",
+        title: "Real-Time Desktop & Cloud Antigravity Sync",
+        text: "Steer your active Google Antigravity Desktop conversations (via the official Sidecar), local agy ACP agents, and Antigravity Cloud agents from one unified All · Mac · Cloud inbox.",
       },
       {
-        title: "Lock Screen Live Activities & 1-Tap Approvals",
-        text: "Follow active agent turns on your Lock Screen and Dynamic Island, approve or deny commands with 4 safety autonomy levels, and stay protected against destructive commands.",
+        title: "1-Tap Approvals & Lock Screen Live Activities",
+        text: "Allow, Always Allow, or Deny tool calls with 4 safety autonomy levels right from your Lock Screen, Dynamic Island, or Time-Sensitive alerts — with automatic protection against destructive commands.",
       },
       {
-        title: "Native Git Diff, Mac File Viewer & PencilKit",
-        text: "Inspect line-by-line diffs (side-by-side on iPad / iPhone Duo), revert files or commit & push, tap any file link in chat to view Mac code/Markdown/images, and circle UI bugs on screenshots with your finger.",
+        title: "Native Git Diff, PencilKit Markup & Mac File Viewer",
+        text: "Inspect line-by-line diffs (side-by-side on iPad & iPhone Duo), revert files or commit & push, circle UI bugs directly on screenshots, and tap any file:// link to preview Mac code, Markdown, or images.",
       },
       {
-        title: "Keep Mac Awake & On-Device Catch Me Up",
-        text: "Pilot Bridge prevents macOS idle sleep automatically while an agent turn is active, syncs live with Antigravity Desktop via the official Sidecar, and summarizes sessions on-device with Apple Intelligence.",
+        title: "Wi-Fi + Private iCloud 5G + Keep Mac Awake",
+        text: "Zero-latency Bonjour on Wi-Fi, automatic failover to your own Private iCloud database on 5G (no VPN, zero third-party servers), optional Tailscale, and automatic IOKit Keep Mac Awake while an agent is working.",
       },
     ],
     gallery: [
-      { src: "media/pilot-lockscreen.jpg", alt: "Live Activity running over 5G+ via Private iCloud on the iPhone Lock Screen" },
-      { src: "media/pilot-settings.jpg", alt: "Liquid Glass MacHalo dock and instant Wi-Fi, Tailscale & Private iCloud controls" },
+      { src: "media/pilot-screen-chats-dark.jpg", alt: "Pilot Chats inbox in Dark Mode with pending Antigravity approval card and All · Mac · Cloud filter" },
+      { src: "media/pilot-screen-chat-dark.jpg", alt: "Live Google Antigravity conversation on iPhone with model, thinking, autonomy pills and inline tool approval" },
+      { src: "media/pilot-screen-diff-dark.jpg", alt: "Native Git Diff viewer on iPhone with syntax-highlighted hunks, file pills, Revert and Commit & Push" },
+      { src: "media/pilot-screen-chats-light.jpg", alt: "Pilot Liquid Glass Light Mode with prismatic contour dock and live approval actions" },
+      { src: "media/pilot-screen-settings-dark.jpg", alt: "Pilot connection settings showing Mac Bridge status, agy ACP engine, Private iCloud 5G, QR pairing and Tailscale" },
     ],
     faq: [
       {
-        q: "Is Pilot a monthly or weekly subscription?",
-        a: "No. Pilot is free to download with a full offline Interactive Demo Mode and local pairing. Pilot Pro is a single one-time lifetime purchase ($4.99 / 4,99 € with Family Sharing) — zero subscriptions, zero hidden relay fees.",
+        q: "What is Pilot: Remote for Antigravity?",
+        a: "Pilot is a native iOS & iPadOS remote control app paired with the free Pilot Bridge macOS menu bar app that lets you monitor, steer, and approve your Google Antigravity coding agents away from your desk — over Wi-Fi, Private iCloud 5G, or Tailscale.",
       },
       {
         q: "How does 5G remote control work without a third-party server or VPN?",
-        a: "Pilot uses Apple's Private CloudKit database tied exclusively to your own Apple Account. Your Mac publishes snapshots and receives commands solely inside your private iCloud container — no developer server ever sees your code, prompts, or credentials.",
+        a: "Pilot syncs through Apple's Private CloudKit database tied exclusively to your own Apple Account. Your Mac publishes conversation snapshots and receives your commands solely inside your private iCloud container — no developer relay server ever sees your source code, prompts, or credentials.",
+      },
+      {
+        q: "How is Pilot different from Google Antigravity's built-in /remote-control web app?",
+        a: "Google's built-in remote view runs in a browser tab with no Lock Screen Live Activities, no Dynamic Island approval controls, no native Git diff & file revert, no PencilKit screenshot bug markup, and no Mac sleep protection. Pilot is a native SwiftUI app with automatic Wi-Fi → 5G Private iCloud failover and IOKit Keep Mac Awake.",
+      },
+      {
+        q: "Is Pilot a monthly subscription?",
+        a: "No. Pilot is free to download with a full offline Interactive Demo Mode and local pairing. Pilot Pro is a single one-time lifetime purchase ($4.99 / 4,99 € with Family Sharing) — zero subscriptions and zero relay fees.",
       },
       {
         q: "What happens if my Mac goes to sleep while an agent is working?",
-        a: "Pilot Bridge includes an automatic Keep Mac Awake toggle (IOKit PreventUserIdleSystemSleep) that keeps your Mac awake only while an agent turn or approval is active, then releases it automatically.",
-      },
-      {
-        q: "Does Pilot work with my open Antigravity Desktop conversations?",
-        a: "Yes. Pilot Bridge automatically configures the official Antigravity Sidecar so your active Antigravity Desktop chats mirror two-way in real time on your iPhone and iPad.",
+        a: "Pilot Bridge includes an automatic Keep Mac Awake mode (macOS IOKit PreventUserIdleSystemSleep) that keeps your Mac awake only while an Antigravity turn or pending approval is active, then releases it automatically once the task finishes.",
       },
       {
         q: "Is Pilot affiliated with Google?",

@@ -488,10 +488,13 @@ const sitemapUrls = [
   `${site.url}apps/machalo/support.html`,
   `${site.url}apps/machalo/privacy.html`,
   `${site.url}apps/machalo/terms.html`,
+  `${site.url}apps/pilot/support.html`,
+  `${site.url}apps/pilot/privacy.html`,
+  `${site.url}apps/pilot/terms.html`,
 ];
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
-  .map((u, i) => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod><priority>${i === 0 ? "1.0" : u.includes("/machalo/") ? "0.9" : "0.8"}</priority></url>`)
+  .map((u, i) => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod><priority>${i === 0 ? "1.0" : (u.includes("/machalo/") || u.includes("/pilot/")) ? "0.9" : "0.8"}</priority></url>`)
   .join("\n")}\n</urlset>\n`;
 writeFileSync("sitemap.xml", sitemap);
 writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site.url}sitemap.xml\n`);
