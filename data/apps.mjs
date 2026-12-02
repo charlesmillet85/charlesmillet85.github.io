@@ -120,14 +120,14 @@ export const apps = [
     accent2: "#b44dff",
     icon: "icons/machalo.png",
     platforms: ["Mac"],
-    tagline: "The inside of your Mac — in Liquid Glass, with private AI.",
-    headline: "The inside of your Mac,\nin Liquid Glass.",
-    kicker: "Design · Private AI · All-in-One Utility",
+    tagline: "The inside of your Mac, decoded.",
+    headline: "The inside of your Mac,\ndecoded.",
+    kicker: "Liquid Glass · AI · Apple Silicon",
     storyLabel: "Inside",
     intro:
-      "See the inside of your Mac at a glance — and replace a stack of pricey subscriptions with one native Apple Silicon app. True 0%-tint Liquid Glass, 9 desktop widgets, a Dynamic Island HUD, private on-device AI, disk & app uninstaller, and firewall — free forever, or $5.99 once for life.",
+      "Designed in Liquid Glass and ready for your own AI — connect ChatGPT, Claude, Gemini, or local Ollama. Monitor, clean, protect, and understand your Apple Silicon Mac in one native app, replacing pricey subscriptions. Free forever, or $5.99 once.",
     statement:
-      "Why pay $40 a year for a cleaner, $15 for a menu bar monitor, $15 for widgets, and another fee for a notch HUD — when one native Liquid Glass & AI app does it all for $5.99 once?",
+      "Why juggle $40/year cleaners, grey system monitors, and cryptic crash logs — when one Liquid Glass app connects your AI to decode the inside of your Mac for $5.99 once?",
     hero: { type: "image", src: "media/machalo-hero.jpg", poster: "media/machalo-hero.jpg" },
     tileImage: "media/machalo-tile.png",
     features: [
@@ -137,9 +137,9 @@ export const apps = [
         text: "Melt your menu bar into your wallpaper with real translucent frosted glass — or flip to Smoked Glass or Pure OLED in one click, with synchronized color themes and luminous halos everywhere.",
       },
       {
-        title: "Private On-Device AI & Voice",
+        title: "Bring Your Own AI & Voice",
         img: "media/machalo-feat-studio.png",
-        text: "Ask your Mac anything with on-device Voice Dictation and local Ollama or LM Studio (100% offline), decode crash reports in 1 click, or plug in your own ChatGPT, Claude or Gemini key — zero proxy, zero tracking.",
+        text: "Plug in your own ChatGPT, Claude, Gemini, OpenRouter account/key, or local Ollama / LM Studio — ask your Mac anything by voice or text, run a 1-click Health Check, and decode crash logs in plain English.",
       },
       {
         title: "9 Live Liquid Glass Desktop Widgets",
@@ -160,9 +160,9 @@ export const apps = [
         image: "media/machalo-story-glass.png",
       },
       {
-        kicker: "AI · Ask Your Mac Anything",
+        kicker: "AI · The Inside, Decoded",
         title: "Your Mac, explained in plain English.",
-        text: "Run a 1-click Mac Health Check, speak with on-device Voice Dictation, spot apps blocking sleep, and decode cryptic .ips crash logs using private local Ollama / LM Studio or your own cloud API key.",
+        text: "Run a 1-click Mac Health Check, speak with Voice Dictation, spot apps blocking sleep, and decode cryptic .ips crash logs using ChatGPT, Claude, Gemini, or local Ollama / LM Studio.",
         image: "media/machalo-story-studio.png",
       },
       {
