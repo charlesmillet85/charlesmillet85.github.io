@@ -321,7 +321,7 @@ export const apps = [
 
   {
     slug: "folio-player-plus",
-    seo: { title: "Folio Player Plus | Plex, Jellyfin & Emby for iPhone", description: "Play videos from Plex, Jellyfin, Emby and your own files. Folio Player Plus supports offline viewing and adapts to the iPhone Duo display." },
+    seo: { title: "Folio Player Plus | Plex, Jellyfin & Emby for iPhone", description: "Bring Plex, Jellyfin, Emby and your own files together in one video library. Browse on iPhone Duo and download videos for offline viewing." },
     name: "Folio Player Plus",
     status: "live",
     storeUrl: "https://apps.apple.com/app/folio-player-plus/id6828555639",
@@ -330,15 +330,15 @@ export const apps = [
     accent2: "#3a3a40",
     icon: "icons/folio.webp",
     platforms: ["iPhone", "iPad"],
-    tagline: "Stream Plex, Jellyfin and Emby, or download your videos for offline viewing.",
-    headline: "Your films.\nBoth screens.",
+    tagline: "Your whole video library in your pocket. Plex, Jellyfin, Emby and your own files in one place.",
+    headline: "Your whole library.\nIn your pocket.",
     intro:
-      "The video player made for iPhone Duo. Open it and the film sits on one half while your library fills the other. Stand it up like a small laptop, and the picture rises to the top.",
+      "Bring your Plex, Jellyfin and Emby libraries together with your local files and network shares. Browse your collection on the folded iPhone Duo, and download videos to watch offline.",
     statement:
       "MKV, MP4 and MOV. HDR10, HLG and Dolby Vision. Your own files and servers, in one simple player, with no subscription.",
     hero: { type: "video", src: "media/folio-film.mp4", poster: "media/folio-film.webp", muted: true },
     features: [
-      { title: "Made for iPhone Duo", text: "Folded or open, the app follows the screen. In laptop pose, picture on top and controls below." },
+      { title: "Made for iPhone Duo", text: "Browse your library on the cover display. Unfold for a larger view of your collection, or use laptop mode with the video above and playback controls below." },
       { title: "Plays almost everything", text: "HEVC and H.264 up to 4K, HDR10, HLG and Dolby Vision. DTS and TrueHD sound converted on the fly." },
       { title: "Every source", text: "Local files, Plex, Jellyfin, Emby, SMB, WebDAV, SFTP and more, with offline downloads for the road." },
       { title: "Subtitles, your way", text: "SRT, ASS, WebVTT, PGS and VobSub, or fetched in your language. AirPlay to your TV, subtitles included." },
