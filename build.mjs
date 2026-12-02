@@ -117,16 +117,18 @@ const layersMarkup = (root, a, tilt = true) =>
   `<div class="layers"${tilt ? ' data-tilt="18"' : ""}>${a.hero.layers.map((l) => `<img src="${root}assets/${l}" alt="" loading="lazy">`).join("")}</div>`;
 
 /* ---------- home page ---------- */
-const spots = [
-  { x: 0, y: -34, r: 0, z: 7 },
-  { x: -140, y: 4, r: -14, z: 6 },
-  { x: 140, y: 4, r: 12, z: 6 },
-  { x: -262, y: 64, r: -22, z: 5 },
-  { x: 262, y: 64, r: 20, z: 5 },
-  { x: -76, y: 116, r: -6, z: 4 },
-  { x: 76, y: 116, r: 8, z: 4 },
-  { x: 0, y: -150, r: 4, z: 3 },
-];
+const spots = {
+  "home-glass": { x: 0, y: -34, r: 0, z: 7 },
+  "hello-duo": { x: -140, y: 4, r: -14, z: 6 },
+  "spatial-posts": { x: 140, y: 4, r: 12, z: 6 },
+  "social-spatial-3d": { x: -262, y: 64, r: -22, z: 5 },
+  "machalo": { x: 262, y: 64, r: 20, z: 5 },
+  "pilot": { x: -76, y: 116, r: -6, z: 4 },
+  "folio-player-plus": { x: 76, y: 116, r: 8, z: 4 },
+  "relief-player": { x: 0, y: -150, r: 4, z: 3 },
+  "phone-remote": { x: -151, y: -108, r: -9, z: 2 },
+  "unfold-rush": { x: 151, y: -108, r: 9, z: 1 },
+};
 
 const tileMedia = {
   "home-glass": (root) => `<img src="${root}assets/media/home-ecosystem.webp" alt="Home Glass on iPhone, iPad, Mac and Apple Vision Pro" loading="lazy">`,
@@ -166,9 +168,9 @@ ${gnav(root, null, false)}
       </h1>
       <p class="lead fade-up">Independent apps for iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Designed and built by ${esc(site.name)}.</p>
     </div>
-    <div class="constellation" data-scrub="constellation" aria-label="Featured apps">
-      ${apps.slice(0, spots.length).map((a, i) => {
-        const s = spots[i];
+    <div class="constellation" data-scrub="constellation" aria-label="All apps">
+      ${apps.map((a) => {
+        const s = spots[a.slug];
         return `<a href="apps/${a.slug}/" style="--x:${s.x};--y:${s.y};--r:${s.r};--z:${s.z}" aria-label="${esc(a.name)}"><img src="assets/${a.icon}" alt=""></a>`;
       }).join("\n      ")}
     </div>
