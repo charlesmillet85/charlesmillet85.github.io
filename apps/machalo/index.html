@@ -42,7 +42,7 @@
     --mh-c5: #ff9e5c;
     --mh-mint: #3ef2b0;
     --mh-gold: #ffd452;
-    --pg-tint: 0.04;
+    --pg-tint: 0.22;
     --pg-blur: 14px;
     --pg-halo: 1;
   }
@@ -110,6 +110,9 @@
     overflow: hidden;
     transition: background-image 0.55s ease;
   }
+  .tex-band.sand    { background-image: url("../../assets/media/machalo-tex-sand.jpg"); }
+  .tex-band.emerald { background-image: url("../../assets/media/machalo-tex-emerald.jpg"); }
+  .tex-band.basalt  { background-image: url("../../assets/media/machalo-tex-basalt.jpg"); }
   .tex-band.ochre   { background-image: url("../../assets/media/machalo-tex-ochre.jpg"); }
   .tex-band.slate   { background-image: url("../../assets/media/machalo-tex-slate.jpg"); }
   .tex-band.plaster { background-image: url("../../assets/media/machalo-tex-plaster.jpg"); }
@@ -139,52 +142,44 @@
     z-index: 2;
   }
 
-  /* TRUE OPTICAL LIQUID GLASS OBJECT (NO WINDOW CHROME!) */
+  /* TRUE MACOS NSVisualEffectView LIQUID GLASS (CALIBRATED TO CHARLES'S EXACT SWEET SPOT) */
   .lg-obj {
     position: relative;
-    border-radius: 30px;
-    background: rgba(10, 12, 18, var(--obj-tint, 0.16));
-    backdrop-filter: blur(var(--obj-blur, 14px)) saturate(165%) contrast(1.04);
-    -webkit-backdrop-filter: blur(var(--obj-blur, 14px)) saturate(165%) contrast(1.04);
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 26px;
+    background: rgba(8, 12, 20, var(--obj-tint, 0.22));
+    backdrop-filter: blur(var(--obj-blur, 14px)) saturate(165%);
+    -webkit-backdrop-filter: blur(var(--obj-blur, 14px)) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow:
-      0 34px 80px rgba(0, 0, 0, 0.42),
-      0 8px 24px rgba(0, 0, 0, 0.22),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.44),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.10);
+      0 22px 52px rgba(0, 0, 0, 0.42),
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.24);
     color: #fff;
-    transition: transform 0.35s var(--ease), background 0.25s ease, backdrop-filter 0.25s ease, box-shadow 0.35s ease;
+    transition: transform 0.32s var(--ease), background 0.25s ease, backdrop-filter 0.25s ease, box-shadow 0.32s ease;
   }
   .lg-obj:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     box-shadow:
-      0 44px 96px rgba(0, 0, 0, 0.50),
-      0 10px 28px rgba(0, 0, 0, 0.26),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+      0 28px 62px rgba(0, 0, 0, 0.44),
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.30);
   }
-  /* Subtle inner frosted sub-chips */
+  /* Subtle inner frosted sub-chips matching real MacHalo desktop widgets */
   .lg-sub {
-    border-radius: 18px;
-    padding: 13px 15px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    border-radius: 16px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.095);
   }
-  /* Stronger text crispness over bright textures */
   .lg-obj h3, .lg-obj strong, .lg-num, .lg-title {
-    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
   }
 
-  /* On bright limestone plaster, keep optical glass crystal-clear with a slightly deeper smoked veil so white glyphs pop effortlessly */
+  /* On bright limestone plaster, keep smooth smoked macOS glass legibility */
   .tex-band.plaster .lg-obj {
-    --obj-tint: 0.34;
-    border-color: rgba(255, 255, 255, 0.42);
+    --obj-tint: 0.46;
+    border-color: rgba(255, 255, 255, 0.28);
     box-shadow:
-      0 32px 72px rgba(48, 38, 26, 0.28),
-      0 8px 22px rgba(48, 38, 26, 0.16),
-      inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+      0 22px 52px rgba(48, 38, 26, 0.24),
+      inset 0 0.5px 0 rgba(255, 255, 255, 0.28);
   }
 
   /* ===================================================================== */
@@ -505,10 +500,10 @@
     flex: 0 0 auto;
     width: 286px;
     padding: 18px 20px;
-    border-radius: 24px;
-    --obj-tint: 0.08;
-    --obj-blur: 11px;
-    border-color: color-mix(in srgb, var(--p-col, var(--mh-c1)) 52%, rgba(255, 255, 255, 0.34));
+    border-radius: 22px;
+    --obj-tint: 0.22;
+    --obj-blur: 14px;
+    border-color: color-mix(in srgb, var(--p-col, var(--mh-c1)) 62%, rgba(255, 255, 255, 0.20));
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -770,10 +765,10 @@
   }
   .pg-widget {
     padding: clamp(22px, 2.6vw, 30px);
-    background: rgba(8, 10, 16, var(--pg-tint));
-    backdrop-filter: blur(var(--pg-blur)) saturate(175%) contrast(1.04);
-    -webkit-backdrop-filter: blur(var(--pg-blur)) saturate(175%) contrast(1.04);
-    border-color: color-mix(in srgb, var(--w-accent, var(--mh-c1)) 55%, rgba(255, 255, 255, 0.32));
+    background: rgba(8, 12, 20, var(--pg-tint));
+    backdrop-filter: blur(var(--pg-blur)) saturate(165%);
+    -webkit-backdrop-filter: blur(var(--pg-blur)) saturate(165%);
+    border-color: color-mix(in srgb, var(--w-accent, var(--mh-c1)) 62%, rgba(255, 255, 255, 0.22));
   }
   .pg-w-head {
     display: flex;
@@ -928,7 +923,7 @@
   }
   .macro-strip {
     padding: 26px;
-    --obj-tint: 0.16;
+    --obj-tint: 0.22;
     --obj-blur: 14px;
     display: flex;
     flex-direction: column;
@@ -961,10 +956,10 @@
   }
   .mw-card {
     padding: 22px 24px;
-    border-radius: 26px;
-    --obj-tint: 0.14;
-    --obj-blur: 13px;
-    border-color: color-mix(in srgb, var(--w-accent, var(--mh-c1)) 52%, rgba(255, 255, 255, 0.34));
+    border-radius: 22px;
+    --obj-tint: 0.22;
+    --obj-blur: 14px;
+    border-color: color-mix(in srgb, var(--w-accent, var(--mh-c1)) 62%, rgba(255, 255, 255, 0.22));
   }
   .mw-card h4 {
     margin: 0;
@@ -1106,7 +1101,7 @@
   </section>
 
   <!-- Full-bleed textured macro canvas — Infinite Brick Wall of 18 Real Cockpit Pods FIRST! -->
-  <section class="tex-band ochre fade-dark hero-macro-band" id="hero-tex-band" aria-label="MacHalo Cockpit Pods Wall">
+  <section class="tex-band slate fade-dark hero-macro-band" id="hero-tex-band" aria-label="MacHalo Cockpit Pods Wall">
     <div class="tex-inner">
 
       <!-- Floating Dynamic Island Live Activity Pill -->
@@ -1431,12 +1426,21 @@
 
       <!-- Hero Surface Texture + All 6 Real Color Themes Live Switcher! -->
       <div class="hero-controls-bar" role="group" aria-label="Switch textured surface and live color theme">
-        <span class="tex-switcher-label">Surface</span>
-        <button class="tex-thumb-btn active" data-hero-tex="ochre">
-          <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-ochre.jpg')"></span>Ochre
-        </button>
-        <button class="tex-thumb-btn" data-hero-tex="slate">
+        <span class="tex-switcher-label">6K Surfaces</span>
+        <button class="tex-thumb-btn active" data-hero-tex="slate">
           <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-slate.jpg')"></span>Slate
+        </button>
+        <button class="tex-thumb-btn" data-hero-tex="sand">
+          <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-sand.jpg')"></span>Sand
+        </button>
+        <button class="tex-thumb-btn" data-hero-tex="emerald">
+          <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-emerald.jpg')"></span>Emerald
+        </button>
+        <button class="tex-thumb-btn" data-hero-tex="basalt">
+          <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-basalt.jpg')"></span>Basalt
+        </button>
+        <button class="tex-thumb-btn" data-hero-tex="ochre">
+          <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-ochre.jpg')"></span>Ochre
         </button>
         <button class="tex-thumb-btn" data-hero-tex="plaster">
           <span class="tex-thumb-dot" style="background-image:url('../../assets/media/machalo-tex-plaster.jpg')"></span>Limestone
@@ -1481,10 +1485,13 @@
         </div>
 
         <div class="pg-group" role="group" aria-label="Surface texture">
-          <span class="pg-label">Texture</span>
-          <button class="pg-pill active" data-wall-btn="slate">Midnight Slate</button>
-          <button class="pg-pill" data-wall-btn="ochre">Ochre Plaster</button>
-          <button class="pg-pill" data-wall-btn="plaster">Warm Limestone</button>
+          <span class="pg-label">Surface</span>
+          <button class="pg-pill active" data-wall-btn="slate">Slate</button>
+          <button class="pg-pill" data-wall-btn="sand">Sand</button>
+          <button class="pg-pill" data-wall-btn="emerald">Emerald</button>
+          <button class="pg-pill" data-wall-btn="basalt">Basalt</button>
+          <button class="pg-pill" data-wall-btn="ochre">Ochre</button>
+          <button class="pg-pill" data-wall-btn="plaster">Limestone</button>
         </div>
 
         <div class="pg-group" role="group" aria-label="6 Color Themes">
@@ -1499,13 +1506,13 @@
 
         <div class="pg-slider-wrap">
           <span>Tint</span>
-          <input id="pg-opacity" type="range" min="0" max="94" value="4" aria-label="Glass tint opacity">
-          <strong id="pg-opacity-val">4%</strong>
+          <input id="pg-opacity" type="range" min="0" max="94" value="22" aria-label="Glass tint opacity">
+          <strong id="pg-opacity-val">22%</strong>
         </div>
 
         <div class="pg-slider-wrap">
           <span>Blur</span>
-          <input id="pg-blur" type="range" min="4" max="32" value="14" aria-label="Optical backdrop blur">
+          <input id="pg-blur" type="range" min="0" max="40" value="14" aria-label="Optical backdrop blur">
           <strong id="pg-blur-val">14px</strong>
         </div>
       </div>
@@ -2109,9 +2116,9 @@
   const blurVal = document.getElementById("pg-blur-val");
 
   const presets = {
-    glass:  { tint: 4,  blur: 12, halo: 1.0 },
-    smoked: { tint: 42, blur: 20, halo: 0.9 },
-    oled:   { tint: 92, blur: 0,  halo: 1.08 },
+    glass:  { tint: 22, blur: 14, halo: 1.0 },
+    smoked: { tint: 48, blur: 22, halo: 0.9 },
+    oled:   { tint: 94, blur: 0,  halo: 1.08 },
   };
   const palettes = {
     spectral: ["#40e0ff", "#7d6bff", "#d952ff", "#ff4da3", "#ff9e5c", "#3df0ad", "#ffd638"],
@@ -2123,7 +2130,7 @@
   };
 
   function setSurface(el, tex) {
-    el.classList.remove("ochre", "slate", "plaster");
+    el.classList.remove("sand", "emerald", "basalt", "ochre", "slate", "plaster");
     el.classList.add(tex);
   }
 
