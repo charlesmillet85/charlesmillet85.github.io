@@ -32,9 +32,9 @@
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "name": "Pilot: Remote for Antigravity",
+      "name": "Pilot Remote for Antigravity",
       "alternateName": "Pilot Remote for Google Antigravity",
-      "description": "A native iPhone and iPad remote control app paired with the free Pilot Bridge Mac menu bar app to steer Google Antigravity coding agents over local Wi-Fi, Private iCloud 5G (zero VPN, zero third-party servers), or Tailscale.",
+      "description": "A native iPhone and iPad remote control app paired with the free Pilot Bridge Mac menu bar app to steer Google Antigravity coding agents over local Wi-Fi and Private iCloud 5G (zero VPN, zero third-party servers).",
       "url": "https://www.charlesmillet.com/apps/pilot/",
       "image": "https://www.charlesmillet.com/assets/media/pilot-hero.jpg",
       "screenshot": [
@@ -53,7 +53,7 @@
         "1-tap tool approvals with 4 safety autonomy levels and destructive command guardrails",
         "Lock Screen Live Activities, Dynamic Island status, and Time-Sensitive notifications",
         "Zero-server 5G remote control via Apple Private CloudKit (no VPN or relay server)",
-        "Zero-latency local Wi-Fi Bonjour WebSocket and optional Tailscale MagicDNS",
+        "Zero-latency local Wi-Fi Bonjour WebSocket with automatic Private iCloud 5G failover",
         "Native syntax-highlighted Git Diff viewer with file revert and commit & push",
         "PencilKit Point & Draw screenshot bug markup",
         "Remote Mac file viewer for source code, Markdown, and images",
@@ -102,7 +102,7 @@
           "@type": "HowToStep",
           "position": 3,
           "name": "Control Antigravity from anywhere",
-          "text": "Stay on local Wi-Fi for instant WebSocket speed at your desk, or step out onto 5G: Pilot automatically fails over to your own Private iCloud database (or Tailscale) so you can approve tool calls, inspect Git diffs, and ship commits away from your Mac."
+          "text": "Stay on local Wi-Fi for instant WebSocket speed at your desk, or step out onto 5G: Pilot automatically fails over to your own Private iCloud database so you can approve tool calls, inspect Git diffs, and ship commits away from your Mac."
         }
       ]
     },
@@ -111,10 +111,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is Pilot: Remote for Antigravity?",
+          "name": "What is Pilot Remote for Antigravity?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pilot is a native iPhone and iPad remote control app paired with the free Pilot Bridge macOS menu bar app that lets you monitor, steer, and approve your Google Antigravity coding agents away from your desk — over Wi-Fi, Private iCloud 5G, or Tailscale."
+            "text": "Pilot is a native iPhone and iPad remote control app paired with the free Pilot Bridge macOS menu bar app that lets you monitor, steer, and approve your Google Antigravity coding agents away from your desk — over local Wi-Fi and Private iCloud 5G with zero VPN."
           }
         },
         {
@@ -154,7 +154,7 @@
           "name": "Is Pilot affiliated with Google?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Pilot: Remote for Antigravity is an independent third-party companion app built by Charles Millet and is not affiliated with, endorsed by, or sponsored by Google LLC."
+            "text": "No. Pilot Remote for Antigravity is an independent third-party companion app built by Charles Millet and is not affiliated with, endorsed by, or sponsored by Google LLC."
           }
         }
       ]
@@ -1043,7 +1043,7 @@
   <div class="pl-wrap">
     <a class="pl-subnav-brand" href="#top">
       <img src="../../assets/icons/pilot.png" alt="">
-      Pilot: Remote for Antigravity
+      Pilot Remote for Antigravity
     </a>
     <div class="pl-subnav-links">
       <a href="#features">Features</a>
@@ -1064,7 +1064,7 @@
   <section class="pl-hero">
     <div class="pl-wrap">
       <div class="pl-icon-badge">
-        <img src="../../assets/icons/pilot.png" alt="Pilot: Remote for Antigravity app icon">
+        <img src="../../assets/icons/pilot.png" alt="Pilot Remote for Antigravity app icon">
       </div>
       <div class="pl-kicker">
         <span class="pl-live-dot" aria-hidden="true"></span>
@@ -1076,7 +1076,7 @@
       </h1>
       <p class="pl-hero-sub">
         <strong>Pilot</strong> is a native iPhone &amp; iPad remote pilot for <strong>Google Antigravity</strong>.
-        Monitor live Mac Desktop &amp; Cloud sessions, approve tool calls from your Lock Screen, inspect Git diffs, and circle UI bugs — over local Wi-Fi, <strong>Private iCloud 5G (no VPN)</strong>, or Tailscale. Zero third-party servers. Zero subscription.
+        Monitor live Mac Desktop &amp; Cloud sessions, approve tool calls from your Lock Screen, inspect Git diffs, and circle UI bugs — over local Wi-Fi and <strong>Private iCloud 5G (zero VPN)</strong>. Zero third-party servers. Zero subscription.
       </p>
       <div class="pl-hero-ctas">
         <span class="pl-btn-primary" aria-disabled="true">Coming Soon on the App Store</span>
@@ -1249,7 +1249,7 @@
           <div class="pl-step-num">1</div>
           <h3>Install Pilot Bridge on Mac</h3>
           <p>Download the free macOS menu bar app. It auto-detects Google Antigravity (<code>agy</code>), enables the official Antigravity Sidecar in 1 click, and keeps your Mac awake during active turns.</p>
-          <p style="margin-top:14px"><a class="pl-btn-glass" style="padding:9px 16px;font-size:13.5px" href="../../downloads/PilotBridge-1.0.0.dmg" download>Download PilotBridge-1.0.0.dmg (2.2 MB)</a></p>
+          <p style="margin-top:14px"><a class="pl-btn-glass" style="padding:9px 16px;font-size:13.5px" href="../../downloads/PilotBridge-1.0.0.dmg" download>Download PilotBridge-1.0.0.dmg (Free · Notarized)</a></p>
         </div>
         <div class="pl-step">
           <div class="pl-step-num">2</div>
@@ -1259,14 +1259,14 @@
         <div class="pl-step">
           <div class="pl-step-num">3</div>
           <h3>Walk Away — Stay Connected</h3>
-          <p>At your desk, Pilot uses direct Wi-Fi WebSockets. Walk outside onto 5G and Pilot seamlessly switches to your Private iCloud database (or Tailscale) with zero configuration.</p>
+          <p>At your desk, Pilot uses direct Wi-Fi WebSockets. Walk outside onto 5G and Pilot Pro seamlessly switches to your Private iCloud database with zero VPN and zero configuration.</p>
         </div>
       </div>
 
       <!-- Architecture Diagram + Mac Bridge Live Card -->
       <div class="pl-glass pl-arch pl-fade">
         <div>
-          <span class="pl-pill-tag">Automatic 3-Tier Failover</span>
+          <span class="pl-pill-tag">Automatic 2-Tier Failover</span>
           <h3 style="font-size:clamp(24px,2.8vw,32px);font-weight:800;letter-spacing:-0.03em;margin:12px 0 10px">
             Wi-Fi at home. Private iCloud on 5G. Zero relay servers.
           </h3>
@@ -1278,25 +1278,17 @@
               <div class="pl-tier-badge">1</div>
               <div>
                 <strong>Local Wi-Fi (Bonjour WebSocket)</strong>
-                <span>Direct Mac ↔ iPhone LAN link with instant token streaming.</span>
+                <span>Direct Mac ↔ iPhone LAN link with instant token streaming — included free.</span>
               </div>
               <span class="pl-tier-pill">0 ms Relay</span>
             </div>
             <div class="pl-tier">
               <div class="pl-tier-badge">2</div>
               <div>
-                <strong>Private iCloud (5G, No VPN)</strong>
-                <span>End-to-end Private CloudKit sync + free Apple Time-Sensitive approval alerts.</span>
+                <strong>Private iCloud (5G, Zero VPN)</strong>
+                <span>End-to-end Private CloudKit sync + Apple Time-Sensitive approval alerts (Pilot Pro).</span>
               </div>
               <span class="pl-tier-pill">Zero Config</span>
-            </div>
-            <div class="pl-tier">
-              <div class="pl-tier-badge">3</div>
-              <div>
-                <strong>Optional Tailscale Mesh</strong>
-                <span>Direct encrypted MagicDNS tunnel whenever you prefer your own tailnet.</span>
-              </div>
-              <span class="pl-tier-pill">Optional</span>
             </div>
           </div>
         </div>
@@ -1373,10 +1365,10 @@
         </figure>
         <figure class="pl-gal-item">
           <div class="pl-phone">
-            <img src="../../assets/media/pilot-screen-settings-dark.jpg" alt="Pilot Settings showing Mac Bridge status, agy ACP engine, Private iCloud 5G, QR pairing and Tailscale" loading="lazy" width="780" height="1695">
+            <img src="../../assets/media/pilot-screen-settings-dark.jpg" alt="Pilot Settings showing Mac Bridge status, agy ACP engine, Private iCloud 5G, and QR pairing" loading="lazy" width="780" height="1695">
           </div>
           <h4>Zero-Config Pairing</h4>
-          <p>QR code pairing, Bonjour Wi-Fi, Private iCloud 5G, Tailscale, and Look &amp; Feel.</p>
+          <p>QR code pairing, Bonjour Wi-Fi, Private iCloud 5G, and Liquid Glass appearance.</p>
         </figure>
       </div>
     </div>
@@ -1400,7 +1392,7 @@
           <thead>
             <tr>
               <th>Capability</th>
-              <th class="hl">Pilot: Remote for Antigravity</th>
+              <th class="hl">Pilot Remote for Antigravity</th>
               <th>Built-in Web /remote-control</th>
               <th>Cloud Relay Subscriptions</th>
             </tr>
@@ -1459,20 +1451,20 @@
           <p style="margin:0;color:rgba(235,238,250,0.74)">Explore Pilot immediately on iPhone &amp; iPad — even before installing Pilot Bridge on your Mac.</p>
           <ul class="pl-check-list" style="margin-top:8px">
             <li>Full offline Interactive Demo Mode</li>
-            <li>Local Wi-Fi pairing &amp; live Antigravity monitoring</li>
-            <li>Free Pilot Bridge macOS menu bar app</li>
-            <li>Dark &amp; Light Liquid Glass design</li>
+            <li>Local Wi-Fi pairing, live Antigravity monitoring &amp; Lock Screen Live Activities</li>
+            <li>Remote Mac File Viewer &amp; on-device Apple Intelligence Catch Me Up</li>
+            <li>Free Pilot Bridge.app for macOS + Light &amp; Dark Liquid Glass (Spectral)</li>
           </ul>
         </div>
         <div class="pl-price-card pl-prism pl-prism-glow">
           <span class="pl-pill-tag">One-Time Unlock · Family Sharing</span>
           <div class="pl-price-num">$4.99 <small>once (4,99 €)</small></div>
-          <p style="margin:0;color:rgba(235,238,250,0.78)">Unlock every remote, safety, and pro workflow forever across all your iPhones &amp; iPads.</p>
+          <p style="margin:0;color:rgba(235,238,250,0.78)">Unlock every remote and pro workflow forever across all your iPhones &amp; iPads.</p>
           <ul class="pl-check-list" style="margin-top:8px">
-            <li>Private iCloud 5G remote sync + Tailscale</li>
-            <li>Lock Screen Live Activities &amp; Time-Sensitive alerts</li>
-            <li>Native Git Diff, Revert, Commit/Push &amp; PencilKit markup</li>
-            <li>Remote Mac File Viewer, Apple Intelligence Catch Me Up &amp; all 6 Halo palettes</li>
+            <li>Private iCloud 5G remote control (zero VPN, zero servers)</li>
+            <li>Native Git Diff review, per-file Revert &amp; Commit/Push</li>
+            <li>PencilKit screenshot markup (draw with finger or Apple Pencil)</li>
+            <li>All 6 Liquid Glass color palettes (Vibrant, Ocean, Titanium, Pastel, Sunset)</li>
           </ul>
         </div>
       </div>
@@ -1490,8 +1482,8 @@
       </div>
       <div class="faq">
         <details open>
-          <summary>What is Pilot: Remote for Antigravity?</summary>
-          <div class="answer"><p class="muted">Pilot is a native iPhone and iPad remote control app paired with the free Pilot Bridge macOS menu bar app that lets you monitor, steer, and approve your Google Antigravity coding agents away from your desk — over Wi-Fi, Private iCloud 5G, or Tailscale.</p></div>
+          <summary>What is Pilot Remote for Antigravity?</summary>
+          <div class="answer"><p class="muted">Pilot is a native iPhone and iPad remote control app paired with the free Pilot Bridge macOS menu bar app that lets you monitor, steer, and approve your Google Antigravity coding agents away from your desk — over local Wi-Fi and Private iCloud 5G with zero VPN.</p></div>
         </details>
         <details>
           <summary>How does 5G remote control work without a third-party server or VPN?</summary>
@@ -1511,7 +1503,7 @@
         </details>
         <details>
           <summary>Is Pilot affiliated with Google?</summary>
-          <div class="answer"><p class="muted">No. Pilot: Remote for Antigravity is an independent third-party companion app built by Charles Millet and is not affiliated with, endorsed by, or sponsored by Google LLC.</p></div>
+          <div class="answer"><p class="muted">No. Pilot Remote for Antigravity is an independent third-party companion app built by Charles Millet and is not affiliated with, endorsed by, or sponsored by Google LLC.</p></div>
         </details>
       </div>
     </div>
@@ -1520,8 +1512,8 @@
   <!-- CTA & More Apps -->
   <section class="section cta">
     <div class="pl-wrap">
-      <img src="../../assets/icons/pilot.png" alt="Pilot: Remote for Antigravity icon">
-      <h2 class="h2">Pilot: Remote for Antigravity</h2>
+      <img src="../../assets/icons/pilot.png" alt="Pilot Remote for Antigravity icon">
+      <h2 class="h2">Pilot Remote for Antigravity</h2>
       <p class="lead muted" style="margin:0 auto">Control Google Antigravity from your iPhone &amp; iPad. Zero servers. $4.99 once.</p>
       <div class="btns">
         <span class="btn disabled">Coming soon to the App Store</span>
@@ -1551,7 +1543,7 @@
 
 <footer class="footer dark">
   <div class="wrap">
-    <p class="note muted">Pilot: Remote for Antigravity is an independent third-party companion application built by Charles Millet and is not affiliated with, endorsed by, or sponsored by Google LLC. Antigravity and Gemini are trademarks of Google LLC. Requires iOS 17+ / iPadOS 17+ and macOS 14+ with Google Antigravity installed locally.</p>
+    <p class="note muted">Pilot Remote for Antigravity is an independent third-party companion application built by Charles Millet and is not affiliated with, endorsed by, or sponsored by Google LLC. Antigravity and Gemini are trademarks of Google LLC. Requires iOS 17+ / iPadOS 17+ and macOS 14+ with Google Antigravity installed locally.</p>
     <div class="footer-cols">
       <div>
         <h4>Apps</h4>
