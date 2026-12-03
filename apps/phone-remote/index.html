@@ -21,18 +21,18 @@
 <meta name="twitter:title" content="Phone Remote | Use your iPhone from Mac or Apple Vision Pro">
 <meta name="twitter:description" content="Free and open source: your iPhone's live screen in a window on Mac or Apple Vision Pro, usable from there. Plus Phonemote, a Mac app in development.">
 <meta name="twitter:image" content="https://www.charlesmillet.com/assets/og/phone-remote.jpg">
-<meta name="theme-color" content="#e8516f">
+<meta name="theme-color" content="#06060b">
 
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Phone Remote","description":"Free and open source: your iPhone's live screen in a window on Mac or Apple Vision Pro, usable from there. Plus Phonemote, a Mac app in development.","url":"https://www.charlesmillet.com/apps/phone-remote/","image":"https://www.charlesmillet.com/assets/og/phone-remote.jpg","operatingSystem":"iOS, macOS, visionOS","author":{"@type":"Person","name":"Charles Millet","url":"https://www.charlesmillet.com/"},"sameAs":"https://github.com/Whatevernumberyouwant2255/Phone-remote","license":"https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Phone Remote","description":"Free and open source: your iPhone's live screen in a window on Mac or Apple Vision Pro, usable from there. Plus Phonemote, a Mac app in development.","url":"https://www.charlesmillet.com/apps/phone-remote/","image":"https://www.charlesmillet.com/assets/og/phone-remote.jpg","operatingSystem":"iOS, macOS, visionOS","author":{"@type":"Person","name":"Charles Millet","url":"https://www.charlesmillet.com/"},"sameAs":"https://github.com/Whatevernumberyouwant2255/Phone-remote","license":"https://www.apache.org/licenses/LICENSE-2.0"}]</script>
 </head>
-<body class="theme-light" style="--accent:#e8516f;--accent-2:#6b5cff">
+<body class="theme-dark pp" style="--accent:#ff8aa0;--accent-2:#8f83ff;--g1:#ffd0d8;--g2:#e8516f;--g3:#8f83ff">
 
-<header class="gnav">
+<header class="gnav dark">
   <nav class="wrap" aria-label="Main">
     <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>Charles Millet</a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="gnav-list"><span></span><span></span></button>
@@ -54,138 +54,186 @@
   <div class="wrap">
     <a class="lnav-title" href="#overview"><img src="../../assets/icons/remote.webp" alt="">Phone Remote</a>
     <div class="lnav-right">
-      <nav class="lnav-links" aria-label="Phone Remote"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#facts">At a glance</a><a href="#devices">Phonemote, the Mac app in development</a><a href="#gallery">Film</a></nav>
+      <nav class="lnav-links" aria-label="Phone Remote"><a href="#control">Control</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="#phonemote">Phonemote</a><a href="#facts">At a glance</a></nav>
       <a class="btn small" href="https://github.com/Whatevernumberyouwant2255/Phone-remote">GitHub</a>
     </div>
   </div>
 </div>
 <main>
-  
-  <section class="app-hero" id="overview" data-tilt-zone>
-    <div class="wrap">
-      <img class="app-icon" src="../../assets/icons/remote.webp" alt="Phone Remote icon" width="512" height="512" data-tilt="16">
-      <p class="kicker fade-up" style="--d:.1s">Phone Remote</p>
-      <h1 class="display"><span class="hero-line"><span style="--d:0.15s">Your iPhone.</span></span><span class="hero-line"><span style="--d:0.27s">Anywhere you look.</span></span></h1>
-      <p class="lead fade-up" style="--d:.45s">A free, open-source project that shows your iPhone's live screen in a phone-shaped window on Apple Vision Pro or Mac, and lets you use it from there.</p>
-      <div class="btns fade-up" style="--d:.55s">
-        <a class="btn " href="https://github.com/Whatevernumberyouwant2255/Phone-remote"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0Z"/></svg> View on GitHub</a>
-        <button class="link no-arrow" style="background:none;border:0;cursor:pointer" data-film="../../assets/media/remote-film.mp4">Watch the overview ▸</button>
+  <section class="pp-hero" id="overview">
+    
+    <div class="pp-wrap">
+      <img class="pp-icon" src="../../assets/icons/remote.webp" alt="Phone Remote icon" width="512" height="512">
+      <p class="pp-badge">Free and open source · Apache-2.0</p>
+      <h1 class="pp-display"><span>Your iPhone.</span><span class="pp-grad">Anywhere you look.</span></h1>
+      <p class="pp-intro">A free, open-source project that shows your iPhone's live screen in a phone-shaped window on Apple Vision Pro or Mac, and lets you use it from there.</p>
+      <div class="pp-ctas">
+        <a class="pp-btn " href="https://github.com/Whatevernumberyouwant2255/Phone-remote"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0Z"/></svg> View on GitHub</a>
+        <a class="pp-btn glass" href="#facts">Free · No payments, no donations</a>
+        <button class="pp-btn glass" data-film="../../assets/media/remote-film.mp4">Watch the overview</button>
       </div>
-      <ul class="platform-list muted fade-up" style="--d:.6s"><li>iPhone</li><li>Mac</li><li>Apple Vision Pro</li></ul>
+      <ul class="pp-specs"><li>iPhone</li><li>Mac</li><li>Apple Vision Pro</li><li>Local Wi-Fi only</li><li>GitHub only</li></ul>
     </div>
-    <div class="expand" data-scrub="expand">
-      <div class="expand-inner contain">
-          <video data-loop muted playsinline loop preload="metadata" poster="../../assets/media/remote-loop.webp" aria-label="Phone Remote preview"><source src="../../assets/media/remote-loop.mp4" type="video/mp4"></video>
-          <button class="media-toggle" aria-label="Pause video"></button>
+    
+  </section>
+
+  <section class="pp-band pp-heroband field" style="--f1:#8c2740;--f2:#3a318f" aria-label="Phone Remote at a glance">
+    <div class="pp-wrap">
+      <ul class="pp-glass pp-stat"><li>No server</li><li>No account</li><li>No internet</li></ul>
+      <div class="stage" style="--ar:1.86;--mar:1.78">
+          <div class="it dv-plain" style="--x:4;--y:2;--w:92;--mx:0;--my:2;--mw:100"><img src="../../assets/media/remote-loop.webp" alt="Screen mirroring in the Phone Remote project" width="1800" height="1012"></div>
+          
+          
         </div>
     </div>
+    
   </section>
 
-  
-
-  
-  <section class="section">
-    <div class="wrap">
-      <p class="statement">No server, no account, no internet. Your devices find each other on your Wi-Fi and connect directly, encrypted with a pairing code.</p>
-    </div>
-  </section>
-
-  
-
-  <section class="section" id="features">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">Features</p>
-        <h2 class="h2">Your iPhone, in a window on Vision Pro or Mac.</h2>
-      </div>
-      <div class="features">
+  <section class="pp-band field" id="control" style="--f1:#5e1a2c;--f2:#2a2468">
+    <div class="pp-wrap">
+      <div class="pp-head center">
+        <p class="pp-kicker">Use it from where you are</p>
+        <h2 class="pp-h2"><span>Look and pinch.</span><span>Or click, scroll and type.</span></h2>
+        <p class="pp-lead">On Apple Vision Pro a Home button sits under the phone. On Mac, type or paste from your keyboard.</p>
         
-        <article class="feature reveal" style="--d:0s">
-          <span class="num">01</span>
-          
-          <h3 class="h3">Look and pinch</h3>
-          <p class="muted">On Apple Vision Pro, look and pinch to tap, pinch and drag to swipe. A Home button sits under the phone.</p>
+      </div>
+      
+      <div class="pp-tiles">
+        <article class="pp-glass pp-tile">
+          <p class="pp-tile-label">Vision Pro</p>
+          <p class="pp-tile-value">Look and pinch</p>
+          <p class="pp-tile-sub">To tap.</p>
         </article>
-        <article class="feature reveal" style="--d:0.1s">
-          <span class="num">02</span>
-          
-          <h3 class="h3">Click, scroll and type</h3>
-          <p class="muted">On Mac, click to tap, scroll to swipe, hold to long-press, and type or paste from your keyboard. ⌘1 goes Home.</p>
+        <article class="pp-glass pp-tile">
+          <p class="pp-tile-label">Vision Pro</p>
+          <p class="pp-tile-value">Pinch and drag</p>
+          <p class="pp-tile-sub">To swipe.</p>
         </article>
-        <article class="feature reveal" style="--d:0s">
-          <span class="num">03</span>
-          
-          <h3 class="h3">Private by design</h3>
-          <p class="muted">Local Wi-Fi only, with TLS and a key derived from an 8-character pairing code. Nothing is collected.</p>
+        <article class="pp-glass pp-tile">
+          <p class="pp-tile-label">Mac</p>
+          <p class="pp-tile-value">Click</p>
+          <p class="pp-tile-sub">To tap. Hold to long-press.</p>
         </article>
-        <article class="feature reveal" style="--d:0.1s">
-          <span class="num">04</span>
-          
-          <h3 class="h3">One script, or ready-made files</h3>
-          <p class="muted">Install everything from Xcode with a single script, or sideload the ready-made builds from the repository.</p>
+        <article class="pp-glass pp-tile">
+          <p class="pp-tile-label">Mac</p>
+          <p class="pp-tile-value">Scroll</p>
+          <p class="pp-tile-sub">To swipe.</p>
+        </article>
+        <article class="pp-glass pp-tile">
+          <p class="pp-tile-label">Mac</p>
+          <p class="pp-tile-value">⌘1</p>
+          <p class="pp-tile-sub">Goes Home.</p>
         </article>
       </div>
-    </div>
-  </section>
-
-  
-  <section class="section tight" id="facts">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">At a glance</p>
-        <h2 class="h2">An open-source way to use your iPhone from Mac or Apple Vision Pro.</h2>
-      </div>
-      <dl class="facts reveal">
-        <div><dt>Price</dt><dd>Free. No payments, no donations.</dd></div><div><dt>Licence</dt><dd>Apache-2.0, source on GitHub</dd></div><div><dt>Devices</dt><dd>iPhone, with Apple Vision Pro or Mac</dd></div><div><dt>Connection</dt><dd>Direct, over your own Wi-Fi, encrypted with a pairing code</dd></div><div><dt>Mirroring</dt><dd>You confirm Start Broadcast on the iPhone each time</dd></div><div><dt>Control</dt><dd>Optional. Needs a Mac with Xcode and Developer Mode on the iPhone</dd></div><div><dt>Availability</dt><dd>GitHub only. Control relies on Apple's developer testing tools, which the App Store does not allow</dd></div>
-      </dl>
-      <div class="btns" style="justify-content:center;margin-top:32px"><a class="btn " href="https://github.com/Whatevernumberyouwant2255/Phone-remote"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0Z"/></svg> View on GitHub</a></div>
-    </div>
-  </section>
-
-  
-  <section class="section" id="devices" aria-label="Phonemote, the Mac app in development">
-    <div class="wrap section-head"><h2 class="h2">Phonemote, the Mac app in development</h2></div>
-    <div class="wrap story">
-      <div class="story-steps">
-
-        <div class="story-step active">
-          <h3 class="h2">Your iPhone on your Mac, with nothing installed on the phone</h3>
-          <p class="lead muted">Phonemote shows the iPhone in a window shaped like the phone. Touch it on a touch-enabled Mac display, or use a mouse, a trackpad and the keyboard. It talks to the iPhone through Apple's developer services, so the iPhone needs Developer Mode.</p>
-          <img class="story-inline" src="../../assets/media/remote-loop.webp" alt="Screen mirroring in the original Phone Remote project" width="1800" height="1012" loading="lazy">
-        </div>
-        <div class="story-step">
-          <h3 class="h2">Built around iPhone Duo</h3>
-          <p class="lead muted">The window follows the Duo as it unfolds and rotates. Current builds work over a USB-C cable and over local Wi-Fi, play the iPhone's sound on the Mac, and can unlock the iPhone with the Mac's Touch ID.</p>
-          <img class="story-inline" src="../../assets/media/remote-film.webp" alt="Phone Remote on Apple Vision Pro and Mac" width="1600" height="900" loading="lazy">
-        </div>
-      </div>
-      <div class="story-media" aria-hidden="true">
-        <img src="../../assets/media/remote-loop.webp" alt="" width="1800" height="1012" loading="lazy" class="active"><img src="../../assets/media/remote-film.webp" alt="" width="1600" height="900" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  
-  <section class="section" id="gallery">
-    
-    <div class="wrap reveal scale">
-      <button class="film-card" data-film="../../assets/media/remote-film.mp4" aria-label="Watch the overview">
-        <img src="../../assets/media/remote-film.webp" alt="Phone Remote film poster" width="1600" height="900" loading="lazy">
-        <span class="film-play"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="currentColor"/><path d="M13 10.5v11l9-5.5-9-5.5Z" fill="#fff"/></svg>Watch the overview</span>
-      </button>
     </div>
     
+  </section>
+
+  <section class="pp-band light" id="privacy">
+    <div class="pp-wrap">
+      <div class="pp-head center">
+        <p class="pp-kicker">Private by design</p>
+        <h2 class="pp-h2"><span>Your devices find each other.</span><span>Nothing else is involved.</span></h2>
+        <p class="pp-lead">They connect directly over your own Wi-Fi, encrypted with a pairing code. You confirm Start Broadcast on the iPhone each time.</p>
+        
+      </div>
+      
+      <div class="pp-tiles">
+        <article class="pp-glass pp-tile">
+          <p class="pp-tile-label">Network</p>
+          <p class="pp-tile-value">Local Wi-Fi only</p>
+        </article>
+        <article class="pp-glass pp-tile">
+          <p class="pp-tile-label">Encryption</p>
+          <p class="pp-tile-value">TLS</p>
+          <p class="pp-tile-sub">With a key derived from an 8-character pairing code.</p>
+        </article>
+        <article class="pp-glass pp-tile">
+          <p class="pp-tile-label">Collected</p>
+          <p class="pp-tile-value">Nothing</p>
+        </article>
+      </div>
+    </div>
+    
+  </section>
+
+  <section class="pp-band field" id="install" style="--f1:#2a2468;--f2:#5e1a2c">
+    <div class="pp-wrap">
+      <div class="pp-head center">
+        <p class="pp-kicker">On GitHub only</p>
+        <h2 class="pp-h2"><span>One script.</span><span>Or ready-made files.</span></h2>
+        <p class="pp-lead">Install everything from Xcode with a single script, or sideload the ready-made builds from the repository. Control relies on Apple's developer testing tools, which the App Store does not allow.</p>
+        
+      </div>
+      
+      <div class="pp-tiles">
+        <article class="pp-glass pp-tile">
+          <p class="pp-tile-label">Mirroring</p>
+          <p class="pp-tile-value">iPhone with Vision Pro or Mac</p>
+        </article>
+        <article class="pp-glass pp-tile">
+          <p class="pp-tile-label">Control</p>
+          <p class="pp-tile-value">Optional</p>
+          <p class="pp-tile-sub">Needs a Mac with Xcode and Developer Mode on the iPhone.</p>
+        </article>
+        <article class="pp-glass pp-tile">
+          <p class="pp-tile-label">Licence</p>
+          <p class="pp-tile-value">Apache-2.0</p>
+          <p class="pp-tile-sub">Source on GitHub.</p>
+        </article>
+      </div>
+    </div>
+    
+  </section>
+
+  <section class="pp-band field" id="phonemote" style="--f1:#5e1a2c;--f2:#2a2468">
+    <div class="pp-wrap pp-split">
+      <div class="pp-head">
+        <p class="pp-kicker">Phonemote, the Mac app in development</p>
+        <h2 class="pp-h2"><span>Your iPhone on your Mac,</span><span>with nothing installed on the phone.</span></h2>
+        <p class="pp-lead">Phonemote shows the iPhone in a window shaped like the phone. Touch it on a touch-enabled Mac display, or use a mouse, a trackpad and the keyboard. It talks to the iPhone through Apple's developer services, so the iPhone needs Developer Mode.</p>
+        <div class="pp-tiles">
+        <article class="pp-glass pp-tile">
+          <p class="pp-tile-label">Built around iPhone Duo</p>
+          <p class="pp-tile-value">The window follows the fold</p>
+          <p class="pp-tile-sub">It follows the Duo as it unfolds and rotates.</p>
+        </article>
+        <article class="pp-glass pp-tile">
+          <p class="pp-tile-label">Current builds</p>
+          <p class="pp-tile-value">USB-C and local Wi-Fi</p>
+          <p class="pp-tile-sub">With the iPhone's sound on the Mac, and unlocking with the Mac's Touch ID.</p>
+        </article>
+      </div>
+      </div>
+      <div class="pp-visual"><div class="stage one" style="--ar:1.7;--mar:1.7">
+          <div class="it dv-plain" style="--x:2;--y:3;--w:96;--mx:2;--my:3;--mw:96"><img src="../../assets/media/remote-film.webp" alt="Phone Remote on Apple Vision Pro and Mac" width="1600" height="900" loading="lazy"></div>
+          
+          
+        </div></div>
+    </div>
+    
+  </section>
+
+  <section class="pp-sec" id="facts">
+    <div class="pp-wrap">
+      <div class="pp-head center">
+        <p class="pp-kicker">At a glance</p>
+        <h2 class="pp-h2">An open-source way to use your iPhone from Mac or Apple Vision Pro.</h2>
+      </div>
+      <dl class="pp-facts"><div><dt>Price</dt><dd>Free. No payments, no donations.</dd></div><div><dt>Licence</dt><dd>Apache-2.0, source on GitHub</dd></div><div><dt>Devices</dt><dd>iPhone, with Apple Vision Pro or Mac</dd></div><div><dt>Connection</dt><dd>Direct, over your own Wi-Fi, encrypted with a pairing code</dd></div><div><dt>Mirroring</dt><dd>You confirm Start Broadcast on the iPhone each time</dd></div><div><dt>Control</dt><dd>Optional. Needs a Mac with Xcode and Developer Mode on the iPhone</dd></div><div><dt>Availability</dt><dd>GitHub only. Control relies on Apple's developer testing tools, which the App Store does not allow</dd></div></dl>
+      <div class="pp-ctas"><a class="pp-btn " href="https://github.com/Whatevernumberyouwant2255/Phone-remote"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0Z"/></svg> View on GitHub</a></div>
+    </div>
   </section>
 
   
 
   <section class="section cta">
-    <div class="wrap reveal">
+    <div class="wrap">
       <img src="../../assets/icons/remote.webp" alt="">
       <h2 class="h2">Phone Remote</h2>
       <p class="lead muted" style="margin:0 auto">Your iPhone, in a window on Vision Pro or Mac.</p>
       <div class="btns">
-        <a class="btn " href="https://github.com/Whatevernumberyouwant2255/Phone-remote"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0Z"/></svg> View on GitHub</a>
+        <a class="pp-btn " href="https://github.com/Whatevernumberyouwant2255/Phone-remote"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0Z"/></svg> View on GitHub</a>
         
         
         
@@ -208,7 +256,7 @@
   <video controls playsinline preload="none"></video>
 </dialog>
 
-<footer class="footer">
+<footer class="footer dark">
   <div class="wrap">
     <p class="note muted">Phone Remote is a personal, experimental project, provided as is and without warranty. Control relies on Apple's developer tools. Phonemote is in development and not available yet; it is not approved by Apple, and an iOS update can stop it working.</p>
     <div class="footer-cols">

@@ -224,6 +224,41 @@
     dialog.addEventListener("close", () => video.pause());
   }
 
+  /* ---------- product pages: stills you step through ---------- */
+  $$("[data-play]").forEach((el) => {
+    const btns = $$(".pp-seg button", el), texts = $$(".pp-play-text p", el);
+    const go = (i) => {
+      el.dataset.state = i;
+      btns.forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+      texts.forEach((t, j) => (t.hidden = j !== i));
+      // the countdown starts again with each move
+      el.classList.toggle("run", false); void el.offsetWidth; el.classList.toggle("run", true);
+    };
+    btns.forEach((b, i) => b.addEventListener("click", () => go(i)));
+  });
+
+  /* ---------- Hello Duo: a character, a moment, a line ---------- */
+  $$("[data-picker]").forEach((el) => {
+    const img = $(".pp-bubble img", el), name = $(".pp-bubble-name", el), line = $(".pp-bubble-line", el);
+    const chars = $$(".pp-cast button", el), moments = $$("[data-moment]", el);
+    let c = 0, m = 0, timer;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const say = () => {
+      const b = chars[c], text = `“${JSON.parse(b.dataset.lines)[m]}”`;
+      el.style.setProperty("--c", b.dataset.color);
+      img.src = $("img", b).src; name.textContent = b.dataset.name;
+      chars.forEach((x, i) => x.setAttribute("aria-pressed", i === c));
+      moments.forEach((x, i) => x.setAttribute("aria-pressed", i === m));
+      clearInterval(timer);
+      if (still) { line.textContent = text; return; }
+      // the line arrives the way it is spoken, a few letters at a time
+      let n = 0; line.textContent = "";
+      timer = setInterval(() => { n += 2; line.textContent = text.slice(0, n); if (n >= text.length) clearInterval(timer); }, 28);
+    };
+    chars.forEach((b, i) => b.addEventListener("click", () => { c = i; say(); }));
+    moments.forEach((b, i) => b.addEventListener("click", () => { m = i; say(); }));
+  });
+
   /* ---------- local nav: highlight the section in view ---------- */
   const lnavLinks = $$(".lnav-links a");
   if (lnavLinks.length) {

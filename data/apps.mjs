@@ -54,12 +54,32 @@ export const apps = [
       "A beautifully designed, customizable dashboard that brings your rooms, connected devices and favourite controls together in one elegant space.",
     statement:
       "Why settle for generic icons and five different apps, when your smart home dashboard could actually look like your home?",
-    hero: { type: "video", src: "media/home-film.mp4", poster: "media/home-film.webp", muted: true },
+    hero: {
+      type: "stage", poster: "media/home-film.webp",
+      stage: {
+        ar: 2, mar: 1.1,
+        items: [
+          { src: "media/shots/glass-mac-window.avif", frame: "mac", alt: "Home Glass on Mac: the lights of the living room, each drawn as the real lamp", x: 26, y: 3, w: 50, m: { x: 8, y: 3, w: 92 } },
+          { src: "media/shots/glass-phone-dashboard.avif", frame: "phone", alt: "The Home Glass dashboard on iPhone", x: 15, y: 20, w: 16, z: 2, m: { x: 0, y: 24, w: 32 } },
+        ],
+        objs: [
+          { src: "obj-samsung-frame", x: 1, y: 44, w: 12, m: { w: 0 } },
+          { src: "obj-nest-learning-4", x: 78, y: 16, w: 8, m: { w: 0 } },
+          { src: "obj-homepod-mini-orange", x: 73, y: 58, w: 10, z: 3, m: { x: 78, y: 70, w: 20 } },
+          { src: "obj-hue-go", x: 86, y: 44, w: 10, m: { w: 0 } },
+        ],
+      },
+    },
     features: [
-      { title: "1,400+ real devices", text: "A curated library of realistic illustrations covering popular brands, models and colours. Your devices are instantly recognizable." },
-      { title: "One dashboard, many ecosystems", text: "Apple Home, Home Assistant, Matter and supported integrations such as Philips Hue, SwitchBot, Shelly, IKEA, Nuki, Somfy and Govee." },
-      { title: "Every Apple device", text: "See, organize and control your home from iPhone, iPad, Mac, Apple TV and Apple Vision Pro." },
-      { title: "Guided, step by step", text: "Import your rooms, connect your platforms, resolve duplicates, and let Home Glass match each device to its room and illustration." },
+      { title: "1,400+ real devices", text: "A curated library of realistic illustrations covering popular brands, models and colours. Your devices are instantly recognizable.",
+        shot: { src: "glass-phone-dashboard", frame: "phone", alt: "The dashboard on iPhone, with a Frame TV, an OLED TV, a fan and a thermostat drawn as the real products", zoom: [0.5, 0.47, 1.9], d: 38,
+          objs: [{ src: "obj-samsung-frame", x: 0, y: 8, w: 22 }, { src: "obj-nuki-4", x: 6, y: 66, w: 14 }, { src: "obj-nest-learning-4", x: 80, y: 6, w: 16 }, { src: "obj-homepod-mini-white", x: 2, y: 38, w: 17 }] } },
+      { title: "One dashboard, many ecosystems", text: "Apple Home, Home Assistant, Matter and supported integrations such as Philips Hue, SwitchBot, Shelly, IKEA, Nuki, Somfy and Govee.",
+        shot: { src: "glass-phone-speakers", frame: "phone", alt: "Speakers on iPhone: a Sonos soundbar, two Apple TVs and HomePods in one list", zoom: [0.48, 0.39, 1.8], side: "l" } },
+      { title: "Every Apple device", text: "See, organize and control your home from iPhone, iPad, Mac, Apple TV and Apple Vision Pro.",
+        shot: { src: "glass-mac-window", frame: "mac", alt: "Home Glass in a Mac window, showing the lights of the living room", zoom: [0.37, 0.52, 2] } },
+      { title: "Guided, step by step", text: "Import your rooms, connect your platforms, resolve duplicates, and let Home Glass match each device to its room and illustration.",
+        shot: { src: "glass-phone-guide", frame: "phone", alt: "The setup guide on iPhone, offering a quick setup or a full guide", zoom: [0.5, 0.53, 1.6], side: "l" } },
     ],
     story: [
       { kicker: "iPhone", title: "Your whole home in your pocket.", text: "Rooms, scenes and devices, drawn the way they really look.", image: "media/home-app-iphone.webp" },
@@ -125,7 +145,13 @@ export const apps = [
       { img: "media/cast/influencer.webp", name: "The influencer iPhone", color: "#c7339e", lines: ["Okay, hi besties!", "Oh my God, not my good side.", "Hi! Did you see my story?"] }
     ],
     features: [
-      { title: "13 personalities", img: "media/cast/feature-cast.webp", text: "Grumpy, sunny, very British, AI, needy, teenage, bossy, smooth, boomer, gym bro, posh, Karen and influencer. Male and female voices for most of them. Or let Shuffle pick a new one each time." },
+      { title: "13 personalities",
+        shot: { stage: { ar: 1.3, cls: "one", items: [
+          { src: "media/shots/hello-cover-british.avif", frame: "cover", alt: "The very British iPhone on the cover display", x: 4, y: 16, w: 30 },
+          { src: "media/shots/hello-cover-grumpy.avif", frame: "cover", alt: "The grumpy iPhone on the cover display, with its two voices and the “Bother me” button", x: 35, y: 5, w: 30, z: 2 },
+          { src: "media/shots/hello-cover-sunny.avif", frame: "cover", alt: "The sunny iPhone on the cover display", x: 66, y: 16, w: 30 },
+        ], loupes: [{ of: 1, fx: 0.5, fy: 0.8, k: 1.7, d: 34 }] } },
+        text: "Grumpy, sunny, very British, AI, needy, teenage, bossy, smooth, boomer, gym bro, posh, Karen and influencer. Male and female voices for most of them. Or let Shuffle pick a new one each time." },
       { title: "Set up in a minute", img: "media/cast/feature-setup.webp", text: "A guide, narrated by one of the characters, adds the two Shortcuts automations: one for unfolding, one for folding." },
       { title: "You decide when", img: "media/cast/feature-when.webp", text: "Every time, or once every few hours. On unfold, fold or unlock. Only at the times of day you choose, at the volume you choose." },
       { title: "Free to try", img: "media/cast/feature-free.webp", text: "The sunny iPhone and the gym bro in full, plus a taste of the grumpy one. Then $0.99 per character, or unlock everyone at once. No subscription, no ads, no account." },
@@ -389,12 +415,19 @@ export const apps = [
       "Bring your Plex, Jellyfin and Emby libraries together with your local files and network shares. Browse your collection on the folded iPhone Duo, and download videos to watch offline.",
     statement:
       "MKV, MP4 and MOV. HDR10, HLG and Dolby Vision. Your own files and servers, in one simple player, with no subscription.",
-    hero: { type: "video", src: "media/folio-film.mp4", poster: "media/folio-film.webp", muted: true },
+    hero: {
+      type: "stage", poster: "media/folio-film.webp",
+      stage: { ar: 1.55, mar: 1.36, items: [{ src: "media/shots/folio-duo-film.avif", frame: "duo", alt: "A film page beside the library on the unfolded iPhone Duo", x: 11, y: 4, w: 78, m: { x: 1, y: 3, w: 98 } }] },
+    },
     features: [
-      { title: "Made for iPhone Duo", text: "Browse your library on the cover display. Unfold for a larger view of your collection, or use laptop mode with the video above and playback controls below." },
-      { title: "Plays almost everything", text: "HEVC and H.264 up to 4K, HDR10, HLG and Dolby Vision. DTS and TrueHD sound converted on the fly." },
-      { title: "Every source", text: "Local files, Plex, Jellyfin, Emby, SMB, WebDAV, SFTP and more, with offline downloads for the road." },
-      { title: "Subtitles, your way", text: "SRT, ASS, WebVTT, PGS and VobSub, or fetched in your language. AirPlay to your TV, subtitles included." },
+      { title: "Made for iPhone Duo", text: "Browse your library on the cover display. Unfold for a larger view of your collection, or use laptop mode with the video above and playback controls below.",
+        shot: { src: "folio-duo-library", frame: "duo", alt: "The library on the unfolded iPhone Duo: a film page on the left, posters on the right", zoom: [0.72, 0.5, 1.8] } },
+      { title: "Plays almost everything", text: "HEVC and H.264 up to 4K, HDR10, HLG and Dolby Vision. DTS and TrueHD sound converted on the fly.",
+        shot: { src: "folio-duo-airplay", frame: "duo", alt: "A 4K HDR10 HEVC file playing on the unfolded iPhone Duo", zoom: [0.3, 0.07, 2.3] } },
+      { title: "Every source", text: "Local files, Plex, Jellyfin, Emby, SMB, WebDAV, SFTP and more, with offline downloads for the road.",
+        shot: { src: "folio-duo-downloads", frame: "duo", alt: "Downloads from WebDAV, Plex and Jellyfin, ready offline or in progress", zoom: [0.56, 0.5, 1.7] } },
+      { title: "Subtitles, your way", text: "SRT, ASS, WebVTT, PGS and VobSub, or fetched in your language. AirPlay to your TV, subtitles included.",
+        shot: { src: "folio-duo-airplay", frame: "duo", alt: "Choosing an AirPlay device while a film plays", zoom: [0.72, 0.42, 1.7] } },
     ],
     gallery: [
       { src: "media/folio-still-30.webp", alt: "Folio Player Plus library with filters" },
@@ -439,12 +472,28 @@ export const apps = [
     headline: "Memorize. Unfold. Find.",
     intro: "Study ten missing objects, open your iPhone Duo to reveal an illustrated world, and find them before time runs out. You can also play without folding on iPhone and iPad.",
     statement: "Explore 35 illustrated worlds, from a cozy living room to an orbital observatory. Start with five free worlds and unlock more with one-time purchases.",
-    hero: { type: "none" },
+    hero: {
+      type: "stage", poster: "media/unfold-rush-search.jpg",
+      stage: {
+        ar: 2, mar: 1.2,
+        items: [
+          { src: "media/shots/rush-duo-memorize.avif", alt: "Unfold Rush on the closed iPhone Duo: ten objects to memorize", x: 17, y: 14, w: 20, m: { x: 0, y: 20, w: 34 } },
+          { src: "media/shots/rush-duo-unfold.avif", alt: "The unfolded iPhone Duo reveals an illustrated room", x: 41, y: 8, w: 44, m: { x: 35, y: 16, w: 65 } },
+        ],
+      },
+    },
     features: [
-      { title: "Memorize ten objects", text: "Study the missing objects before the countdown ends." },
-      { title: "Open the Duo to reveal the room", text: "Search the illustrated scene on the inner display, or choose the mode for playing without folding." },
-      { title: "Find them against the clock", text: "Tap the objects you remember. Wrong taps and checking the list cost time." },
-      { title: "Play across 35 worlds", text: "Try the first five worlds free. Optional iCloud sync keeps your progress across devices." },
+      { title: "Memorize ten objects", text: "Study the missing objects before the countdown ends.",
+        shot: { src: "rush-duo-memorize", w: 50, alt: "Ten objects to memorize on the closed iPhone Duo, with the countdown", zoom: [0.5, 0.42, 1.7] } },
+      { title: "Open the Duo to reveal the room", text: "Search the illustrated scene on the inner display, or choose the mode for playing without folding.",
+        shot: { src: "rush-duo-unfold", alt: "The illustrated room on the unfolded iPhone Duo, with the timer running", zoom: [0.74, 0.13, 2.3] } },
+      { title: "Find them against the clock", text: "Tap the objects you remember. Wrong taps and checking the list cost time.",
+        shot: { src: "rush-duo-find", alt: "Found objects ticked in the room, and the tray of ten along the bottom", zoom: [0.62, 0.875, 2.2] } },
+      { title: "Play across 35 worlds", text: "Try the first five worlds free. Optional iCloud sync keeps your progress across devices.",
+        shot: { stage: { ar: 1.25, cls: "one", items: [
+          { src: "media/shots/rush-mascot-hoodie.avif", alt: "The mascot in a grey hoodie", x: 12, y: 16, w: 38 },
+          { src: "media/shots/rush-mascot-fashion.avif", alt: "The mascot dressed for the fashion world", x: 54, y: 6, w: 30 },
+        ] } } },
     ],
     gallery: [
       { src: "media/unfold-rush.jpg", alt: "Unfold Rush object memorization on iPhone" },
@@ -476,9 +525,10 @@ export const apps = [
       "The posts you follow, in a glass window you can place anywhere around you. Photos gain depth as you scroll, videos play in a private cinema, and long threads open in a calm reading window.",
     statement:
       "Stop on a photo and it comes alive in 3D. Start a video and the room dims around a giant screen.",
-    hero: { type: "video", src: "media/posts-loop.mp4", poster: "media/posts-loop.webp", muted: true },
+    hero: { type: "image", src: "media/shots/posts-timeline.avif", poster: "media/posts-loop.webp" },
     features: [
-      { title: "Photos in 3D and Spatial", text: "Choose 2D, 3D relief or full Spatial. Upcoming photos are prepared ahead so scrolling stays smooth." },
+      { title: "Photos in 3D and Spatial", text: "Choose 2D, 3D relief or full Spatial. Upcoming photos are prepared ahead so scrolling stays smooth.",
+        shot: { src: "posts-timeline", frame: "plain", alt: "A photo of hot-air balloons with depth, in a glass window in a living room", zoom: [0.5, 0.56, 1.9] } },
       { title: "A cinema for videos", text: "Press the TV button and watch on a giant screen while the room dims around you." },
       { title: "A reading window", text: "Long threads open beside your timeline in a calm, serif layout with adjustable text size." },
       { title: "Safe by design", text: "Report or block from the shield button, reports reviewed within 24 hours. Your password never reaches the app. For adults, 18+." },
@@ -513,7 +563,7 @@ export const apps = [
       "The immersive way to view your Instagram photos and videos on Apple Vision Pro. Every photo and video is converted from 2D to 3D or Spatial in real time, entirely on your device.",
     statement:
       "Your own feed, profiles and messages, in a native visionOS window. Tap once, and every photo gains real depth.",
-    hero: { type: "video", src: "media/ss3d-loop.mp4", poster: "media/ss3d-loop.webp", muted: true },
+    hero: { type: "image", src: "media/ss3d-loop.webp", poster: "media/ss3d-loop.webp" },
     tileImage: "media/ss3d-stories.webp",
     features: [
       { title: "2D, 3D or Spatial", text: "Switch every photo with one tap, and choose how strong the 3D feels with a simple slider." },
@@ -549,7 +599,7 @@ export const apps = [
       "A free, open-source project that shows your iPhone's live screen in a phone-shaped window on Apple Vision Pro or Mac, and lets you use it from there.",
     statement:
       "No server, no account, no internet. Your devices find each other on your Wi-Fi and connect directly, encrypted with a pairing code.",
-    hero: { type: "video", src: "media/remote-loop.mp4", poster: "media/remote-loop.webp", muted: true },
+    hero: { type: "image", src: "media/remote-loop.webp", poster: "media/remote-loop.webp" },
     features: [
       { title: "Look and pinch", text: "On Apple Vision Pro, look and pinch to tap, pinch and drag to swipe. A Home button sits under the phone." },
       { title: "Click, scroll and type", text: "On Mac, click to tap, scroll to swipe, hold to long-press, and type or paste from your keyboard. ⌘1 goes Home." },
